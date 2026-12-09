@@ -1,211 +1,50 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Services & Works — SequenceSky®</title>
-  <link rel="preconnect" href="https://googleapis.com">
-  <link href="https://googleapis.com" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=11" />
-  <style>
-    .page-top { max-width: 1240px; margin: 0 auto; padding: 130px 24px 36px; }
-    .pill-tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
-    .pill-tabs a { padding: 9px 18px; border-radius: 999px; border: 1px solid var(--line); color: var(--fg); text-decoration: none; font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; transition: 0.25s; }
-    .pill-tabs a:hover { background: var(--btn-bg); color: var(--btn-fg); }
-    .div-sec { max-width: 1240px; margin: 0 auto; padding: 48px 24px; border-top: 1px solid var(--line); }
-    .spec-list { list-style: none; display: flex; flex-direction: column; gap: 7px; font-size: 0.85rem; color: var(--fg); margin: 4px 0 8px; }
-    .spec-list li::before { content: "— "; color: var(--muted); }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Works — SequenceSky</title>
+  <link rel="stylesheet" href="style.css?v=40">
 </head>
-<body>
-  <canvas id="particle-stage"></canvas>
-
-  <header class="ps-header">
-    <nav class="ps-nav">
-      <div class="ps-group left">
-        <a href="index.html">Home</a>
-        <a href="about.html">About</a>
-        <a href="works.html" class="active">Works</a>
-      </div>
-      <a href="index.html" class="ps-logo">SequenceSky<sup>®</sup></a>
-      <div class="ps-group right">
-        <a href="pricing.html">Pricing</a>
-        <a href="contact.html">Contact</a>
-        <button class="theme-pill" id="themeBtn" aria-label="Toggle Day/Night">☀</button>
-      </div>
-      <div class="mob-controls">
-        <button class="theme-pill" id="themeBtnMob" aria-label="Toggle Day/Night">☀</button>
-        <button class="ps-burger" id="burgerBtn" aria-label="Menu"><span></span><span></span></button>
-      </div>
+<body data-scene="helix">
+  <canvas id="webgl-stage" aria-hidden="true"></canvas>
+  <header class="topbar">
+    <a class="brand silver" href="index.html">SequenceSky</a>
+    <nav class="hud" aria-label="Site status">
+      <span id="studioClock"></span>
+      <span id="scrollHud">0%</span>
+      <button id="themeToggle" type="button" aria-label="Switch theme">☀</button>
+      <button id="menuToggle" type="button" aria-expanded="false" aria-controls="mobileDrawer">Menu</button>
     </nav>
-    <div class="ps-drawer" id="mobileDrawer">
-      <a href="index.html"><span>Home</span><span>⌄</span></a>
-      <a href="about.html"><span>About</span><span>⌄</span></a>
-      <a href="works.html"><span>Works</span><span>⌄</span></a>
-      <a href="pricing.html"><span>Pricing</span><span>⌄</span></a>
-      <a href="contact.html"><span>Contact</span><span>↗</span></a>
-    </div>
   </header>
-
-  <main>
-    <section class="page-top reveal">
-      <span class="micro-label">CAPABILITIES &amp; ARCHITECTURE®</span>
-      <h1 class="editorial-h2" style="max-width: 18ch;">Nine specialized tracks across AI, Growth &amp; Media.</h1>
-      <p class="editorial-p">Engineered to eliminate manual bottlenecks, accelerate response speed under 15 seconds, and scale profitable acquisition.</p>
-      <div class="pill-tabs">
-        <a href="#ai">01 / AI &amp; Automation</a>
-        <a href="#marketing">02 / Digital Marketing</a>
-        <a href="#media">03 / Media Studio</a>
-      </div>
+  <aside id="mobileDrawer" hidden>
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="works.html">Works</a>
+    <a href="pricing.html">Pricing</a>
+    <a href="contact.html">Contact</a>
+  </aside>
+  <main class="shell">
+    <h1 class="silver">Nine build tracks</h1>
+    <section aria-label="Automation">
+      <h2>Automation</h2>
+      <article><h3>Chat responders</h3><p>Reply fast on chat apps and book slots.</p><a href="contact.html">Start</a></article>
+      <article><h3>Pipeline sync</h3><p>Link forms, deals, mail, alerts, and invoices.</p><a href="contact.html">Start</a></article>
+      <article><h3>Phone desk</h3><p>Answer inbound rings and text missed callers.</p><a href="contact.html">Start</a></article>
     </section>
-    <!-- 01: AI & AUTOMATION -->
-    <section id="ai" class="div-sec">
-      <div class="grid-head reveal">
-        <span class="micro-label">01 / AI &amp; AUTOMATION</span>
-        <h3>Autonomous Bots, Agents &amp; Zero-Touch Workflows</h3>
-      </div>
-      <div class="ps-cards">
-        <a href="contact.html?service=AI-Bots" class="ps-card reveal">
-          <div class="card-top"><span>01A</span><span>AI BOTS</span></div>
-          <h4>Omnichannel AI Sales &amp; Support Bots</h4>
-          <p>Custom RAG-trained bots across WhatsApp, Instagram DMs, and web chat that qualify leads 24/7.</p>
-          <ul class="spec-list">
-            <li>Sub-15-second lead qualification</li>
-            <li>Trained on your exact SOPs &amp; catalog</li>
-            <li>Direct calendar booking &amp; multilingual</li>
-          </ul>
-          <div class="card-foot">Deploy AI Bot ↗</div>
-        </a>
-
-        <a href="contact.html?service=AI-Agents" class="ps-card reveal">
-          <div class="card-top"><span>01B</span><span>AI AGENTS</span></div>
-          <h4>Autonomous Voice &amp; Research Agents</h4>
-          <p>Goal-driven multi-step AI agents handling inbound/outbound phone calls and automated lead enrichment.</p>
-          <ul class="spec-list">
-            <li>Natural-latency AI voice receptionist</li>
-            <li>Missed-call instant WhatsApp follow-up</li>
-            <li>Automated prospect research &amp; outreach</li>
-          </ul>
-          <div class="card-foot">Build AI Agent ↗</div>
-        </a>
-
-        <a href="contact.html?service=Automation" class="ps-card reveal">
-          <div class="card-top"><span>01C</span><span>AUTOMATION</span></div>
-          <h4>End-to-End CRM &amp; Ops Pipelines</h4>
-          <p>Connect forms, HubSpot/GoHighLevel, Slack, and invoicing into self-healing n8n &amp; Make workflows.</p>
-          <ul class="spec-list">
-            <li>Zero-touch lead routing &amp; proposals</li>
-            <li>AI call summaries &amp; task creation</li>
-            <li>Real-time KPI &amp; revenue dashboards</li>
-          </ul>
-          <div class="card-foot">Automate Operations ↗</div>
-        </a>
-      </div>
+    <section aria-label="Acquisition">
+      <h2>Acquisition</h2>
+      <article><h3>Fast sites</h3><p>Phone-ready pages wired straight to your pipeline.</p><a href="contact.html">Start</a></article>
+      <article><h3>Search reach</h3><p>Show up across maps, search, and answer tools.</p><a href="contact.html">Start</a></article>
+      <article><h3>Paid traffic</h3><p>Run search and social campaigns with server events.</p><a href="contact.html">Start</a></article>
     </section>
-
-    <!-- 02: DIGITAL MARKETING -->
-    <section id="marketing" class="div-sec">
-      <div class="grid-head reveal">
-        <span class="micro-label">02 / DIGITAL MARKETING</span>
-        <h3>High-End Web Design, SEO &amp; Paid Acquisition</h3>
-      </div>
-      <div class="ps-cards">
-        <a href="contact.html?service=Web-Design" class="ps-card reveal">
-          <div class="card-top"><span>02A</span><span>WEBSITE DESIGN</span></div>
-          <h4>3D Interactive &amp; Sub-Second Websites</h4>
-          <p>Bespoke monochrome &amp; 3D interactive websites engineered for instant loading and conversion rate optimization.</p>
-          <ul class="spec-list">
-            <li>99+ PageSpeed mobile performance</li>
-            <li>Interactive 3D particle &amp; motion visuals</li>
-            <li>Built-in lead capture &amp; CRM webhooks</li>
-          </ul>
-          <div class="card-foot">Upgrade Website ↗</div>
-        </a>
-
-        <a href="contact.html?service=SEO-GEO" class="ps-card reveal">
-          <div class="card-top"><span>02B</span><span>SEO &amp; AI SEARCH</span></div>
-          <h4>Technical SEO &amp; Generative Engine Optimization</h4>
-          <p>Rank across Google Search, Local Maps, and AI answer engines like ChatGPT, Perplexity, and Gemini.</p>
-          <ul class="spec-list">
-            <li>Programmatic SEO &amp; schema architecture</li>
-            <li>AI-citation optimization (GEO)</li>
-            <li>Authority digital PR &amp; backlink velocity</li>
-          </ul>
-          <div class="card-foot">Scale Organic Traffic ↗</div>
-        </a>
-
-        <a href="contact.html?service=Paid-Ads" class="ps-card reveal">
-          <div class="card-top"><span>02C</span><span>GOOGLE &amp; META ADS</span></div>
-          <h4>Full-Funnel Google Ads &amp; Meta Scaling</h4>
-          <p>High-intent Google Search &amp; Performance Max paired with Meta Advantage+ scaling and server-side CAPI tracking.</p>
-          <ul class="spec-list">
-            <li>Google Search, Shopping &amp; PMax campaigns</li>
-            <li>Meta creative split-testing &amp; retargeting</li>
-            <li>Landing page CRO &amp; ROAS attribution</li>
-          </ul>
-          <div class="card-foot">Audit Ad Account ↗</div>
-        </a>
-      </div>
-    </section>
-    <!-- 03: MEDIA STUDIO -->
-    <section id="media" class="div-sec" style="padding-bottom: 110px;">
-      <div class="grid-head reveal">
-        <span class="micro-label">03 / MEDIA STUDIO</span>
-        <h3>Commercial Ads, Creator UGC &amp; 3D Motion Graphics</h3>
-      </div>
-      <div class="ps-cards">
-        <a href="contact.html?service=Brand-Ads" class="ps-card reveal">
-          <div class="card-top"><span>03A</span><span>VIDEO ADS</span></div>
-          <h4>Direct-Response Brand &amp; Product Ads</h4>
-          <p>Studio and AI-enhanced commercials scripted with 3-second visual hooks engineered to stop the scroll.</p>
-          <ul class="spec-list">
-            <li>Direct-response hook scripting</li>
-            <li>4K color-graded edits &amp; sound design</li>
-            <li>9:16, 4:5 &amp; 16:9 multi-platform exports</li>
-          </ul>
-          <div class="card-foot">Produce Brand Ads ↗</div>
-        </a>
-
-        <a href="contact.html?service=UGC-Ads" class="ps-card reveal">
-          <div class="card-top"><span>03B</span><span>UGC ADS</span></div>
-          <h4>Authentic Creator-Led UGC Ad Packs</h4>
-          <p>Native creator testimonials, unboxing demos, and problem-solution videos built for rapid Meta &amp; TikTok testing.</p>
-          <ul class="spec-list">
-            <li>Niche-matched on-camera creators</li>
-            <li>3 modular hook variations per video</li>
-            <li>Full paid-media usage rights</li>
-          </ul>
-          <div class="card-foot">Launch UGC Pack ↗</div>
-        </a>
-
-        <a href="contact.html?service=Motion-Graphics" class="ps-card reveal">
-          <div class="card-top"><span>03C</span><span>MOTION GRAPHICS</span></div>
-          <h4>3D Motion Graphics, Explainers &amp; Reels</h4>
-          <p>Cinema-grade 3D product renders, SaaS UI kinetic explainers, and high-retention short-form Reels.</p>
-          <ul class="spec-list">
-            <li>3D product visualizations &amp; UI animation</li>
-            <li>SaaS &amp; AI product launch trailers</li>
-            <li>Monthly Reels &amp; Shorts content engine</li>
-          </ul>
-          <div class="card-foot">Order Motion Graphics ↗</div>
-        </a>
-      </div>
+    <section aria-label="Production">
+      <h2>Production</h2>
+      <article><h3>Ad spots</h3><p>Tight openings built to earn clicks.</p><a href="contact.html">Start</a></article>
+      <article><h3>Creator clips</h3><p>Test fresh hooks to trim acquisition cost.</p><a href="contact.html">Start</a></article>
+      <article><h3>Vertical cuts</h3><p>Brisk motion edits for steady feed reach.</p><a href="contact.html">Start</a></article>
     </section>
   </main>
-
-  <footer class="ps-footer">
-    <div class="footer-brand">sequenceSky<sup>®</sup></div>
-    <div class="footer-links">
-      <a href="index.html">Home</a>
-      <a href="about.html">About</a>
-      <a href="works.html">Works</a>
-      <a href="pricing.html">Pricing</a>
-      <a href="contact.html">Contact</a>
-      <a href="https://wa.me" target="_blank" rel="noopener">WhatsApp ↗</a>
-    </div>
-    <div class="footer-copy">© 2026 SequenceSky®. All rights reserved.</div>
-  </footer>
-
-  <script src="script.js?v=11"></script>
+  <script src="script.js?v=40" defer></script>
 </body>
 </html>
