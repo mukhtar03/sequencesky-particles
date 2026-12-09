@@ -6,20 +6,19 @@
   <title>SequenceSky® — AI Automation, Digital Marketing & Media Studio</title>
   <link rel="preconnect" href="https://googleapis.com">
   <link href="https://googleapis.com" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=10" />
+  <link rel="stylesheet" href="style.css?v=12" />
 </head>
 <body>
   <canvas id="particle-stage"></canvas>
 
-  <!-- Exact Particles Studio Minimal Top Header -->
-    <header class="ps-header">
+  <header class="ps-header">
     <nav class="ps-nav">
       <div class="ps-group left">
         <a href="index.html" class="active">Home</a>
         <a href="about.html">About</a>
         <a href="works.html">Works</a>
       </div>
-      <a href="index.html" class="ps-logo">SequenceSky<sup>®</sup></a>
+      <a href="index.html" class="ps-logo silver-txt">SequenceSky<sup>®</sup></a>
       <div class="ps-group right">
         <a href="pricing.html">Pricing</a>
         <a href="contact.html">Contact</a>
@@ -31,78 +30,115 @@
       </div>
     </nav>
     <div class="ps-drawer" id="mobileDrawer">
-      <a href="index.html"><span>Home</span><span>⌄</span></a>
-      <a href="about.html"><span>About</span><span>⌄</span></a>
-      <a href="works.html"><span>Works</span><span>⌄</span></a>
-      <a href="pricing.html"><span>Pricing</span><span>⌄</span></a>
-      <a href="contact.html"><span>Contact</span><span>↗</span></a>
+      <div class="ps-drawer-inner">
+        <a href="index.html"><span>01 / Home</span><span>↗</span></a>
+        <a href="about.html"><span>02 / About Studio</span><span>↗</span></a>
+        <a href="works.html"><span>03 / Works &amp; Services</span><span>↗</span></a>
+        <a href="pricing.html"><span>04 / Pricing</span><span>↗</span></a>
+        <a href="contact.html"><span>05 / Start Project</span><span>↗</span></a>
+      </div>
     </div>
   </header>
-
   <main>
-    <!-- STAGE 1: Centered Inside the 3D White Particle Sphere -->
     <section class="stage-hero">
       <div class="sphere-lockup">
         <span class="side-meta">AI &amp; AUTOMATION</span>
-        <h1 class="wordmark">sequenceSky<sup>®</sup></h1>
+        <h1 class="wordmark silver-txt">sequenceSky<sup>®</sup></h1>
         <span class="side-meta">GROWTH &amp; MEDIA</span>
       </div>
-      <div class="scroll-cue">SCROLL TO EXPLORE ↓</div>
+      <div class="scroll-cue">DRAG SPHERE OR SCROLL ↓</div>
     </section>
 
-    <!-- STAGE 2: Editorial Statement Over Morphing Particles -->
     <section class="stage-statement reveal">
       <span class="micro-label">01 / NEXT-GEN STUDIO</span>
-      <h2 class="editorial-h2">The ultimate AI &amp; growth studio for modern brands</h2>
+      <h2 class="editorial-h2 silver-txt">The ultimate AI &amp; growth studio for modern brands</h2>
       <p class="editorial-p">Elevate your digital infrastructure, automate 24/7 customer acquisition, and scale with high-converting creative engineered by SequenceSky®.</p>
-      <a href="contact.html" class="capsule-btn">
-        <span class="btn-text">START YOUR PROJECT</span>
-        <span class="btn-arrow">↗</span>
-      </a>
+      <a href="contact.html" class="capsule-btn">START YOUR PROJECT ↗</a>
     </section>
 
-    <!-- STAGE 3: Monochrome Capabilities Matrix -->
     <section class="stage-grid">
       <div class="grid-head reveal">
-        <span class="micro-label">CORE CAPABILITIES®</span>
-        <h3>Three Specialized Divisions</h3>
+        <div>
+          <span class="micro-label">CORE CAPABILITIES®</span>
+          <h3 class="silver-txt">Three Specialized Divisions</h3>
+        </div>
       </div>
       <div class="ps-cards">
         <a href="works.html#ai" class="ps-card reveal">
           <div class="card-top"><span>01</span><span>AI &amp; AUTOMATION</span></div>
-          <h4>AI Bots, Voice Agents &amp; CRM Pipelines</h4>
+          <h4 class="silver-txt">AI Bots, Voice Agents &amp; CRM Pipelines</h4>
           <p>Custom-trained 24/7 conversational agents and zero-touch workflows that qualify leads in under 15 seconds.</p>
-          <div class="card-foot">Explore Division ↗</div>
+          <div class="card-foot silver-txt">Explore Division ↗</div>
         </a>
         <a href="works.html#marketing" class="ps-card reveal">
           <div class="card-top"><span>02</span><span>DIGITAL MARKETING</span></div>
-          <h4>3D Web Design, SEO, Google &amp; Meta Ads</h4>
+          <h4 class="silver-txt">3D Web Design, SEO, Google &amp; Meta Ads</h4>
           <p>Sub-second luxury web architecture, AI-search visibility (GEO), and full-funnel paid acquisition.</p>
-          <div class="card-foot">Explore Division ↗</div>
+          <div class="card-foot silver-txt">Explore Division ↗</div>
         </a>
         <a href="works.html#media" class="ps-card reveal">
           <div class="card-top"><span>03</span><span>MEDIA STUDIO</span></div>
-          <h4>Brand Ads, Creator UGC &amp; 3D Motion</h4>
+          <h4 class="silver-txt">Brand Ads, Creator UGC &amp; 3D Motion</h4>
           <p>Scroll-stopping commercial video ads, modular UGC testing packs, and cinema-grade 3D motion graphics.</p>
-          <div class="card-foot">Explore Division ↗</div>
+          <div class="card-foot silver-txt">Explore Division ↗</div>
         </a>
+      </div>
+    </section>
+
+    <!-- Full-Fit Readable 3D Interactive Showcase Carousel -->
+    <section class="carousel-wrap reveal">
+      <div class="grid-head">
+        <div>
+          <span class="micro-label">DEPLOYMENT HIGHLIGHTS®</span>
+          <h3 class="silver-txt">Engineered Systems in Production</h3>
+        </div>
+        <div class="car-controls">
+          <button class="car-btn" id="carPrev" aria-label="Previous">←</button>
+          <button class="car-btn" id="carNext" aria-label="Next">→</button>
+        </div>
+      </div>
+      <div class="car-track" id="carTrack">
+        <article class="car-slide">
+          <span class="car-badge">01 / WHATSAPP AI SALES AGENT</span>
+          <h4 class="silver-txt">Sub-15-Second Lead Qualification &amp; Booking</h4>
+          <p>Trained on your exact service catalog to greet inbound Meta &amp; Google leads instantly, answer objections, and book calls 24/7.</p>
+          <a href="works.html#ai" class="card-foot silver-txt" style="text-decoration:none;">Inspect System ↗</a>
+        </article>
+        <article class="car-slide">
+          <span class="car-badge">02 / 3D WEB + GEO SEARCH</span>
+          <h4 class="silver-txt">99+ PageSpeed Luxury Funnels &amp; AI Citations</h4>
+          <p>Hardware-accelerated 3D web experiences engineered to rank on Google Search and get recommended inside ChatGPT &amp; Gemini.</p>
+          <a href="works.html#marketing" class="card-foot silver-txt" style="text-decoration:none;">Inspect System ↗</a>
+        </article>
+        <article class="car-slide">
+          <span class="car-badge">03 / PERFORMANCE UGC &amp; 3D MOTION</span>
+          <h4 class="silver-txt">Modular Hook Video Ads Built to Cut CPA</h4>
+          <p>Authentic creator-led UGC paired with cinema-grade 3D motion hooks designed for continuous Meta &amp; YouTube split-testing.</p>
+          <a href="works.html#media" class="card-foot silver-txt" style="text-decoration:none;">Inspect System ↗</a>
+        </article>
       </div>
     </section>
   </main>
 
   <footer class="ps-footer">
-    <div class="footer-brand">sequenceSky<sup>®</sup></div>
+    <div class="footer-brand silver-txt" style="font-size:1.5rem;font-weight:600;">sequenceSky<sup>®</sup></div>
+    <div class="socials-row">
+      <a class="soc-btn" href="https://wa.me" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.02-2.42.27-.29.58-.36.78-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.58.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.41.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.14.48.22.55.34.07.12.07.7-.17 1.38z"/></svg></a>
+      <a class="soc-btn" href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg></a>
+      <a class="soc-btn" href="https://x.com" target="_blank" rel="noopener" aria-label="X"><svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+      <a class="soc-btn" href="https://linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg></a>
+      <a class="soc-btn" href="https://youtube.com" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.38.55A3.02 3.02 0 0 0 .5 6.19 31.6 31.6 0 0 0 0 12a31.6 31.6 0 0 0 .5 5.81 3.02 3.02 0 0 0 2.12 2.14c1.88.55 9.38.55 9.38.55s7.5 0 9.38-.55a3.02 3.02 0 0 0 2.12-2.14A31.6 31.6 0 0 0 24 12a31.6 31.6 0 0 0-.5-5.81zM9.55 15.57V8.43L15.82 12l-6.27 3.57z"/></svg></a>
+    </div>
     <div class="footer-links">
       <a href="index.html">Home</a>
       <a href="about.html">About</a>
       <a href="works.html">Works</a>
       <a href="pricing.html">Pricing</a>
       <a href="contact.html">Contact</a>
-      <a href="https://wa.me" target="_blank" rel="noopener">WhatsApp ↗</a>
     </div>
     <div class="footer-copy">© 2026 SequenceSky®. All rights reserved.</div>
   </footer>
 
-  <script src="script.js?v=10"></script>
+  <script src="script.js?v=12"></script>
 </body>
 </html>
