@@ -1,32 +1,20 @@
-// 1. Theme & Mobile Nav
-const htmlEl = document.documentElement;
-const savedTheme = localStorage.getItem('ssky_theme') || 'dark';
-htmlEl.setAttribute('data-theme', savedTheme);
-
-const themeBtn = document.getElementById('themeToggle');
-if (themeBtn) {
-  themeBtn.textContent = savedTheme === 'dark' ? '☀' : '☾';
-  themeBtn.addEventListener('click', () => {
-    const next = htmlEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-    htmlEl.setAttribute('data-theme', next);
-    localStorage.setItem('ssky_theme', next);
-    themeBtn.textContent = next === 'dark' ? '☀' : '☾';
+// 1. Mobile Accordion Menu & Scroll Reveal
+const burgerBtn = document.getElementById('burgerBtn');
+const mobileDrawer = document.getElementById('mobileDrawer');
+if (burgerBtn && mobileDrawer) {
+  burgerBtn.addEventListener('click', () => {
+    burgerBtn.classList.toggle('open');
+    mobileDrawer.classList.toggle('open');
   });
 }
 
-const menuBtn = document.getElementById('menuBtn');
-const navLinks = document.getElementById('navLinks');
-if (menuBtn && navLinks) {
-  menuBtn.addEventListener('click', () => navLinks.classList.toggle('open'));
-}
+const revObserver = new IntersectionObserver((entries) => {
+  entries.forEach((e) => { if (e.isIntersecting) e.target.classList.add('in'); });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach((el) => revObserver.observe(el));
 
-// 2. Smooth Card Entrance & Magnetic Hover
-document.querySelectorAll('.glass-card').forEach((card, i) => {
-  setTimeout(() => card.classList.add('visible'), 120 + i * 110);
-});
-
-// 3. Native 60fps 3D Spiral Particle Galaxy (No CDN Required)
-const canvas = document.getElementById('galaxy-canvas');
+// 2. High-Density 3D Spherical Particle Halo (Particles Studio® Signature)
+const canvas = document.getElementById('particle-stage');
 const ctx = canvas.getContext('2d');
 let W = canvas.width = window.innerWidth;
 let H = canvas.height = window.innerHeight;
@@ -36,61 +24,70 @@ window.addEventListener('resize', () => {
   H = canvas.height = window.innerHeight;
 }, { passive: true });
 
-const NUM = W < 768 ? 420 : 750;
-const ARMS = 4;
-const particles = Array.from({ length: NUM }, (_, i) => {
-  const frac = Math.pow(Math.random(), 1.2);
-  const r = frac * Math.min(W, H) * 0.68;
-  const arm = ((i % ARMS) / ARMS) * Math.PI * 2;
-  const spin = frac * 4.4;
+const COUNT = W < 768 ? 780 : 1450;
+const particles = Array.from({ length: COUNT }, (_, i) => {
+  // Fibonacci sphere distribution with organic shell thickness
+  const phi = Math.acos(1 - (2 * (i + 0.5)) / COUNT);
+  const theta = Math.PI * (1 + Math.sqrt(5)) * i;
+  const shellOffset = 0.84 + Math.random() * 0.28;
   return {
-    r,
-    baseAngle: arm + spin + (Math.random() - 0.5) * 0.48,
-    yOff: (Math.random() - 0.5) * 90 * (1 - frac),
-    size: (1 - frac * 0.5) * (W < 768 ? 2.6 : 3.1) + 0.8,
-    mix: frac
+    nx: Math.sin(phi) * Math.cos(theta) * shellOffset,
+    ny: Math.cos(phi) * shellOffset,
+    nz: Math.sin(phi) * Math.sin(theta) * shellOffset,
+    phase: Math.random() * Math.PI * 2,
+    size: Math.random() * 1.55 + 0.45,
+    alpha: Math.random() * 0.65 + 0.25
   };
 });
 
-let rotY = 0, tiltX = 0.52, pointerX = 0, pointerY = 0;
+let rotY = 0, rotX = 0.18, dragX = 0, dragY = 0, pulse = 0;
+
 window.addEventListener('pointermove', (e) => {
-  pointerX = ((e.clientX / W) - 0.5) * 0.6;
-  pointerY = ((e.clientY / H) - 0.5) * 0.35;
+  dragY = ((e.clientX / W) - 0.5) * 1.1;
+  dragX = ((e.clientY / H) - 0.5) * 0.65;
 }, { passive: true });
 
-(function render() {
+window.addEventListener('pointerdown', () => { pulse = 1.0; }, { passive: true });
+
+(function animate(time) {
+  const t = time * 0.001;
   ctx.clearRect(0, 0, W, H);
-  const isDark = htmlEl.getAttribute('data-theme') === 'dark';
-  rotY += 0.0045 + window.scrollY * 0.00001;
-  const curTilt = tiltX + pointerY;
-  const cx = W * 0.5, cy = H * 0.46;
 
-  for (let i = 0; i < NUM; i++) {
+  const scrollProgress = Math.min(window.scrollY / (window.innerHeight * 1.2), 1.5);
+  const baseRadius = Math.min(W, H) * (W < 768 ? 0.42 : 0.36) * (1 + scrollProgress * 0.48);
+  pulse *= 0.94;
+
+  rotY += 0.0032;
+  const ry = rotY + dragY;
+  const rx = rotX + dragX;
+  const cosY = Math.cos(ry), sinY = Math.sin(ry);
+  const cosX = Math.cos(rx), sinX = Math.sin(rx);
+  const cx = W * 0.5, cy = H * 0.48;
+
+  for (let i = 0; i < COUNT; i++) {
     const p = particles[i];
-    const a = p.baseAngle + rotY + pointerX;
-    const x3d = Math.cos(a) * p.r;
-    const z3d = Math.sin(a) * p.r;
-    const y3d = p.yOff * Math.cos(curTilt) - z3d * Math.sin(curTilt);
-    const zDepth = z3d * Math.cos(curTilt) + p.yOff * Math.sin(curTilt);
+    const wave = 1 + Math.sin(t * 1.6 + p.phase) * 0.045 + pulse * 0.08 * Math.sin(p.phase * 3);
+    const r = baseRadius * wave;
 
-    const fov = 520 / (520 + zDepth);
+    let x = p.nx * r;
+    let y = p.ny * r;
+    let z = p.nz * r;
+
+    // Rotate Y & X
+    const x1 = x * cosY - z * sinY;
+    const z1 = z * cosY + x * sinY;
+    const y2 = y * cosX - z1 * sinX;
+    const z2 = z1 * cosX + y * sinX;
+
+    const fov = 560 / (560 + z2);
     if (fov <= 0) continue;
-    const sx = cx + x3d * fov;
-    const sy = cy + y3d * fov;
-    const rad = p.size * fov;
 
-    ctx.beginPath();
-    ctx.arc(sx, sy, rad, 0, Math.PI * 2);
-    if (isDark) {
-      ctx.fillStyle = p.mix < 0.45
-        ? `rgba(255, 102, 36, ${0.85 * fov})`
-        : `rgba(120, 156, 255, ${0.78 * fov})`;
-    } else {
-      ctx.fillStyle = p.mix < 0.45
-        ? `rgba(235, 78, 12, ${0.72 * fov})`
-        : `rgba(37, 99, 235, ${0.62 * fov})`;
-    }
-    ctx.fill();
+    const sx = cx + x1 * fov;
+    const sy = cy + y2 * fov;
+    const depthAlpha = Math.max(0.08, Math.min(1, (fov - 0.55) * 1.4)) * p.alpha;
+
+    ctx.fillStyle = `rgba(245, 245, 250, ${depthAlpha.toFixed(3)})`;
+    ctx.fillRect(sx, sy, p.size * fov, p.size * fov);
   }
-  requestAnimationFrame(render);
-})();
+  requestAnimationFrame(animate);
+})(0);
