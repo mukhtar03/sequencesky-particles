@@ -1,142 +1,55 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Start Your Project — SequenceSky®</title>
-  <link rel="preconnect" href="https://googleapis.com">
-  <link href="https://googleapis.com" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=11" />
-  <style>
-    .page-top { max-width: 1240px; margin: 0 auto; padding: 130px 24px 36px; }
-    .c-grid { max-width: 1240px; margin: 0 auto; padding: 12px 24px 110px; display: grid; grid-template-columns: 1.3fr 0.9fr; gap: 22px; }
-    .f-row { display: flex; flex-direction: column; gap: 7px; margin-bottom: 14px; }
-    .f-row label { font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
-    .f-row input, .f-row select, .f-row textarea {
-      background: transparent; border: 1px solid var(--line); color: var(--fg);
-      padding: 13px 15px; border-radius: 12px; font-family: inherit; font-size: 0.92rem; outline: none;
-    }
-    .f-row select option { background: #0a0a0c; color: #f4f4f5; }
-    .f-row input:focus, .f-row select:focus, .f-row textarea:focus { border-color: var(--fg); }
-    @media (max-width: 860px) { .c-grid { grid-template-columns: 1fr; } }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Contact — SequenceSky</title>
+  <link rel="stylesheet" href="style.css?v=40">
 </head>
-<body>
-  <canvas id="particle-stage"></canvas>
-
-  <header class="ps-header">
-    <nav class="ps-nav">
-      <div class="ps-group left">
-        <a href="index.html">Home</a>
-        <a href="about.html">About</a>
-        <a href="works.html">Works</a>
-      </div>
-      <a href="index.html" class="ps-logo">SequenceSky<sup>®</sup></a>
-      <div class="ps-group right">
-        <a href="pricing.html">Pricing</a>
-        <a href="contact.html" class="active">Contact</a>
-        <button class="theme-pill" id="themeBtn" aria-label="Toggle Day/Night">☀</button>
-      </div>
-      <div class="mob-controls">
-        <button class="theme-pill" id="themeBtnMob" aria-label="Toggle Day/Night">☀</button>
-        <button class="ps-burger" id="burgerBtn" aria-label="Menu"><span></span><span></span></button>
-      </div>
+<body data-scene="vortex">
+  <canvas id="webgl-stage" aria-hidden="true"></canvas>
+  <header class="topbar">
+    <a class="brand silver" href="index.html">SequenceSky</a>
+    <nav class="hud" aria-label="Site status">
+      <span id="studioClock"></span>
+      <span id="scrollHud">0%</span>
+      <button id="themeToggle" type="button" aria-label="Switch theme">☀</button>
+      <button id="menuToggle" type="button" aria-expanded="false" aria-controls="mobileDrawer">Menu</button>
     </nav>
-    <div class="ps-drawer" id="mobileDrawer">
-      <a href="index.html"><span>Home</span><span>⌄</span></a>
-      <a href="about.html"><span>About</span><span>⌄</span></a>
-      <a href="works.html"><span>Works</span><span>⌄</span></a>
-      <a href="pricing.html"><span>Pricing</span><span>⌄</span></a>
-      <a href="contact.html"><span>Contact</span><span>↗</span></a>
-    </div>
   </header>
-  <main>
-    <section class="page-top reveal">
-      <span class="micro-label">INITIATE PROJECT BRIEF®</span>
-      <h1 class="editorial-h2" style="max-width: 16ch;">Let’s architect your growth system.</h1>
-      <p class="editorial-p">Select your target division or retainer below to launch an instant strategy brief directly to our team on WhatsApp.</p>
-    </section>
-
-    <section class="c-grid">
-      <form class="ps-card reveal" id="psContactForm">
-        <div class="f-row">
-          <label for="cName">Full Name *</label>
-          <input type="text" id="cName" required placeholder="Alex Rivera" />
-        </div>
-        <div class="f-row">
-          <label for="cEmail">Work Email *</label>
-          <input type="email" id="cEmail" required placeholder="alex@company.com" />
-        </div>
-        <div class="f-row">
-          <label for="cService">Selected Division or Retainer</label>
-          <select id="cService">
-            <option value="01A • AI Sales & Support Bots">01A • AI Sales &amp; Support Bots</option>
-            <option value="01B • Autonomous Voice & Research Agents">01B • Autonomous Voice &amp; Research Agents</option>
-            <option value="01C • End-to-End CRM & Ops Automation">01C • End-to-End CRM &amp; Ops Automation</option>
-            <option value="02A • 3D Interactive Website Design">02A • 3D Interactive Website Design</option>
-            <option value="02B • Technical SEO & AI Search (GEO)">02B • Technical SEO &amp; AI Search (GEO)</option>
-            <option value="02C • Google Ads & Meta Ads Scaling">02C • Google Ads &amp; Meta Ads Scaling</option>
-            <option value="03A • Direct-Response Brand Video Ads">03A • Direct-Response Brand Video Ads</option>
-            <option value="03B • Creator-Led UGC Ad Packs">03B • Creator-Led UGC Ad Packs</option>
-            <option value="03C • 3D Motion Graphics & Reels">03C • 3D Motion Graphics &amp; Reels</option>
-            <option value="Plan • Starter System ($950/mo)">Plan • Starter System ($950/mo)</option>
-            <option value="Plan • Growth Engine ($1,850/mo)">Plan • Growth Engine ($1,850/mo)</option>
-            <option value="Plan • Scale Partner ($3,400/mo)">Plan • Scale Partner ($3,400/mo)</option>
-          </select>
-        </div>
-        <div class="f-row">
-          <label for="cGoal">Project Goals &amp; Timeline</label>
-          <textarea id="cGoal" rows="4" placeholder="Tell us about your current funnel, ad spend, or automation goals..."></textarea>
-        </div>
-        <button type="submit" class="capsule-btn" style="border:none; cursor:pointer; justify-content:center;">SEND VIA WHATSAPP ↗</button>
-      </form>
-
-      <aside class="ps-card reveal">
-        <div class="card-top"><span>DIRECT DESK</span><span>24/7</span></div>
-        <h4>Instant Strategy Routing</h4>
-        <p>Prefer chatting directly without filling a form? Tap below to connect immediately with our engineering and growth desk.</p>
-        <a href="https://wa.me." target="_blank" rel="noopener" class="capsule-btn" style="justify-content:center;">WHATSAPP DIRECT ↗</a>
-        <div style="margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line);">
-          <div class="card-top"><span>OWNERSHIP</span><span>100% IP</span></div>
-          <p style="margin-top: 8px;">Every custom website, AI workflow, and creative asset becomes 100% your intellectual property upon completion.</p>
-        </div>
-      </aside>
-    </section>
+  <aside id="mobileDrawer" hidden>
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="works.html">Works</a>
+    <a href="pricing.html">Pricing</a>
+    <a href="contact.html">Contact</a>
+  </aside>
+  <main class="shell">
+    <h1 class="silver">Book a review</h1>
+    <form id="auditForm">
+      <label>Name <input name="name" required></label>
+      <label>Email <input name="email" type="email" required></label>
+      <label>Track
+        <select name="track">
+          <option value="starter">Starter — $950/mo</option>
+          <option value="growth">Growth — $1,850/mo</option>
+          <option value="scale">Scale — $3,400/mo</option>
+        </select>
+      </label>
+      <label>Target <textarea name="target" rows="3" required></textarea></label>
+      <button type="submit">Open chat</button>
+    </form>
   </main>
-
-  <footer class="ps-footer">
-    <div class="footer-brand">sequenceSky<sup>®</sup></div>
-    <div class="footer-links">
-      <a href="index.html">Home</a>
-      <a href="about.html">About</a>
-      <a href="works.html">Works</a>
-      <a href="pricing.html">Pricing</a>
-      <a href="contact.html">Contact</a>
-    </div>
-    <div class="footer-copy">© 2026 SequenceSky®. All rights reserved.</div>
-  </footer>
-
-  <script src="script.js?v=11"></script>
+  <script src="script.js?v=40" defer></script>
   <script>
-    const q = new URLSearchParams(window.location.search);
-    const hit = q.get('service') || q.get('plan');
-    if (hit) {
-      const sel = document.getElementById('cService');
-      for (const opt of sel.options) {
-        if (opt.value.toLowerCase().includes(hit.replace('-', ' ').toLowerCase())) {
-          opt.selected = true; break;
-        }
-      }
-    }
-    document.getElementById('psContactForm').addEventListener('submit', (e) => {
+    const q = new URLSearchParams(location.search).get('tier');
+    if (q) document.querySelector('[name="track"]').value = q;
+    document.getElementById('auditForm').addEventListener('submit', (e) => {
       e.preventDefault();
-      const n = document.getElementById('cName').value.trim();
-      const em = document.getElementById('cEmail').value.trim();
-      const s = document.getElementById('cService').value;
-      const g = document.getElementById('cGoal').value.trim();
-      const txt = `Hi SequenceSky!%0A*Name:* ${encodeURIComponent(n)}%0A*Email:* ${encodeURIComponent(em)}%0A*Interest:* ${encodeURIComponent(s)}%0A*Goal:* ${encodeURIComponent(g || 'Free Growth Audit')}`;
-      const mob = /Android|iPhone|iPad/i.test(navigator.userAgent);
-      window.open(mob ? `whatsapp://send?phone=918446666034&text=${txt}` : `https://wa.me{txt}`, '_blank');
+      const d = new FormData(e.target);
+      const msg = encodeURIComponent(`${d.get('name')} | ${d.get('email')} | ${d.get('track')} | ${d.get('target')}`);
+      const mobile = /Android|iPhone|iPad/i.test(navigator.userAgent);
+      location.href = mobile ? `whatsapp://send?phone=918446666034&text=${msg}` : `https://wa.me{msg}`;
     });
   </script>
 </body>
