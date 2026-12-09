@@ -6,10 +6,10 @@
   <title>SequenceSky® — AI Automation, Digital Marketing & Media Studio</title>
   <link rel="preconnect" href="https://googleapis.com">
   <link href="https://googleapis.com" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=12" />
+  <link rel="stylesheet" href="style.css?v=15" />
 </head>
 <body>
-  <canvas id="particle-stage"></canvas>
+  <canvas id="webgl-stage"></canvas>
 
   <header class="ps-header">
     <nav class="ps-nav">
@@ -30,13 +30,11 @@
       </div>
     </nav>
     <div class="ps-drawer" id="mobileDrawer">
-      <div class="ps-drawer-inner">
-        <a href="index.html"><span>01 / Home</span><span>↗</span></a>
-        <a href="about.html"><span>02 / About Studio</span><span>↗</span></a>
-        <a href="works.html"><span>03 / Works &amp; Services</span><span>↗</span></a>
-        <a href="pricing.html"><span>04 / Pricing</span><span>↗</span></a>
-        <a href="contact.html"><span>05 / Start Project</span><span>↗</span></a>
-      </div>
+      <a href="index.html"><span>01 / Home</span><span>↗</span></a>
+      <a href="about.html"><span>02 / About Studio</span><span>↗</span></a>
+      <a href="works.html"><span>03 / Works &amp; Services</span><span>↗</span></a>
+      <a href="pricing.html"><span>04 / Pricing</span><span>↗</span></a>
+      <a href="contact.html"><span>05 / Start Project</span><span>↗</span></a>
     </div>
   </header>
   <main>
@@ -85,43 +83,43 @@
       </div>
     </section>
 
-    <!-- Full-Fit Readable 3D Interactive Showcase Carousel -->
-    <section class="carousel-wrap reveal">
+    <!-- Vertical Up/Down 3D Interactive Carousel -->
+    <section class="vcar-sec reveal">
       <div class="grid-head">
         <div>
           <span class="micro-label">DEPLOYMENT HIGHLIGHTS®</span>
-          <h3 class="silver-txt">Engineered Systems in Production</h3>
+          <h3 class="silver-txt">Systems in Production</h3>
         </div>
-        <div class="car-controls">
-          <button class="car-btn" id="carPrev" aria-label="Previous">←</button>
-          <button class="car-btn" id="carNext" aria-label="Next">→</button>
+        <div class="vcar-controls">
+          <button class="vcar-btn" id="vUp">▲ UP</button>
+          <button class="vcar-btn" id="vDown">▼ DOWN</button>
         </div>
       </div>
-      <div class="car-track" id="carTrack">
-        <article class="car-slide">
-          <span class="car-badge">01 / WHATSAPP AI SALES AGENT</span>
-          <h4 class="silver-txt">Sub-15-Second Lead Qualification &amp; Booking</h4>
-          <p>Trained on your exact service catalog to greet inbound Meta &amp; Google leads instantly, answer objections, and book calls 24/7.</p>
-          <a href="works.html#ai" class="card-foot silver-txt" style="text-decoration:none;">Inspect System ↗</a>
+      <div class="vcar-stage">
+        <article class="vcar-item active">
+          <div class="card-top"><span>01 / AI AUTOMATION</span><span>24/7 ENGINE</span></div>
+          <h4 class="silver-txt">Sub-15-Second WhatsApp &amp; Voice Sales Agents</h4>
+          <p>Trained on your exact catalog to greet inbound Meta &amp; Google leads immediately, answer objections, and book calendar calls automatically.</p>
+          <a href="works.html#ai" class="card-foot silver-txt" style="text-decoration:none;">Explore AI Systems ↗</a>
         </article>
-        <article class="car-slide">
-          <span class="car-badge">02 / 3D WEB + GEO SEARCH</span>
-          <h4 class="silver-txt">99+ PageSpeed Luxury Funnels &amp; AI Citations</h4>
-          <p>Hardware-accelerated 3D web experiences engineered to rank on Google Search and get recommended inside ChatGPT &amp; Gemini.</p>
-          <a href="works.html#marketing" class="card-foot silver-txt" style="text-decoration:none;">Inspect System ↗</a>
+        <article class="vcar-item">
+          <div class="card-top"><span>02 / DIGITAL MARKETING</span><span>SEARCH + PAID</span></div>
+          <h4 class="silver-txt">99+ PageSpeed Luxury Funnels &amp; AI Search (GEO)</h4>
+          <p>GPU-accelerated 3D web architecture engineered to rank on Google Search and get cited inside ChatGPT, Gemini, and Perplexity.</p>
+          <a href="works.html#marketing" class="card-foot silver-txt" style="text-decoration:none;">Explore Growth ↗</a>
         </article>
-        <article class="car-slide">
-          <span class="car-badge">03 / PERFORMANCE UGC &amp; 3D MOTION</span>
-          <h4 class="silver-txt">Modular Hook Video Ads Built to Cut CPA</h4>
-          <p>Authentic creator-led UGC paired with cinema-grade 3D motion hooks designed for continuous Meta &amp; YouTube split-testing.</p>
-          <a href="works.html#media" class="card-foot silver-txt" style="text-decoration:none;">Inspect System ↗</a>
+        <article class="vcar-item">
+          <div class="card-top"><span>03 / MEDIA STUDIO</span><span>CREATIVE LAB</span></div>
+          <h4 class="silver-txt">Modular Creator UGC &amp; 3D Motion Video Ads</h4>
+          <p>Direct-response video commercials and multi-hook creator UGC packs engineered to lower CPA across Meta and YouTube.</p>
+          <a href="works.html#media" class="card-foot silver-txt" style="text-decoration:none;">Explore Media Studio ↗</a>
         </article>
       </div>
     </section>
   </main>
 
   <footer class="ps-footer">
-    <div class="footer-brand silver-txt" style="font-size:1.5rem;font-weight:600;">sequenceSky<sup>®</sup></div>
+    <div class="silver-txt" style="font-size:1.5rem;font-weight:600;">sequenceSky<sup>®</sup></div>
     <div class="socials-row">
       <a class="soc-btn" href="https://wa.me" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3 0-1.43.75-2.13 1.02-2.42.27-.29.58-.36.78-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.38-.43.51-.14.14-.29.3-.13.58.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.41.29.14.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.27.1 1.69.8 1.98.94.29.14.48.22.55.34.07.12.07.7-.17 1.38z"/></svg></a>
       <a class="soc-btn" href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/></svg></a>
@@ -139,6 +137,6 @@
     <div class="footer-copy">© 2026 SequenceSky®. All rights reserved.</div>
   </footer>
 
-  <script src="script.js?v=12"></script>
+  <script src="script.js?v=15"></script>
 </body>
 </html>
