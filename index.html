@@ -12,7 +12,7 @@
   <canvas id="particle-stage"></canvas>
 
   <!-- Exact Particles Studio Minimal Top Header -->
-  <header class="ps-header">
+    <header class="ps-header">
     <nav class="ps-nav">
       <div class="ps-group left">
         <a href="index.html" class="active">Home</a>
@@ -23,13 +23,13 @@
       <div class="ps-group right">
         <a href="pricing.html">Pricing</a>
         <a href="contact.html">Contact</a>
+        <button class="theme-pill" id="themeBtn" aria-label="Toggle Day/Night">☀</button>
       </div>
-      <button class="ps-burger" id="burgerBtn" aria-label="Menu">
-        <span></span><span></span>
-      </button>
+      <div class="mob-controls">
+        <button class="theme-pill" id="themeBtnMob" aria-label="Toggle Day/Night">☀</button>
+        <button class="ps-burger" id="burgerBtn" aria-label="Menu"><span></span><span></span></button>
+      </div>
     </nav>
-
-    <!-- Mobile Accordion Drawer (Matches Screenshot 3) -->
     <div class="ps-drawer" id="mobileDrawer">
       <a href="index.html"><span>Home</span><span>⌄</span></a>
       <a href="about.html"><span>About</span><span>⌄</span></a>
@@ -38,6 +38,7 @@
       <a href="contact.html"><span>Contact</span><span>↗</span></a>
     </div>
   </header>
+
   <main>
     <!-- STAGE 1: Centered Inside the 3D White Particle Sphere -->
     <section class="stage-hero">
