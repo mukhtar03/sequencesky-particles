@@ -6,7 +6,7 @@
   <title>SequenceSky® — AI Automation, Digital Marketing & Media Studio</title>
   <link rel="preconnect" href="https://googleapis.com">
   <link href="https://googleapis.com" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=15" />
+  <link rel="stylesheet" href="style.css?v=20" />
 </head>
 <body>
   <canvas id="webgl-stage"></canvas>
@@ -84,38 +84,41 @@
     </section>
 
     <!-- Vertical Up/Down 3D Interactive Carousel -->
+        <!-- Finger-Swipeable Vertical Up/Down 3D Carousel -->
     <section class="vcar-sec reveal">
       <div class="grid-head">
         <div>
           <span class="micro-label">DEPLOYMENT HIGHLIGHTS®</span>
-          <h3 class="silver-txt">Systems in Production</h3>
-        </div>
-        <div class="vcar-controls">
-          <button class="vcar-btn" id="vUp">▲ UP</button>
-          <button class="vcar-btn" id="vDown">▼ DOWN</button>
+          <h3 class="silver-txt">Swipe Up / Down to Explore</h3>
         </div>
       </div>
-      <div class="vcar-stage">
+      <div class="vcar-stage" id="vStage">
         <article class="vcar-item active">
-          <div class="card-top"><span>01 / AI AUTOMATION</span><span>24/7 ENGINE</span></div>
+          <div class="card-top"><span>01 / AI AUTOMATION</span><span>SWIPE UP / DOWN ↕</span></div>
           <h4 class="silver-txt">Sub-15-Second WhatsApp &amp; Voice Sales Agents</h4>
           <p>Trained on your exact catalog to greet inbound Meta &amp; Google leads immediately, answer objections, and book calendar calls automatically.</p>
           <a href="works.html#ai" class="card-foot silver-txt" style="text-decoration:none;">Explore AI Systems ↗</a>
         </article>
         <article class="vcar-item">
-          <div class="card-top"><span>02 / DIGITAL MARKETING</span><span>SEARCH + PAID</span></div>
+          <div class="card-top"><span>02 / DIGITAL MARKETING</span><span>SWIPE UP / DOWN ↕</span></div>
           <h4 class="silver-txt">99+ PageSpeed Luxury Funnels &amp; AI Search (GEO)</h4>
           <p>GPU-accelerated 3D web architecture engineered to rank on Google Search and get cited inside ChatGPT, Gemini, and Perplexity.</p>
           <a href="works.html#marketing" class="card-foot silver-txt" style="text-decoration:none;">Explore Growth ↗</a>
         </article>
         <article class="vcar-item">
-          <div class="card-top"><span>03 / MEDIA STUDIO</span><span>CREATIVE LAB</span></div>
+          <div class="card-top"><span>03 / MEDIA STUDIO</span><span>SWIPE UP / DOWN ↕</span></div>
           <h4 class="silver-txt">Modular Creator UGC &amp; 3D Motion Video Ads</h4>
           <p>Direct-response video commercials and multi-hook creator UGC packs engineered to lower CPA across Meta and YouTube.</p>
           <a href="works.html#media" class="card-foot silver-txt" style="text-decoration:none;">Explore Media Studio ↗</a>
         </article>
       </div>
+      <div class="vcar-dots">
+        <button class="vcar-dot active" aria-label="Slide 1"></button>
+        <button class="vcar-dot" aria-label="Slide 2"></button>
+        <button class="vcar-dot" aria-label="Slide 3"></button>
+      </div>
     </section>
+
   </main>
 
   <footer class="ps-footer">
@@ -137,6 +140,6 @@
     <div class="footer-copy">© 2026 SequenceSky®. All rights reserved.</div>
   </footer>
 
-  <script src="script.js?v=15"></script>
+  <script src="script.js?v=20"></script>
 </body>
 </html>
