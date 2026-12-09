@@ -37,14 +37,17 @@ if (burger && drawer) {
 }
 window.addEventListener('pageshow', closeDrawer);
 
-// 2. Smooth Scroll Reveal & Vertical (Up/Down) 3D Carousel
+// 2. 3D Depth Scroll Reveal & Finger-Swipe Vertical Carousel
 const io = new IntersectionObserver((entries) => {
   entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
-}, { threshold: 0.06 });
+}, { threshold: 0.05 });
 document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
+const vStage = document.getElementById('vStage');
 const vItems = Array.from(document.querySelectorAll('.vcar-item'));
+const vDots = Array.from(document.querySelectorAll('.vcar-dot'));
 let vIdx = 0;
+
 function renderVCar() {
   if (!vItems.length) return;
   vItems.forEach((el, i) => {
@@ -53,22 +56,31 @@ function renderVCar() {
     else if (i === (vIdx - 1 + vItems.length) % vItems.length) el.classList.add('prev');
     else if (i === (vIdx + 1) % vItems.length) el.classList.add('next');
   });
+  vDots.forEach((d, i) => d.classList.toggle('active', i === vIdx));
 }
 renderVCar();
-const vUp = document.getElementById('vUp');
-const vDown = document.getElementById('vDown');
-if (vUp && vDown && vItems.length) {
-  vUp.addEventListener('click', () => { vIdx = (vIdx - 1 + vItems.length) % vItems.length; renderVCar(); });
-  vDown.addEventListener('click', () => { vIdx = (vIdx + 1) % vItems.length; renderVCar(); });
+
+vDots.forEach((d, i) => d.addEventListener('click', () => { vIdx = i; renderVCar(); }));
+
+if (vStage && vItems.length) {
+  let startY = 0;
+  vStage.addEventListener('touchstart', e => { startY = e.touches[0].clientY; }, { passive: true });
+  vStage.addEventListener('touchend', e => {
+    const dy = e.changedTouches[0].clientY - startY;
+    if (Math.abs(dy) > 35) {
+      vIdx = dy < 0 ? (vIdx + 1) % vItems.length : (vIdx - 1 + vItems.length) % vItems.length;
+      renderVCar();
+    }
+  }, { passive: true });
 }
 
-// 3. Hardware-Accelerated GPU WebGL 4K Particle Sphere (Zero CPU Lag)
+// 3. Hardware-Accelerated GPU WebGL 4K Particle Sphere (High Contrast Day & Night)
 const canvas = document.getElementById('webgl-stage');
-const gl = canvas.getContext('webgl', { alpha: true, antialias: true });
+const gl = canvas ? canvas.getContext('webgl', { alpha: true, antialias: true }) : null;
 
 if (gl) {
   let W = window.innerWidth, H = window.innerHeight;
-  const DPR = Math.min(window.devicePixelRatio || 1, 2);
+  const DPR = Math.min(window.devicePixelRatio || 1, 2.5);
   function setGlSize() {
     W = window.innerWidth; H = window.innerHeight;
     canvas.width = W * DPR; canvas.height = H * DPR;
@@ -79,7 +91,7 @@ if (gl) {
 
   const vs = `
     attribute vec3 aPos;
-    uniform float uTime, uRotY, uRotX, uAspect, uScale, uDpr;
+    uniform float uTime, uRotY, uRotX, uAspect, uScale, uDpr, uPtBoost;
     varying float vAlpha;
     void main() {
       float wave = 1.0 + sin(uTime * 1.4 + aPos.y * 5.0 + aPos.x * 4.0) * 0.04;
@@ -88,10 +100,10 @@ if (gl) {
       vec3 p1 = vec3(p.x * cy - p.z * sy, p.y, p.z * cy + p.x * sy);
       float cx = cos(uRotX), sx = sin(uRotX);
       vec3 p2 = vec3(p1.x, p1.y * cx - p1.z * sx, p1.z * cx + p1.y * sx);
-      float z = p2.z + 2.4;
+      float z = p2.z + 2.35;
       gl_Position = vec4(p2.x / (z * uAspect), p2.y / z, p2.z * 0.1, 1.0);
-      gl_PointSize = clamp((3.2 * uDpr) / z, 1.2, 6.0);
-      vAlpha = clamp(1.35 - z * 0.35, 0.12, 0.95);
+      gl_PointSize = clamp((3.6 * uPtBoost * uDpr) / z, 1.6, 8.0);
+      vAlpha = clamp(1.45 - z * 0.34, 0.22, 0.98);
     }`;
   const fs = `
     precision mediump float;
@@ -100,7 +112,7 @@ if (gl) {
     void main() {
       float d = distance(gl_PointCoord, vec2(0.5));
       if (d > 0.5) discard;
-      float soft = smoothstep(0.5, 0.05, d);
+      float soft = smoothstep(0.5, 0.08, d);
       gl_FragColor = vec4(uColor, soft * vAlpha);
     }`;
 
@@ -112,7 +124,7 @@ if (gl) {
   gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, fs));
   gl.linkProgram(prog); gl.useProgram(prog);
 
-  const N = W < 768 ? 1600 : 3200;
+  const N = W < 768 ? 1800 : 3400;
   const data = new Float32Array(N * 3);
   for (let i = 0; i < N; i++) {
     const phi = Math.acos(1 - (2 * (i + 0.5)) / N);
@@ -138,6 +150,7 @@ if (gl) {
   const uAspect = gl.getUniformLocation(prog, 'uAspect');
   const uScale = gl.getUniformLocation(prog, 'uScale');
   const uDpr = gl.getUniformLocation(prog, 'uDpr');
+  const uPtBoost = gl.getUniformLocation(prog, 'uPtBoost');
   const uColor = gl.getUniformLocation(prog, 'uColor');
 
   let rotY = 0, rotX = 0.16, dragX = 0, dragY = 0, lastX = 0, lastY = 0, down = false;
@@ -153,7 +166,7 @@ if (gl) {
   (function render(now) {
     gl.clear(gl.COLOR_BUFFER_BIT);
     const isDark = root.getAttribute('data-theme') === 'dark';
-    const sc = 1.0 + Math.min(window.scrollY / 900, 0.45);
+    const sc = 1.0 + Math.min(window.scrollY / 900, 0.42);
     rotY += 0.003;
     gl.uniform1f(uTime, now * 0.001);
     gl.uniform1f(uRotY, rotY + dragY);
@@ -161,7 +174,8 @@ if (gl) {
     gl.uniform1f(uAspect, W / H);
     gl.uniform1f(uScale, (W < 768 ? 0.72 : 0.85) * sc);
     gl.uniform1f(uDpr, DPR);
-    gl.uniform3f(uColor, isDark ? 0.96 : 0.08, isDark ? 0.96 : 0.08, isDark ? 1.0 : 0.11);
+    gl.uniform1f(uPtBoost, isDark ? 1.0 : 1.35);
+    gl.uniform3f(uColor, isDark ? 0.96 : 0.05, isDark ? 0.96 : 0.05, isDark ? 1.0 : 0.08);
     gl.drawArrays(gl.POINTS, 0, N);
     requestAnimationFrame(render);
   })(0);
