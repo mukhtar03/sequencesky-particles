@@ -27,83 +27,105 @@
   }
   window.addEventListener('pageshow', closeMenu);
 
-  const cards = Array.from(document.querySelectorAll('.v-card'));
-  const vInd = document.getElementById('vIndicator');
-  let vIdx = 0, ty = 0;
-  const showCard = (i) => {
-    if (!cards.length) return;
-    vIdx = (i + cards.length) % cards.length;
-    cards.forEach((c, idx) => c.classList.toggle('active', idx === vIdx));
-    if (vInd) vInd.textContent = `0${vIdx + 1} / 0${cards.length}`;
-  };
-  const vPrev = document.getElementById('vPrev'), vNext = document.getElementById('vNext'), vStage = document.getElementById('vStage');
-  if (vPrev) vPrev.addEventListener('click', () => showCard(vIdx - 1));
-  if (vNext) vNext.addEventListener('click', () => showCard(vIdx + 1));
-  if (vStage) {
-    vStage.addEventListener('touchstart', e => { ty = e.touches[0].clientY; }, { passive: true });
-    vStage.addEventListener('touchend', e => { const d = ty - e.changedTouches[0].clientY; if (Math.abs(d) > 36) showCard(vIdx + (d > 0 ? 1 : -1)); }, { passive: true });
-  }
-
   const canvas = document.getElementById('webgl-stage') || document.getElementById('particle-canvas');
   if (!canvas) return;
-  const gl = canvas.getContext('webgl', { alpha: true, antialias: true, powerPreference: 'high-performance' });
+  const gl = canvas.getContext('webgl', { alpha: true, antialias: false, powerPreference: 'high-performance' });
   if (!gl) return;
 
-  const vs = `attribute vec3 aPos; attribute float aKind; uniform float uTime,uScroll,uPointSize,uAspect; uniform vec2 uRot; varying float vLum;
-    void main(){
-      float ang=uRot.x+uTime*0.24+uScroll*2.4;
-      float cy=cos(ang),sy=sin(ang),cx=cos(uRot.y+uScroll*0.7),sx=sin(uRot.y+uScroll*0.7);
-      vec3 p=vec3(aPos.x*cy-aPos.z*sy,aPos.y,aPos.x*sy+aPos.z*cy);
-      p=vec3(p.x,p.y*cx-p.z*sx,p.y*sx+p.z*cx);
-      float zoom=(aKind<0.5)?(0.62+uScroll*0.58):(1.0+uScroll*0.35);
-      p*=zoom;
-      if(aKind>0.5){ p.x+=sin(uTime*0.35+aPos.z*3.0)*0.06; p.y+=cos(uTime*0.3+aPos.x*3.0)*0.05; }
-      float rim=(aKind<0.5)?(0.45+0.85*(1.0-abs(p.z/max(zoom,0.1)))):0.75;
-      vLum=clamp(rim,0.35,1.0);
-      gl_Position=vec4(p.x,p.y*uAspect,p.z*0.15,1.0);
-      gl_PointSize=uPointSize*(aKind<0.5?(0.75+0.65*vLum):(0.55+0.55*vLum));
+  const vs = `attribute vec3 aPos; attribute vec3 aCol; attribute float aSize;
+    uniform float uTime, uScroll, uDpr, uAspect; uniform vec2 uRot;
+    varying vec3 vCol; varying float vAlpha;
+    void main() {
+      float spin = uTime * 0.14 + uScroll * 2.2;
+      float cs = cos(spin), sn = sin(spin);
+      vec3 p = vec3(aPos.x * cs - aPos.z * sn, aPos.y, aPos.x * sn + aPos.z * cs);
+      float tiltX = 0.92 + uRot.y - uScroll * 0.38;
+      float tiltZ = -0.44 + uRot.x * 0.5 + uScroll * 0.25;
+      float cx = cos(tiltX), sx = sin(tiltX);
+      p = vec3(p.x, p.y * cx - p.z * sx, p.y * sx + p.z * cx);
+      float cz = cos(tiltZ), sz = sin(tiltZ);
+      p = vec3(p.x * cz - p.y * sz, p.x * sz + p.y * cz, p.z);
+      float zoom = 1.38 - uScroll * 0.62;
+      float zDepth = p.z * zoom + 2.6;
+      float persp = 1.65 / max(zDepth, 0.45);
+      gl_Position = vec4(p.x * zoom * persp / max(uAspect, 0.45), p.y * zoom * persp, clamp(p.z * 0.1, -0.9, 0.9), 1.0);
+      gl_PointSize = clamp(aSize * uDpr * persp * (1.15 - uScroll * 0.25), 1.2, 22.0);
+      vCol = aCol;
+      vAlpha = clamp(1.15 - zDepth * 0.18, 0.22, 1.0);
     }`;
-  const fs = `precision highp float; uniform vec3 uColor; uniform float uAlpha; varying float vLum;
-    void main(){
-      float d=distance(gl_PointCoord,vec2(0.5));
-      if(d>0.5)discard;
-      float core=smoothstep(0.5,0.08,d);
-      gl_FragColor=vec4(uColor,core*uAlpha*vLum);
+
+  const fs = `precision highp float; uniform float uLight; varying vec3 vCol; varying float vAlpha;
+    void main() {
+      float d = distance(gl_PointCoord, vec2(0.5));
+      if (d > 0.5) discard;
+      float core = exp(-d * d * 18.0);
+      float halo = smoothstep(0.5, 0.0, d) * 0.45;
+      float glow = core + halo;
+      vec3 col = mix(vCol, vCol * 0.42, uLight);
+      gl_FragColor = vec4(col * glow * vAlpha, glow * vAlpha);
     }`;
+
   const mk = (t, s) => { const sh = gl.createShader(t); gl.shaderSource(sh, s); gl.compileShader(sh); return sh; };
   const prog = gl.createProgram();
   gl.attachShader(prog, mk(gl.VERTEX_SHADER, vs)); gl.attachShader(prog, mk(gl.FRAGMENT_SHADER, fs));
   gl.linkProgram(prog); gl.useProgram(prog);
+  const N = 12000;
+  const pos = new Float32Array(N * 3), col = new Float32Array(N * 3), siz = new Float32Array(N);
+  let seed = 1337;
+  const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+  const gauss = () => (rnd() + rnd() + rnd() - 1.5) * 0.9;
 
-  const sphereN = 2200, bandN = 1800, total = sphereN + bandN;
-  const pos = new Float32Array(total * 3), kind = new Float32Array(total);
-  for (let i = 0; i < sphereN; i++) {
-    const y = 1 - (i / (sphereN - 1)) * 2, r = Math.sqrt(1 - y * y), th = i * 2.39996323;
-    pos[i * 3] = Math.cos(th) * r; pos[i * 3 + 1] = y; pos[i * 3 + 2] = Math.sin(th) * r;
-    kind[i] = 0.0;
-  }
-  for (let i = 0; i < bandN; i++) {
-    const idx = sphereN + i, u = ((i * 0.6180339) % 1) * 2.6 - 1.3;
-    const spread = (((i * 1.3247179) % 1) - 0.5) * 0.68;
-    const z = (((i * 1.220744) % 1) - 0.5) * 1.4;
-    pos[idx * 3] = u; pos[idx * 3 + 1] = u * 0.34 + spread; pos[idx * 3 + 2] = z;
-    kind[idx] = 1.0;
+  for (let i = 0; i < N; i++) {
+    const tier = rnd();
+    if (tier < 0.18) {
+      const r = Math.pow(rnd(), 1.8) * 0.34, th = rnd() * Math.PI * 2, ph = (rnd() - 0.5) * Math.PI;
+      pos[i * 3] = Math.cos(th) * Math.cos(ph) * r;
+      pos[i * 3 + 1] = Math.sin(ph) * r * 0.42;
+      pos[i * 3 + 2] = Math.sin(th) * Math.cos(ph) * r;
+      col[i * 3] = 1.0; col[i * 3 + 1] = 0.92 - r * 0.5; col[i * 3 + 2] = 0.78 - r * 0.9;
+      siz[i] = 2.6 + rnd() * 3.2;
+    } else if (tier < 0.84) {
+      const arm = i % 2 === 0 ? 0 : Math.PI;
+      const dist = 0.14 + Math.pow(rnd(), 0.85) * 1.45;
+      const twist = dist * 3.6 + arm + gauss() * (0.28 + dist * 0.14);
+      const spread = gauss() * (0.045 + dist * 0.055);
+      pos[i * 3] = Math.cos(twist) * dist + spread;
+      pos[i * 3 + 1] = gauss() * (0.038 * (1.2 - dist * 0.45));
+      pos[i * 3 + 2] = Math.sin(twist) * dist + spread;
+      const knot = rnd();
+      if (knot < 0.16 && dist > 0.35) {
+        col[i * 3] = 1.0; col[i * 3 + 1] = 0.36; col[i * 3 + 2] = 0.62;
+        siz[i] = 2.4 + rnd() * 2.6;
+      } else if (dist < 0.65) {
+        col[i * 3] = 1.0; col[i * 3 + 1] = 0.82; col[i * 3 + 2] = 0.64;
+        siz[i] = 1.6 + rnd() * 2.0;
+      } else {
+        col[i * 3] = 0.34 + rnd() * 0.25; col[i * 3 + 1] = 0.68 + rnd() * 0.25; col[i * 3 + 2] = 1.0;
+        siz[i] = 1.4 + rnd() * 2.1;
+      }
+    } else {
+      pos[i * 3] = (rnd() - 0.5) * 4.2;
+      pos[i * 3 + 1] = (rnd() - 0.5) * 2.4;
+      pos[i * 3 + 2] = (rnd() - 0.5) * 4.2;
+      const warm = rnd() > 0.45;
+      col[i * 3] = warm ? 1.0 : 0.65; col[i * 3 + 1] = warm ? 0.92 : 0.82; col[i * 3 + 2] = warm ? 0.78 : 1.0;
+      siz[i] = 1.0 + rnd() * 2.2;
+    }
   }
 
-  const bindAttr = (data, name, size) => {
+  const bind = (data, name, n) => {
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
-    const loc = gl.getAttribLocation(prog, name); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, size, gl.FLOAT, false, 0, 0);
+    const l = gl.getAttribLocation(prog, name); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, n, gl.FLOAT, false, 0, 0);
   };
-  bindAttr(pos, 'aPos', 3); bindAttr(kind, 'aKind', 1);
+  bind(pos, 'aPos', 3); bind(col, 'aCol', 3); bind(siz, 'aSize', 1);
 
   const uTime = gl.getUniformLocation(prog, 'uTime'), uScroll = gl.getUniformLocation(prog, 'uScroll');
-  const uPointSize = gl.getUniformLocation(prog, 'uPointSize'), uAspect = gl.getUniformLocation(prog, 'uAspect');
-  const uRot = gl.getUniformLocation(prog, 'uRot'), uColor = gl.getUniformLocation(prog, 'uColor'), uAlpha = gl.getUniformLocation(prog, 'uAlpha');
+  const uDpr = gl.getUniformLocation(prog, 'uDpr'), uAspect = gl.getUniformLocation(prog, 'uAspect');
+  const uRot = gl.getUniformLocation(prog, 'uRot'), uLight = gl.getUniformLocation(prog, 'uLight');
 
-  gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
-  let rotX = 0, rotY = 0.22, drag = false, lx = 0, ly = 0, scrollSmooth = 0;
+  let rotX = 0, rotY = 0, drag = false, lx = 0, ly = 0, sSmooth = 0;
   window.addEventListener('pointerdown', e => { drag = true; lx = e.clientX; ly = e.clientY; }, { passive: true });
-  window.addEventListener('pointermove', e => { if (!drag) return; rotX += (e.clientX - lx) * 0.005; rotY += (e.clientY - ly) * 0.005; lx = e.clientX; ly = e.clientY; }, { passive: true });
+  window.addEventListener('pointermove', e => { if (!drag) return; rotX += (e.clientX - lx) * 0.004; rotY = Math.max(-0.6, Math.min(0.6, rotY + (e.clientY - ly) * 0.004)); lx = e.clientX; ly = e.clientY; }, { passive: true });
   window.addEventListener('pointerup', () => { drag = false; }, { passive: true });
 
   const resize = () => {
@@ -114,16 +136,18 @@
   resize(); window.addEventListener('resize', resize, { passive: true });
 
   const render = (t) => {
-    const light = root.getAttribute('data-theme') === 'light', dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const light = root.getAttribute('data-theme') === 'light';
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const maxS = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
-    scrollSmooth += (Math.min(window.scrollY / maxS, 1) - scrollSmooth) * 0.08;
+    sSmooth += (Math.min(window.scrollY / maxS, 1) - sSmooth) * 0.07;
+
+    gl.enable(gl.BLEND);
+    gl.blendFunc(light ? gl.SRC_ALPHA : gl.ONE, light ? gl.ONE_MINUS_SRC_ALPHA : gl.ONE);
     gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
-    gl.uniform1f(uTime, t * 0.001); gl.uniform1f(uScroll, scrollSmooth);
-    gl.uniform1f(uPointSize, (light ? 3.8 : 3.4) * dpr); gl.uniform1f(uAspect, canvas.width / Math.max(canvas.height, 1));
-    gl.uniform2f(uRot, rotX, rotY);
-    gl.uniform3f(uColor, light ? 0.03 : 0.96, light ? 0.03 : 0.97, light ? 0.05 : 1.0);
-    gl.uniform1f(uAlpha, light ? 0.96 : 0.94);
-    gl.drawArrays(gl.POINTS, 0, total);
+    gl.uniform1f(uTime, t * 0.001); gl.uniform1f(uScroll, sSmooth);
+    gl.uniform1f(uDpr, dpr); gl.uniform1f(uAspect, canvas.width / Math.max(canvas.height, 1));
+    gl.uniform2f(uRot, rotX, rotY); gl.uniform1f(uLight, light ? 1.0 : 0.0);
+    gl.drawArrays(gl.POINTS, 0, N);
     requestAnimationFrame(render);
   };
   requestAnimationFrame(render);
