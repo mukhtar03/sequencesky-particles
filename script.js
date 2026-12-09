@@ -1,5 +1,4 @@
-
-// 1. Day/Night Theme & 3D Animated Mobile Drawer
+// 1. Day/Night Theme + bfcache-Safe Mobile Menu
 const root = document.documentElement;
 const saved = localStorage.getItem('ssky_ps_theme') || 'dark';
 root.setAttribute('data-theme', saved);
@@ -25,98 +24,145 @@ syncTheme(saved);
 
 const burger = document.getElementById('burgerBtn');
 const drawer = document.getElementById('mobileDrawer');
+function closeDrawer() {
+  if (burger) burger.classList.remove('open');
+  if (drawer) drawer.classList.remove('open');
+}
 if (burger && drawer) {
   burger.addEventListener('click', () => {
     burger.classList.toggle('open');
     drawer.classList.toggle('open');
   });
+  drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', closeDrawer));
 }
+window.addEventListener('pageshow', closeDrawer);
 
-// 2. Smooth Scroll Reveal & Carousel Controls
+// 2. Smooth Scroll Reveal & Vertical (Up/Down) 3D Carousel
 const io = new IntersectionObserver((entries) => {
   entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
 }, { threshold: 0.06 });
 document.querySelectorAll('.reveal').forEach(el => io.observe(el));
 
-const track = document.getElementById('carTrack');
-const prevBtn = document.getElementById('carPrev');
-const nextBtn = document.getElementById('carNext');
-if (track && prevBtn && nextBtn) {
-  prevBtn.addEventListener('click', () => track.scrollBy({ left: -320, behavior: 'smooth' }));
-  nextBtn.addEventListener('click', () => track.scrollBy({ left: 320, behavior: 'smooth' }));
+const vItems = Array.from(document.querySelectorAll('.vcar-item'));
+let vIdx = 0;
+function renderVCar() {
+  if (!vItems.length) return;
+  vItems.forEach((el, i) => {
+    el.classList.remove('active', 'prev', 'next');
+    if (i === vIdx) el.classList.add('active');
+    else if (i === (vIdx - 1 + vItems.length) % vItems.length) el.classList.add('prev');
+    else if (i === (vIdx + 1) % vItems.length) el.classList.add('next');
+  });
+}
+renderVCar();
+const vUp = document.getElementById('vUp');
+const vDown = document.getElementById('vDown');
+if (vUp && vDown && vItems.length) {
+  vUp.addEventListener('click', () => { vIdx = (vIdx - 1 + vItems.length) % vItems.length; renderVCar(); });
+  vDown.addEventListener('click', () => { vIdx = (vIdx + 1) % vItems.length; renderVCar(); });
 }
 
-// 3. Zero-Lag 60fps 3D Particle Sphere (Ignores Mobile Address-Bar Jitter)
-const canvas = document.getElementById('particle-stage');
-const ctx = canvas.getContext('2d', { alpha: true });
-let W = window.innerWidth;
-let H = window.screen.height || window.innerHeight;
-const DPR = Math.min(window.devicePixelRatio || 1, 2);
+// 3. Hardware-Accelerated GPU WebGL 4K Particle Sphere (Zero CPU Lag)
+const canvas = document.getElementById('webgl-stage');
+const gl = canvas.getContext('webgl', { alpha: true, antialias: true });
 
-function initSize() {
-  W = window.innerWidth;
-  H = Math.max(window.innerHeight, window.screen.height * 0.92);
-  canvas.width = Math.round(W * DPR);
-  canvas.height = Math.round(H * DPR);
-  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-}
-initSize();
-window.addEventListener('resize', () => {
-  if (Math.abs(window.innerWidth - W) > 20) initSize();
-}, { passive: true });
-
-const COUNT = W < 768 ? 650 : 1250;
-const pts = Array.from({ length: COUNT }, (_, i) => {
-  const phi = Math.acos(1 - (2 * (i + 0.5)) / COUNT);
-  const theta = Math.PI * (1 + Math.sqrt(5)) * i;
-  const shell = 0.88 + Math.random() * 0.22;
-  return {
-    nx: Math.sin(phi) * Math.cos(theta) * shell,
-    ny: Math.cos(phi) * shell,
-    nz: Math.sin(phi) * Math.sin(theta) * shell,
-    phase: Math.random() * Math.PI * 2,
-    r: Math.random() * 1.1 + 0.5
-  };
-});
-
-let rotY = 0, rotX = 0.16, dragX = 0, dragY = 0, lastX = 0, lastY = 0, dragging = false;
-window.addEventListener('pointerdown', e => { dragging = true; lastX = e.clientX; lastY = e.clientY; }, { passive: true });
-window.addEventListener('pointerup', () => { dragging = false; }, { passive: true });
-window.addEventListener('pointermove', e => {
-  if (!dragging) return;
-  dragY += (e.clientX - lastX) * 0.005;
-  dragX += (e.clientY - lastY) * 0.004;
-  lastX = e.clientX; lastY = e.clientY;
-}, { passive: true });
-
-(function loop(now) {
-  const t = now * 0.001;
-  ctx.clearRect(0, 0, W, H);
-  const isDark = root.getAttribute('data-theme') === 'dark';
-  ctx.fillStyle = isDark ? '#f4f4fa' : '#121218';
-
-  const scrollShift = Math.min(window.scrollY / (H * 1.5), 1);
-  const baseR = Math.min(W, H) * (W < 768 ? 0.39 : 0.34) * (1 + scrollShift * 0.25);
-
-  rotY += 0.0026;
-  const ry = rotY + dragY, rx = rotX + dragX;
-  const cosY = Math.cos(ry), sinY = Math.sin(ry), cosX = Math.cos(rx), sinX = Math.sin(rx);
-  const cx = W * 0.5, cy = H * 0.45;
-
-  for (let i = 0; i < COUNT; i++) {
-    const p = pts[i];
-    const rad = baseR * (1 + Math.sin(t * 1.4 + p.phase) * 0.035);
-    const x = p.nx * rad, y = p.ny * rad, z = p.nz * rad;
-    const x1 = x * cosY - z * sinY, z1 = z * cosY + x * sinY;
-    const y2 = y * cosX - z1 * sinX, z2 = z1 * cosX + y * sinX;
-    const fov = 560 / (560 + z2);
-    if (fov <= 0) continue;
-
-    ctx.globalAlpha = Math.max(0.12, Math.min(0.95, (fov - 0.52) * 1.45));
-    ctx.beginPath();
-    ctx.arc(cx + x1 * fov, cy + y2 * fov, p.r * fov, 0, 6.2832);
-    ctx.fill();
+if (gl) {
+  let W = window.innerWidth, H = window.innerHeight;
+  const DPR = Math.min(window.devicePixelRatio || 1, 2);
+  function setGlSize() {
+    W = window.innerWidth; H = window.innerHeight;
+    canvas.width = W * DPR; canvas.height = H * DPR;
+    gl.viewport(0, 0, canvas.width, canvas.height);
   }
-  ctx.globalAlpha = 1;
-  requestAnimationFrame(loop);
-})(0);
+  setGlSize();
+  window.addEventListener('resize', () => { if (Math.abs(window.innerWidth - W) > 20) setGlSize(); }, { passive: true });
+
+  const vs = `
+    attribute vec3 aPos;
+    uniform float uTime, uRotY, uRotX, uAspect, uScale, uDpr;
+    varying float vAlpha;
+    void main() {
+      float wave = 1.0 + sin(uTime * 1.4 + aPos.y * 5.0 + aPos.x * 4.0) * 0.04;
+      vec3 p = aPos * uScale * wave;
+      float cy = cos(uRotY), sy = sin(uRotY);
+      vec3 p1 = vec3(p.x * cy - p.z * sy, p.y, p.z * cy + p.x * sy);
+      float cx = cos(uRotX), sx = sin(uRotX);
+      vec3 p2 = vec3(p1.x, p1.y * cx - p1.z * sx, p1.z * cx + p1.y * sx);
+      float z = p2.z + 2.4;
+      gl_Position = vec4(p2.x / (z * uAspect), p2.y / z, p2.z * 0.1, 1.0);
+      gl_PointSize = clamp((3.2 * uDpr) / z, 1.2, 6.0);
+      vAlpha = clamp(1.35 - z * 0.35, 0.12, 0.95);
+    }`;
+  const fs = `
+    precision mediump float;
+    uniform vec3 uColor;
+    varying float vAlpha;
+    void main() {
+      float d = distance(gl_PointCoord, vec2(0.5));
+      if (d > 0.5) discard;
+      float soft = smoothstep(0.5, 0.05, d);
+      gl_FragColor = vec4(uColor, soft * vAlpha);
+    }`;
+
+  function compile(type, src) {
+    const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s;
+  }
+  const prog = gl.createProgram();
+  gl.attachShader(prog, compile(gl.VERTEX_SHADER, vs));
+  gl.attachShader(prog, compile(gl.FRAGMENT_SHADER, fs));
+  gl.linkProgram(prog); gl.useProgram(prog);
+
+  const N = W < 768 ? 1600 : 3200;
+  const data = new Float32Array(N * 3);
+  for (let i = 0; i < N; i++) {
+    const phi = Math.acos(1 - (2 * (i + 0.5)) / N);
+    const theta = Math.PI * (1 + Math.sqrt(5)) * i;
+    const r = 0.88 + Math.random() * 0.22;
+    data[i * 3] = Math.sin(phi) * Math.cos(theta) * r;
+    data[i * 3 + 1] = Math.cos(phi) * r;
+    data[i * 3 + 2] = Math.sin(phi) * Math.sin(theta) * r;
+  }
+  const buf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+  gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
+  const loc = gl.getAttribLocation(prog, 'aPos');
+  gl.enableVertexAttribArray(loc);
+  gl.vertexAttribPointer(loc, 3, gl.FLOAT, false, 0, 0);
+
+  gl.enable(gl.BLEND);
+  gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+
+  const uTime = gl.getUniformLocation(prog, 'uTime');
+  const uRotY = gl.getUniformLocation(prog, 'uRotY');
+  const uRotX = gl.getUniformLocation(prog, 'uRotX');
+  const uAspect = gl.getUniformLocation(prog, 'uAspect');
+  const uScale = gl.getUniformLocation(prog, 'uScale');
+  const uDpr = gl.getUniformLocation(prog, 'uDpr');
+  const uColor = gl.getUniformLocation(prog, 'uColor');
+
+  let rotY = 0, rotX = 0.16, dragX = 0, dragY = 0, lastX = 0, lastY = 0, down = false;
+  window.addEventListener('pointerdown', e => { down = true; lastX = e.clientX; lastY = e.clientY; }, { passive: true });
+  window.addEventListener('pointerup', () => { down = false; }, { passive: true });
+  window.addEventListener('pointermove', e => {
+    if (!down) return;
+    dragY += (e.clientX - lastX) * 0.005;
+    dragX += (e.clientY - lastY) * 0.004;
+    lastX = e.clientX; lastY = e.clientY;
+  }, { passive: true });
+
+  (function render(now) {
+    gl.clear(gl.COLOR_BUFFER_BIT);
+    const isDark = root.getAttribute('data-theme') === 'dark';
+    const sc = 1.0 + Math.min(window.scrollY / 900, 0.45);
+    rotY += 0.003;
+    gl.uniform1f(uTime, now * 0.001);
+    gl.uniform1f(uRotY, rotY + dragY);
+    gl.uniform1f(uRotX, rotX + dragX);
+    gl.uniform1f(uAspect, W / H);
+    gl.uniform1f(uScale, (W < 768 ? 0.72 : 0.85) * sc);
+    gl.uniform1f(uDpr, DPR);
+    gl.uniform3f(uColor, isDark ? 0.96 : 0.08, isDark ? 0.96 : 0.08, isDark ? 1.0 : 0.11);
+    gl.drawArrays(gl.POINTS, 0, N);
+    requestAnimationFrame(render);
+  })(0);
+}
