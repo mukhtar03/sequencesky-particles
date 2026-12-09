@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SequenceSky® — AI Automation, Digital Marketing & Media Studio</title>
-  <meta name="description" content="Autonomous 24/7 AI sales agents, sub-second web funnels, high-ROAS paid ads, and scroll-stopping video creative in one unified growth engine." />
+  <title>SequenceSky® — Autonomous AI, Growth &amp; Media Studio</title>
+  <meta name="description" content="SequenceSky® engineers autonomous 24/7 AI sales systems, sub-second web architecture, and high-retention media." />
   <link rel="preconnect" href="https://googleapis.com" />
   <link rel="preconnect" href="https://gstatic.com" crossorigin />
   <link href="https://googleapis.com" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=23" />
+  <link rel="stylesheet" href="style.css?v=35" />
 </head>
 <body>
   <canvas id="webgl-stage"></canvas>
@@ -16,13 +16,15 @@
   <header class="topbar">
     <a href="index.html" class="brand">SequenceSky®</a>
     <nav class="nav-links" aria-label="Primary Navigation">
-      <a href="index.html" class="active">Home</a>
-      <a href="about.html">About</a>
-      <a href="works.html">Works</a>
-      <a href="pricing.html">Pricing</a>
-      <a href="contact.html">Contact</a>
+      <a href="index.html" class="active">01 / Home</a>
+      <a href="about.html">02 / About</a>
+      <a href="works.html">03 / Works</a>
+      <a href="pricing.html">04 / Pricing</a>
+      <a href="contact.html">05 / Contact</a>
     </nav>
     <div class="nav-actions">
+      <span class="hud-pill" id="studioClock">IST 00:00:00</span>
+      <span class="hud-pill" id="scrollHud">DEPTH 000%</span>
       <button type="button" class="theme-btn" id="themeToggle" aria-label="Toggle Day/Night Mode">☀</button>
       <a href="contact.html" class="btn-3d btn-sm">Start Project</a>
       <button type="button" class="menu-toggle" id="menuToggle" aria-label="Open Menu">☰</button>
@@ -30,121 +32,86 @@
   </header>
 
   <div class="mobile-drawer" id="mobileDrawer">
-    <a href="index.html" class="active">01 / Home ↗</a>
-    <a href="about.html">02 / About Studio ↗</a>
-    <a href="works.html">03 / Works &amp; Services ↗</a>
-    <a href="pricing.html">04 / Pricing ↗</a>
-    <a href="contact.html">05 / Start Project ↗</a>
-    <a href="contact.html" class="btn-3d" style="margin-top:10px;text-align:center;">Start Your Project ↗</a>
+    <a href="index.html" class="active">01 / HOME ↗</a>
+    <a href="about.html">02 / ABOUT STUDIO ↗</a>
+    <a href="works.html">03 / WORKS &amp; SERVICES ↗</a>
+    <a href="pricing.html">04 / PRICING ↗</a>
+    <a href="contact.html">05 / CONTACT ↗</a>
+    <a href="contact.html" class="btn-3d" style="margin-top:8px;text-align:center;">Start Your Project ↗</a>
   </div>
 
   <main>
-    <section>
-      <div class="hero-meta-row">
-        <span>AI &amp; AUTOMATION</span>
-        <span>•</span>
-        <span>GROWTH &amp; MEDIA</span>
-      </div>
-      <div class="hero-wordmark">sequenceSky®</div>
-      <span class="eyebrow">01 / NEXT-GEN STUDIO</span>
-      <h1>The ultimate AI &amp; growth studio for modern brands</h1>
-      <p>Elevate your digital infrastructure, automate 24/7 customer acquisition, and scale with high-converting creative engineered by SequenceSky®.</p>
-      <div class="hero-cta">
-        <a href="contact.html" class="btn-3d">Start Your Project ↗</a>
-        <a href="works.html" class="btn-3d btn-ghost">Explore Systems</a>
-      </div>
+    <section class="opening-stage">
+      <div class="wordmark-hero">SequenceSky®</div>
+      <span class="scroll-cue">↓ Scroll to Explore</span>
     </section>
 
-    <section>
-      <span class="eyebrow">CORE CAPABILITIES®</span>
-      <h2>Three Specialized Divisions</h2>
-      <div class="grid-3">
-        <article>
-          <span class="card-num">01 • AI &amp; AUTOMATION</span>
-          <h3>AI Bots, Voice Agents &amp; CRM Pipelines</h3>
-          <p>Custom-trained 24/7 conversational agents and zero-touch workflows that qualify leads in under 15 seconds.</p>
-          <a href="works.html#ai">Explore Division ↗</a>
-        </article>
-        <article>
-          <span class="card-num">02 • DIGITAL MARKETING</span>
-          <h3>3D Web Design, SEO, Google &amp; Meta Ads</h3>
-          <p>Sub-second luxury web architecture, AI-search visibility (GEO), and full-funnel paid acquisition.</p>
-          <a href="works.html#marketing">Explore Division ↗</a>
-        </article>
-        <article>
-          <span class="card-num">03 • MEDIA STUDIO</span>
-          <h3>Brand Ads, Creator UGC &amp; 3D Motion</h3>
-          <p>Scroll-stopping commercial video ads, modular UGC testing packs, and cinema-grade 3D motion graphics.</p>
-          <a href="works.html#media">Explore Division ↗</a>
-        </article>
+    <section class="section">
+      <div class="mission-box">
+        <span class="mono-tag">00 / SEQUENCESKY® • OUR MISSION</span>
+        <h1>We build autonomous AI &amp; digital growth infrastructure for ambitious brands.</h1>
+        <p>SequenceSky® unites 24/7 conversational AI agents, sub-second web engineering, search &amp; AI-engine visibility (GEO), and cinema-grade creator media into one self-compounding revenue engine.</p>
+        <div class="cta-row">
+          <a href="contact.html" class="btn-3d">Start Your Project ↗</a>
+          <a href="works.html" class="btn-3d btn-ghost">Explore Systems</a>
+        </div>
       </div>
     </section>
-    <section>
-      <span class="eyebrow">DEPLOYMENT HIGHLIGHTS®</span>
-      <h2>Swipe or Tap to Explore</h2>
-      <div class="v-carousel-wrap">
-        <div class="v-stage" id="vStage">
-          <div class="v-card active">
-            <span class="v-tag">01 / AI AUTOMATION</span>
-            <h3>Sub-15-Second WhatsApp &amp; Voice Sales Agents</h3>
-            <p>Trained on your exact catalog to greet inbound Meta &amp; Google leads immediately, answer objections, and book calendar calls automatically.</p>
-            <a href="works.html#ai" class="btn-3d btn-sm">Explore AI Systems ↗</a>
-          </div>
-          <div class="v-card">
-            <span class="v-tag">02 / DIGITAL MARKETING</span>
-            <h3>99+ PageSpeed Luxury Funnels &amp; AI Search (GEO)</h3>
-            <p>GPU-accelerated 3D web architecture engineered to rank on Google Search and get cited inside ChatGPT, Gemini, and Perplexity.</p>
-            <a href="works.html#marketing" class="btn-3d btn-sm">Explore Growth ↗</a>
-          </div>
-          <div class="v-card">
-            <span class="v-tag">03 / MEDIA STUDIO</span>
-            <h3>Modular Creator UGC &amp; 3D Motion Video Ads</h3>
-            <p>Direct-response video commercials and multi-hook creator UGC packs engineered to lower CPA across Meta and YouTube.</p>
-            <a href="works.html#media" class="btn-3d btn-sm">Explore Media Studio ↗</a>
-          </div>
+    <section class="section">
+      <span class="mono-tag" style="text-align:center;">01 / ORBITAL ARCHITECTURE — THREE DIVISIONS</span>
+      <h2 class="silver-text" style="text-align:center;font-size:clamp(1.7rem,3.4vw,2.6rem);font-weight:800;">Engineered for Autonomous Scale</h2>
+      <div class="ring-wrap">
+        <div class="ring-card active">
+          <span class="mono-tag">DIVISION 01 • AI &amp; AUTOMATION</span>
+          <h3>24/7 WhatsApp, Web &amp; Voice Sales Agents</h3>
+          <p>Trained on your exact business data to respond in under 15 seconds, qualify inbound leads, sync CRMs, and book calendar calls automatically.</p>
+          <a href="works.html#ai" class="btn-3d btn-sm">Inspect AI Systems ↗</a>
         </div>
-        <div class="v-controls">
-          <button type="button" class="v-btn" id="vPrev" aria-label="Previous Slide">↑</button>
-          <span class="eyebrow" id="vIndicator" style="margin:0;">01 / 03</span>
-          <button type="button" class="v-btn" id="vNext" aria-label="Next Slide">↓</button>
+        <div class="ring-card">
+          <span class="mono-tag">DIVISION 02 • DIGITAL MARKETING</span>
+          <h3>Sub-Second Web Funnels, SEO &amp; AI Search (GEO)</h3>
+          <p>High-velocity websites engineered for 99+ PageSpeed, Google Search &amp; Maps dominance, AI engine citations, and high-ROAS paid acquisition.</p>
+          <a href="works.html#marketing" class="btn-3d btn-sm">Inspect Growth Systems ↗</a>
+        </div>
+        <div class="ring-card">
+          <span class="mono-tag">DIVISION 03 • MEDIA STUDIO</span>
+          <h3>Direct-Response Video Ads, Creator UGC &amp; 3D Motion</h3>
+          <p>Scroll-stopping commercial spots and multi-hook creator UGC testing packs engineered to lower cost per acquisition.</p>
+          <a href="works.html#media" class="btn-3d btn-sm">Inspect Media Studio ↗</a>
+        </div>
+        <div class="ring-nav">
+          <button type="button" class="ring-btn" id="ringPrev" aria-label="Previous Division">←</button>
+          <span class="mono-tag" id="ringIndicator" style="margin:0;">01 / 03</span>
+          <button type="button" class="ring-btn" id="ringNext" aria-label="Next Division">→</button>
         </div>
       </div>
     </section>
   </main>
 
   <footer>
-    <div class="footer-top">
+    <div class="footer-row">
       <div>
-        <a href="index.html" class="brand">sequenceSky®</a>
-        <p style="color:var(--muted);font-size:0.84rem;margin-top:6px;">AI Automation • Digital Marketing • Media Studio</p>
+        <a href="index.html" class="brand">SequenceSky®</a>
+        <p style="color:var(--muted);font-size:0.82rem;margin-top:4px;">AI Automation • Digital Marketing • Media Studio</p>
       </div>
-      <div class="socials" aria-label="Social Media">
+      <div class="socials" aria-label="Social Links">
         <a href="https://wa.me" target="_blank" rel="noopener" aria-label="WhatsApp" class="social-link">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.96 1.38-.51.08-1.15.11-1.86-.12-.43-.14-.98-.32-1.69-.63-2.98-1.29-4.92-4.29-5.07-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.83 2.03.9 2.18.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.38-.45.51-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.36 1.46.3.15.47.12.65-.07.17-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.34.07.12.07.7-.17 1.38z"/></svg>
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.96 1.38-.51.08-1.15.11-1.86-.12-.43-.14-.98-.32-1.69-.63-2.98-1.29-4.92-4.29-5.07-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.83 2.03.9 2.18.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.38-.45.51-.15.15-.3.31-.13.61.17.3.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.36 1.46.3.15.47.12.65-.07.17-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.34.07.12.07.7-.17 1.38z"/></svg>
         </a>
         <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram" class="social-link">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25zM12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6zm9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25zM12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"/></svg>
         </a>
         <a href="https://x.com" target="_blank" rel="noopener" aria-label="X" class="social-link">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
         </a>
         <a href="https://linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn" class="social-link">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
         </a>
       </div>
-    </div>
-    <div class="footer-bottom">
-      <span>© 2026 SequenceSky®. All rights reserved.</span>
-      <div class="footer-nav">
-        <a href="index.html">Home</a>
-        <a href="about.html">About</a>
-        <a href="works.html">Works</a>
-        <a href="pricing.html">Pricing</a>
-        <a href="contact.html">Contact</a>
-      </div>
+      <span style="color:var(--muted);font-size:0.78rem;">© 2026 SequenceSky®</span>
     </div>
   </footer>
-<script src="script.js?v=30"></script>
-  
-  </body>
+
+  <script src="script.js?v=35"></script>
+</body>
 </html>
