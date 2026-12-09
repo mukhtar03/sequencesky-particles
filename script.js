@@ -53,7 +53,7 @@
       vec3 p=vec3(aPos.x*cy-aPos.z*sy,aPos.y,aPos.x*sy+aPos.z*cy);
       p=vec3(p.x,p.y*cx-p.z*sx,p.y*sx+p.z*cx)*uScale;
       vD=clamp((p.z+1.2)/2.4,0.3,1.0);
-      gl_Position=vec4(p.x/max(uAspect,0.45),p.y*min(uAspect,1.2),p.z*0.2,1.0);
+      gl_Position=vec4(p.x,p.y*uAspect,p.z*0.2,1.0);
       gl_PointSize=uPointSize*(0.7+vD*0.7);
     }`;
   const fs = `precision mediump float; uniform vec3 uColor; uniform float uAlpha; varying float vD;
