@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pricing & Retainers — SequenceSky®</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link href="https://googleapis.com" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .billing-toggle { display: inline-flex; gap: 6px; padding: 6px; border-radius: 999px; background: var(--card); border: 1px solid var(--border); margin-top: 18px; }
+    .bill-btn { background: transparent; border: none; color: var(--muted); padding: 9px 18px; border-radius: 999px; font-weight: 600; font-size: 0.82rem; cursor: pointer; }
+    .bill-btn.active { background: var(--accent); color: #fff; }
+    .price-val { font-size: 2.5rem; font-weight: 700; letter-spacing: -0.03em; margin: 6px 0; }
+    .price-val span { font-size: 0.92rem; color: var(--muted); font-weight: 400; }
+    .featured-card { border-color: var(--accent); box-shadow: 0 0 36px rgba(255, 94, 26, 0.14); }
+    .plan-list { list-style: none; display: flex; flex-direction: column; gap: 9px; margin: 12px 0 18px; font-size: 0.9rem; flex: 1; }
+    .plan-list li::before { content: "✓ "; color: var(--accent); font-weight: 700; }
+  </style>
+</head>
+<body>
+  <canvas id="galaxy-canvas"></canvas>
+  <header class="nav-wrap">
+    <nav class="nav-glass">
+      <a href="index.html" class="brand">SequenceSky<sup>®</sup></a>
+      <div class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="works.html">Works</a>
+        <a href="pricing.html" class="active">Pricing</a>
+        <a href="blog.html">AI News</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div class="nav-actions">
+        <button id="themeToggle" class="icon-btn" aria-label="Toggle Theme">☀</button>
+        <a href="contact.html" class="pill-btn sm"><span>Start Project ↗</span></a>
+        <button id="menuBtn" class="menu-btn" aria-label="Menu">☰</button>
+      </div>
+    </nav>
+  </header>
+  <main class="container">
+    <section class="hero" style="padding-bottom: 36px;">
+      <span class="mono-tag">TRANSPARENT GROWTH RETAINERS</span>
+      <h1 class="display-title" style="max-width: 17ch;">Flexible plans. Zero lock-in contracts.</h1>
+      <p class="hero-sub">Start with a single high-converting system or deploy a full-stack AI, Paid Ads, and Media Studio pod.</p>
+      <div class="billing-toggle">
+        <button class="bill-btn active" data-mode="monthly">Monthly Billing</button>
+        <button class="bill-btn" data-mode="annual">Annual (Save 20%)</button>
+      </div>
+    </section>
+
+    <section class="bento" style="padding-top: 12px;">
+      <div class="bento-grid">
+        <article class="glass-card">
+          <span class="mono-tag">01 • LAUNCH</span>
+          <h3>Starter System</h3>
+          <div class="price-val" data-m="$950" data-a="$760">$950 <span>/ mo</span></div>
+          <p>Ideal for brands launching a sub-second web funnel with automated lead capture.</p>
+          <ul class="plan-list">
+            <li>High-converting custom landing page</li>
+            <li>WhatsApp &amp; email instant lead routing</li>
+            <li>Technical SEO &amp; Google Business setup</li>
+            <li>2 kinetic short-form video ads / mo</li>
+          </ul>
+          <a href="contact.html?plan=Starter" class="pill-btn ghost">Select Starter →</a>
+        </article>
+
+        <article class="glass-card featured-card">
+          <span class="mono-tag" style="color: var(--accent);">02 • MOST POPULAR</span>
+          <h3>Growth Engine</h3>
+          <div class="price-val" data-m="$1,850" data-a="$1,480">$1,850 <span>/ mo</span></div>
+          <p>Complete AI sales agent + multi-channel acquisition system built to scale pipeline.</p>
+          <ul class="plan-list">
+            <li>Multi-page 3D web system + full CRM sync</li>
+            <li>24/7 Custom AI WhatsApp &amp; Web Sales Bot</li>
+            <li>Google Ads + Meta Ads management &amp; CRO</li>
+            <li>Full-stack SEO &amp; AI Search (GEO)</li>
+            <li>6 UGC &amp; Motion Graphics video ads / mo</li>
+          </ul>
+          <a href="contact.html?plan=Growth" class="pill-btn primary">Select Growth →</a>
+        </article>
+
+        <article class="glass-card">
+          <span class="mono-tag">03 • ENTERPRISE</span>
+          <h3>Scale Partner</h3>
+          <div class="price-val" data-m="$3,400" data-a="$2,720">$3,400 <span>/ mo</span></div>
+          <p>Dedicated AI engineering, omni-channel paid scaling, and high-volume media lab.</p>
+          <ul class="plan-list">
+            <li>Multi-agent AI voice + CRM automation workflows</li>
+            <li>Full-funnel Google, Meta &amp; YouTube ad scaling</li>
+            <li>15+ monthly UGC, Brand Commercial &amp; 3D Motion ads</li>
+            <li>Custom AI dashboards &amp; weekly strategy sprints</li>
+          </ul>
+          <a href="contact.html?plan=Scale" class="pill-btn ghost">Select Scale →</a>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <div class="footer-bottom">
+      <span>© 2026 SequenceSky®. All rights reserved.</span>
+      <a href="https://wa.me" target="_blank" rel="noopener">WhatsApp Direct ↗</a>
+    </div>
+  </footer>
+  <script src="https://cloudflare.com"></script>
+  <script src="script.js"></script>
+  <script>
+    document.querySelectorAll('.bill-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.bill-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const mode = btn.dataset.mode;
+        document.querySelectorAll('.price-val').forEach(el => {
+          el.innerHTML = `${mode === 'annual' ? el.dataset.a : el.dataset.m} <span>/ mo</span>`;
+        });
+      });
+    });
+  </script>
+</body>
+</html>
