@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Services & Works — SequenceSky®</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link href="https://googleapis.com" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .svc-banner { width: 100%; height: 210px; object-fit: cover; border-radius: 16px; border: 1px solid var(--border); margin-bottom: 6px; }
+    .deliverables { list-style: none; display: flex; flex-direction: column; gap: 6px; margin: 8px 0 12px; font-size: 0.86rem; color: var(--fg); }
+    .deliverables li::before { content: "✦ "; color: var(--accent); }
+    .pillar-wrap { padding: 44px 0; border-top: 1px solid var(--border); }
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 12px; }
+    .filter-pill { background: var(--card); border: 1px solid var(--border); color: var(--fg); padding: 9px 18px; border-radius: 999px; font-size: 0.82rem; cursor: pointer; text-decoration: none; }
+    .filter-pill:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+  </style>
+</head>
+<body>
+  <canvas id="galaxy-canvas"></canvas>
+  <header class="nav-wrap">
+    <nav class="nav-glass">
+      <a href="index.html" class="brand">SequenceSky<sup>®</sup></a>
+      <div class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="works.html" class="active">Works</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="blog.html">AI News</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div class="nav-actions">
+        <button id="themeToggle" class="icon-btn" aria-label="Toggle Theme">☀</button>
+        <a href="contact.html" class="pill-btn sm"><span>Start Project ↗</span></a>
+        <button id="menuBtn" class="menu-btn" aria-label="Menu">☰</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero" style="padding-bottom: 28px;">
+      <span class="mono-tag">FULL-STACK CAPABILITIES &amp; CASE SYSTEMS</span>
+      <h1 class="display-title" style="max-width: 18ch;">Engineered systems across AI, Growth &amp; Media.</h1>
+      <p class="hero-sub">Explore our nine specialized execution tracks—built to replace manual bottlenecks, lower customer acquisition costs, and scale brand authority.</p>
+      <div class="filter-bar">
+        <a href="#ai" class="filter-pill">01 / AI &amp; Automation</a>
+        <a href="#marketing" class="filter-pill">02 / Digital Marketing</a>
+        <a href="#media" class="filter-pill">03 / Media Studio</a>
+      </div>
+    </section>
+    <!-- PILLAR 01: AI & AUTOMATION -->
+    <section id="ai" class="pillar-wrap">
+      <div class="section-head">
+        <span class="mono-tag">01 / AI &amp; AUTOMATION ARCHITECTURE</span>
+        <h2>Autonomous Agents, Bots &amp; Zero-Touch Workflows</h2>
+      </div>
+      <div class="bento-grid">
+        <article class="glass-card">
+          <img class="svc-banner" src="https://unsplash.com" alt="AI Conversational Bots" loading="lazy" />
+          <span class="mono-tag">01A • AI BOTS</span>
+          <h3>Omnichannel AI Sales &amp; Support Bots</h3>
+          <p>Custom RAG-trained bots deployed across WhatsApp, Instagram DMs, and web chat that qualify prospects and book meetings 24/7.</p>
+          <ul class="deliverables">
+            <li>Sub-15-second lead qualification &amp; objection handling</li>
+            <li>Custom knowledge base trained on your SOPs &amp; catalog</li>
+            <li>Instant calendar booking &amp; multilingual support</li>
+          </ul>
+          <a href="contact.html?service=AI-Bots" class="text-link">Deploy AI Bot →</a>
+        </article>
+
+        <article class="glass-card">
+          <img class="svc-banner" src="https://unsplash.com" alt="Autonomous AI Agents" loading="lazy" />
+          <span class="mono-tag">01B • AI AGENTS</span>
+          <h3>Autonomous AI Voice &amp; Research Agents</h3>
+          <p>Goal-driven multi-step AI agents that execute inbound/outbound voice calls, enrich lead data, and follow up automatically.</p>
+          <ul class="deliverables">
+            <li>Natural-latency AI voice receptionist &amp; missed-call text-back</li>
+            <li>Automated prospect research &amp; personalized outreach drafting</li>
+            <li>Human-in-the-loop escalation triggers</li>
+          </ul>
+          <a href="contact.html?service=AI-Agents" class="text-link">Build AI Agent →</a>
+        </article>
+
+        <article class="glass-card">
+          <img class="svc-banner" src="https://unsplash.com" alt="Workflow Automation" loading="lazy" />
+          <span class="mono-tag">01C • WORKFLOW AUTOMATION</span>
+          <h3>End-to-End CRM &amp; Ops Pipelines</h3>
+          <p>Connect forms, HubSpot/GoHighLevel, Slack, Notion, and invoicing into self-healing n8n &amp; Make automation pipelines.</p>
+          <ul class="deliverables">
+            <li>Zero-touch lead routing, tagging &amp; automated proposals</li>
+            <li>AI meeting transcription, summary &amp; task creation</li>
+            <li>Real-time KPI dashboards &amp; anomaly alerts</li>
+          </ul>
+          <a href="contact.html?service=Automation" class="text-link">Automate Operations →</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- PILLAR 02: DIGITAL MARKETING -->
+    <section id="marketing" class="pillar-wrap">
+      <div class="section-head">
+        <span class="mono-tag">02 / DIGITAL MARKETING &amp; ACQUISITION</span>
+        <h2>High-End Web, Search Dominance &amp; Paid Scaling</h2>
+      </div>
+      <div class="bento-grid">
+        <article class="glass-card">
+          <img class="svc-banner" src="https://unsplash.com" alt="High End Website Design" loading="lazy" />
+          <span class="mono-tag">02A • HIGH-END WEBSITE DESIGN</span>
+          <h3>3D Interactive &amp; Sub-Second Websites</h3>
+          <p>Bespoke dark/light luxury web experiences engineered with WebGL/3D motion, persuasive copywriting, and conversion rate optimization.</p>
+          <ul class="deliverables">
+            <li>99+ PageSpeed score on global edge hosting</li>
+            <li>Interactive 3D visuals, glassmorphism &amp; micro-animations</li>
+            <li>Built-in lead magnets, funnels &amp; CRM webhooks</li>
+          </ul>
+          <a href="contact.html?service=Web-Design" class="text-link">Upgrade Website →</a>
+        </article>
+
+        <article class="glass-card">
+          <img class="svc-banner" src="https://unsplash.com" alt="SEO and GEO Search Growth" loading="lazy" />
+          <span class="mono-tag">02B • SEO &amp; AI SEARCH (GEO)</span>
+          <h3>Technical SEO &amp; Generative Engine Optimization</h3>
+          <p>Capture high-intent buyers on Google Search, Local Maps, and AI answer engines like ChatGPT, Perplexity, and Gemini.</p>
+          <ul class="deliverables">
+            <li>Programmatic SEO clusters &amp; schema architecture</li>
+            <li>AI-citation optimization (GEO) for brand recommendations</li>
+            <li>High-authority digital PR &amp; backlink velocity</li>
+          </ul>
+          <a href="contact.html?service=SEO-GEO" class="text-link">Scale Organic Traffic →</a>
+        </article>
+
+        <article class="glass-card">
+          <img class="svc-banner" src="https://unsplash.com" alt="Google and Meta Paid Ads" loading="lazy" />
+          <span class="mono-tag">02C • GOOGLE ADS, META ADS &amp; CRO</span>
+          <h3>Full-Funnel Paid Acquisition &amp; Retargeting</h3>
+          <p>High-intent Google Search &amp; PMax paired with Meta Advantage+ social scaling and server-side Conversion API (CAPI) tracking.</p>
+          <ul class="deliverables">
+            <li>Google Search, Shopping &amp; Performance Max management</li>
+            <li>Meta (Facebook &amp; Instagram) creative testing &amp; retargeting</li>
+            <li>Dedicated landing page A/B split testing &amp; ROAS attribution</li>
+          </ul>
+          <a href="contact.html?service=Paid-Ads" class="text-link">Audit My Ad Account →</a>
+        </article>
+      </div>
+    </section>
+    <!-- PILLAR 03: MEDIA STUDIO -->
+    <section id="media" class="pillar-wrap">
+      <div class="section-head">
+        <span class="mono-tag">03 / MEDIA STUDIO &amp; CREATIVE LAB</span>
+        <h2>Commercial Ads, Creator UGC &amp; Motion Graphics</h2>
+      </div>
+      <div class="bento-grid">
+        <article class="glass-card">
+          <img class="svc-banner" src="https://unsplash.com" alt="Direct Response Video Ads" loading="lazy" />
+          <span class="mono-tag">03A • PERFORMANCE VIDEO ADS</span>
+          <h3>Direct-Response Brand &amp; Product Ads</h3>
+          <p>High-converting studio and AI-enhanced commercials scripted with 3-second visual hooks engineered to stop the scroll.</p>
+          <ul class="deliverables">
+            <li>Direct-response hook scripting &amp; conversion storyboards</li>
+            <li>4K color-graded edits with dynamic sound design</li>
+            <li>Multiple aspect ratios (9:16, 4:5, 16:9) for Meta &amp; YouTube</li>
+          </ul>
+          <a href="contact.html?service=Brand-Ads" class="text-link">Produce Brand Ads →</a>
+        </article>
+
+        <article class="glass-card">
+          <img class="svc-banner" src="https://unsplash.com" alt="Creator UGC Ads" loading="lazy" />
+          <span class="mono-tag">03B • CREATOR UGC ADS</span>
+          <h3>Authentic Creator-Led UGC Ad Packs</h3>
+          <p>Native, trust-building creator testimonials, unboxing demos, and problem-solution videos built for rapid Meta &amp; TikTok split-testing.</p>
+          <ul class="deliverables">
+            <li>Vetted on-camera creators matched to your niche</li>
+            <li>3 modular hook variations per video to beat ad fatigue</li>
+            <li>Full paid-media usage rights &amp; raw footage options</li>
+          </ul>
+          <a href="contact.html?service=UGC-Ads" class="text-link">Launch UGC Pack →</a>
+        </article>
+
+        <article class="glass-card">
+          <img class="svc-banner" src="https://unsplash.com" alt="3D Motion Graphics Videos" loading="lazy" />
+          <span class="mono-tag">03C • MOTION GRAPHICS &amp; 3D VISUALS</span>
+          <h3>3D Motion Graphics, Explainers &amp; Reels</h3>
+          <p>Cinema-grade 3D product visualizations, SaaS UI kinetic explainers, and high-retention short-form Reels &amp; YouTube Shorts.</p>
+          <ul class="deliverables">
+            <li>3D product renders, kinetic typography &amp; UI animations</li>
+            <li>SaaS &amp; AI product launch trailers</li>
+            <li>Monthly viral Reels/Shorts content engine</li>
+          </ul>
+          <a href="contact.html?service=Motion-Graphics" class="text-link">Order Motion Graphics →</a>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <div class="footer-top">
+      <div><div class="brand">SequenceSky<sup>®</sup></div><p class="muted">AI Automation, Digital Marketing &amp; Media Studio.</p></div>
+      <div class="footer-cols">
+        <div><span class="mono-tag">MAIN</span><a href="index.html">Home</a><a href="about.html">About</a><a href="works.html">Works</a></div>
+        <div><span class="mono-tag">EXPLORE</span><a href="pricing.html">Pricing</a><a href="blog.html">AI News Hub</a><a href="contact.html">Contact</a></div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 SequenceSky®. All rights reserved.</span>
+      <a href="https://wa.me" target="_blank" rel="noopener">WhatsApp Direct ↗</a>
+    </div>
+  </footer>
+  <script src="https://cloudflare.com"></script>
+  <script src="script.js"></script>
+</body>
+</html>
