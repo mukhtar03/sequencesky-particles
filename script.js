@@ -11,7 +11,6 @@ if (themeBtn) {
     htmlEl.setAttribute('data-theme', next);
     localStorage.setItem('ssky_theme', next);
     themeBtn.textContent = next === 'dark' ? '☀' : '☾';
-    updateGalaxyColors(next);
   });
 }
 
@@ -21,102 +20,77 @@ if (menuBtn && navLinks) {
   menuBtn.addEventListener('click', () => navLinks.classList.toggle('open'));
 }
 
-// 2. Scroll Reveal & 3D Card Tilt
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach((entry, idx) => {
-    if (entry.isIntersecting) {
-      setTimeout(() => entry.target.classList.add('visible'), idx * 80);
-    }
-  });
-}, { threshold: 0.1 });
-document.querySelectorAll('.glass-card').forEach(card => observer.observe(card));
-
-// 3. Three.js Glowing 3D Spiral Particle Galaxy
-const canvas = document.getElementById('galaxy-canvas');
-const scene = new THREE.Scene();
-const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 100);
-camera.position.set(0, 2.2, 5.2);
-camera.lookAt(0, 0, 0);
-
-const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
-renderer.setSize(window.innerWidth, window.innerHeight);
-renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-
-// Soft radial glow sprite texture so particles shine like stars
-const sprite = document.createElement('canvas');
-sprite.width = 32; sprite.height = 32;
-const ctx = sprite.getContext('2d');
-const grad = ctx.createRadialGradient(16, 16, 0, 16, 16, 16);
-grad.addColorStop(0, 'rgba(255,255,255,1)');
-grad.addColorStop(0.4, 'rgba(255,255,255,0.6)');
-grad.addColorStop(1, 'rgba(255,255,255,0)');
-ctx.fillStyle = grad; ctx.fillRect(0, 0, 32, 32);
-const particleTex = new THREE.CanvasTexture(sprite);
-
-const COUNT = window.innerWidth < 768 ? 5500 : 10000;
-const BRANCHES = 5, RADIUS = 6.0;
-const geo = new THREE.BufferGeometry();
-const pos = new Float32Array(COUNT * 3);
-const col = new Float32Array(COUNT * 3);
-
-function updateGalaxyColors(theme) {
-  const cIn = new THREE.Color(theme === 'dark' ? '#ff6a2b' : '#ff4500');
-  const cOut = new THREE.Color(theme === 'dark' ? '#7b9cff' : '#1d4ed8');
-  for (let i = 0; i < COUNT; i++) {
-    const r = Math.hypot(pos[i * 3], pos[i * 3 + 2]);
-    const mix = cIn.clone().lerp(cOut, Math.min(r / RADIUS, 1));
-    col[i * 3] = mix.r; col[i * 3 + 1] = mix.g; col[i * 3 + 2] = mix.b;
-  }
-  geo.attributes.color.needsUpdate = true;
-  mat.blending = theme === 'dark' ? THREE.AdditiveBlending : THREE.NormalBlending;
-}
-
-for (let i = 0; i < COUNT; i++) {
-  const i3 = i * 3;
-  const r = Math.pow(Math.random(), 1.4) * RADIUS;
-  const spin = r * 1.25;
-  const branch = ((i % BRANCHES) / BRANCHES) * Math.PI * 2;
-  const spread = (Math.random() - 0.5) * 0.65 * (1 - r / (RADIUS * 1.15));
-  pos[i3] = Math.cos(branch + spin) * r + spread;
-  pos[i3 + 1] = (Math.random() - 0.5) * 0.55 * (1 - r / RADIUS);
-  pos[i3 + 2] = Math.sin(branch + spin) * r + spread;
-}
-
-geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
-
-const mat = new THREE.PointsMaterial({
-  size: window.innerWidth < 768 ? 0.085 : 0.075,
-  map: particleTex,
-  sizeAttenuation: true,
-  depthWrite: false,
-  vertexColors: true,
-  transparent: true,
-  opacity: 0.95
+// 2. Smooth Card Entrance & Magnetic Hover
+document.querySelectorAll('.glass-card').forEach((card, i) => {
+  setTimeout(() => card.classList.add('visible'), 120 + i * 110);
 });
-updateGalaxyColors(savedTheme);
 
-const galaxy = new THREE.Points(geo, mat);
-galaxy.rotation.x = 0.42;
-scene.add(galaxy);
-
-let targetX = 0.42, targetY = 0;
-window.addEventListener('pointermove', (e) => {
-  targetY = ((e.clientX / window.innerWidth) - 0.5) * 0.85;
-  targetX = 0.42 + ((e.clientY / window.innerHeight) - 0.5) * 0.45;
-}, { passive: true });
+// 3. Native 60fps 3D Spiral Particle Galaxy (No CDN Required)
+const canvas = document.getElementById('galaxy-canvas');
+const ctx = canvas.getContext('2d');
+let W = canvas.width = window.innerWidth;
+let H = canvas.height = window.innerHeight;
 
 window.addEventListener('resize', () => {
-  camera.aspect = window.innerWidth / window.innerHeight;
-  camera.updateProjectionMatrix();
-  renderer.setSize(window.innerWidth, window.innerHeight);
+  W = canvas.width = window.innerWidth;
+  H = canvas.height = window.innerHeight;
 }, { passive: true });
 
-const clock = new THREE.Clock();
-(function animate() {
-  const t = clock.getElapsedTime();
-  galaxy.rotation.y += (t * 0.14 + targetY + window.scrollY * 0.0012 - galaxy.rotation.y) * 0.06;
-  galaxy.rotation.x += (targetX - galaxy.rotation.x) * 0.06;
-  renderer.render(scene, camera);
-  requestAnimationFrame(animate);
+const NUM = W < 768 ? 420 : 750;
+const ARMS = 4;
+const particles = Array.from({ length: NUM }, (_, i) => {
+  const frac = Math.pow(Math.random(), 1.2);
+  const r = frac * Math.min(W, H) * 0.68;
+  const arm = ((i % ARMS) / ARMS) * Math.PI * 2;
+  const spin = frac * 4.4;
+  return {
+    r,
+    baseAngle: arm + spin + (Math.random() - 0.5) * 0.48,
+    yOff: (Math.random() - 0.5) * 90 * (1 - frac),
+    size: (1 - frac * 0.5) * (W < 768 ? 2.6 : 3.1) + 0.8,
+    mix: frac
+  };
+});
+
+let rotY = 0, tiltX = 0.52, pointerX = 0, pointerY = 0;
+window.addEventListener('pointermove', (e) => {
+  pointerX = ((e.clientX / W) - 0.5) * 0.6;
+  pointerY = ((e.clientY / H) - 0.5) * 0.35;
+}, { passive: true });
+
+(function render() {
+  ctx.clearRect(0, 0, W, H);
+  const isDark = htmlEl.getAttribute('data-theme') === 'dark';
+  rotY += 0.0045 + window.scrollY * 0.00001;
+  const curTilt = tiltX + pointerY;
+  const cx = W * 0.5, cy = H * 0.46;
+
+  for (let i = 0; i < NUM; i++) {
+    const p = particles[i];
+    const a = p.baseAngle + rotY + pointerX;
+    const x3d = Math.cos(a) * p.r;
+    const z3d = Math.sin(a) * p.r;
+    const y3d = p.yOff * Math.cos(curTilt) - z3d * Math.sin(curTilt);
+    const zDepth = z3d * Math.cos(curTilt) + p.yOff * Math.sin(curTilt);
+
+    const fov = 520 / (520 + zDepth);
+    if (fov <= 0) continue;
+    const sx = cx + x3d * fov;
+    const sy = cy + y3d * fov;
+    const rad = p.size * fov;
+
+    ctx.beginPath();
+    ctx.arc(sx, sy, rad, 0, Math.PI * 2);
+    if (isDark) {
+      ctx.fillStyle = p.mix < 0.45
+        ? `rgba(255, 102, 36, ${0.85 * fov})`
+        : `rgba(120, 156, 255, ${0.78 * fov})`;
+    } else {
+      ctx.fillStyle = p.mix < 0.45
+        ? `rgba(235, 78, 12, ${0.72 * fov})`
+        : `rgba(37, 99, 235, ${0.62 * fov})`;
+    }
+    ctx.fill();
+  }
+  requestAnimationFrame(render);
 })();
