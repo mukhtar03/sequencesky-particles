@@ -1,134 +1,49 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pricing & Retainers — SequenceSky®</title>
-  <link rel="preconnect" href="https://googleapis.com">
-  <link href="https://googleapis.com" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=11" />
-  <style>
-    .page-top { max-width: 1240px; margin: 0 auto; padding: 130px 24px 36px; }
-    .bill-switch { display: inline-flex; gap: 6px; padding: 5px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); margin-top: 22px; }
-    .bill-opt { background: transparent; border: none; color: var(--muted); padding: 9px 18px; border-radius: 999px; font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer; transition: 0.25s; }
-    .bill-opt.active { background: var(--btn-bg); color: var(--btn-fg); font-weight: 600; }
-    .price-figure { font-size: 2.5rem; font-weight: 400; letter-spacing: -0.04em; color: var(--fg); margin: 4px 0; }
-    .price-figure span { font-size: 0.88rem; color: var(--muted); }
-    .tier-list { list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 0.86rem; color: var(--fg); margin: 8px 0 16px; flex: 1; }
-    .tier-list li::before { content: "+ "; color: var(--muted); }
-    .ps-card.featured { border-color: var(--fg); }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Pricing — SequenceSky</title>
+  <link rel="stylesheet" href="style.css?v=40">
 </head>
-<body>
-  <canvas id="particle-stage"></canvas>
-
-  <header class="ps-header">
-    <nav class="ps-nav">
-      <div class="ps-group left">
-        <a href="index.html">Home</a>
-        <a href="about.html">About</a>
-        <a href="works.html">Works</a>
-      </div>
-      <a href="index.html" class="ps-logo">SequenceSky<sup>®</sup></a>
-      <div class="ps-group right">
-        <a href="pricing.html" class="active">Pricing</a>
-        <a href="contact.html">Contact</a>
-        <button class="theme-pill" id="themeBtn" aria-label="Toggle Day/Night">☀</button>
-      </div>
-      <div class="mob-controls">
-        <button class="theme-pill" id="themeBtnMob" aria-label="Toggle Day/Night">☀</button>
-        <button class="ps-burger" id="burgerBtn" aria-label="Menu"><span></span><span></span></button>
-      </div>
+<body data-scene="torus">
+  <canvas id="webgl-stage" aria-hidden="true"></canvas>
+  <header class="topbar">
+    <a class="brand silver" href="index.html">SequenceSky</a>
+    <nav class="hud" aria-label="Site status">
+      <span id="studioClock"></span>
+      <span id="scrollHud">0%</span>
+      <button id="themeToggle" type="button" aria-label="Switch theme">☀</button>
+      <button id="menuToggle" type="button" aria-expanded="false" aria-controls="mobileDrawer">Menu</button>
     </nav>
-    <div class="ps-drawer" id="mobileDrawer">
-      <a href="index.html"><span>Home</span><span>⌄</span></a>
-      <a href="about.html"><span>About</span><span>⌄</span></a>
-      <a href="works.html"><span>Works</span><span>⌄</span></a>
-      <a href="pricing.html"><span>Pricing</span><span>⌄</span></a>
-      <a href="contact.html"><span>Contact</span><span>↗</span></a>
-    </div>
   </header>
-  <main>
-    <section class="page-top reveal">
-      <span class="micro-label">TRANSPARENT RETAINERS®</span>
-      <h1 class="editorial-h2" style="max-width: 17ch;">Flexible growth pods. Zero lock-in contracts.</h1>
-      <p class="editorial-p">Deploy a single high-converting system or scale with a dedicated AI, Paid Ads, and Media Studio pod.</p>
-      <div class="bill-switch">
-        <button class="bill-opt active" data-mode="m">Monthly</button>
-        <button class="bill-opt" data-mode="a">Annual (Save 20%)</button>
-      </div>
-    </section>
-
-    <section class="stage-grid" style="padding-top: 20px;">
-      <div class="ps-cards">
-        <div class="ps-card reveal">
-          <div class="card-top"><span>01</span><span>LAUNCH</span></div>
-          <h4>Starter System</h4>
-          <div class="price-figure" data-m="$950" data-a="$760">$950 <span>/ mo</span></div>
-          <p>Ideal for brands launching a sub-second web funnel with automated lead routing.</p>
-          <ul class="tier-list">
-            <li>Custom high-converting landing page</li>
-            <li>WhatsApp &amp; email instant lead capture</li>
-            <li>Technical SEO &amp; Google Business setup</li>
-            <li>2 kinetic short-form video ads / mo</li>
-          </ul>
-          <a href="contact.html?plan=Starter" class="capsule-btn" style="justify-content:center;">SELECT STARTER ↗</a>
-        </div>
-
-        <div class="ps-card featured reveal">
-          <div class="card-top"><span>02</span><span>MOST POPULAR</span></div>
-          <h4>Growth Engine</h4>
-          <div class="price-figure" data-m="$1,850" data-a="$1,480">$1,850 <span>/ mo</span></div>
-          <p>Complete 24/7 AI sales agent + multi-channel acquisition system built to scale pipeline.</p>
-          <ul class="tier-list">
-            <li>Multi-page interactive web system + CRM sync</li>
-            <li>24/7 Custom AI WhatsApp &amp; Web Sales Bot</li>
-            <li>Google Ads + Meta Ads management &amp; CRO</li>
-            <li>Full-stack SEO &amp; AI Search (GEO)</li>
-            <li>6 UGC &amp; Motion Graphics video ads / mo</li>
-          </ul>
-          <a href="contact.html?plan=Growth" class="capsule-btn" style="justify-content:center;">SELECT GROWTH ↗</a>
-        </div>
-
-        <div class="ps-card reveal">
-          <div class="card-top"><span>03</span><span>ENTERPRISE</span></div>
-          <h4>Scale Partner</h4>
-          <div class="price-figure" data-m="$3,400" data-a="$2,720">$3,400 <span>/ mo</span></div>
-          <p>Dedicated AI engineering, omni-channel paid scaling, and high-volume media lab.</p>
-          <ul class="tier-list">
-            <li>Multi-agent AI voice + CRM automation pipelines</li>
-            <li>Full-funnel Google, Meta &amp; YouTube ad scaling</li>
-            <li>15+ monthly UGC, Brand &amp; 3D Motion ads</li>
-            <li>Custom KPI dashboards &amp; weekly sprints</li>
-          </ul>
-          <a href="contact.html?plan=Scale" class="capsule-btn" style="justify-content:center;">SELECT SCALE ↗</a>
-        </div>
-      </div>
+  <aside id="mobileDrawer" hidden>
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="works.html">Works</a>
+    <a href="pricing.html">Pricing</a>
+    <a href="contact.html">Contact</a>
+  </aside>
+  <main class="shell">
+    <h1 class="silver">Monthly plans</h1>
+    <div role="group" aria-label="Billing cycle">
+      <button type="button" data-cycle="mo" aria-pressed="true">Monthly</button>
+      <button type="button" data-cycle="yr" aria-pressed="false">Yearly (-20%)</button>
+    </div>
+    <section class="plans">
+      <article><h2>Starter</h2><p data-mo="950" data-yr="760">$950/mo</p><p>Single page, lead alerts, site hygiene.</p><a href="contact.html?tier=starter">Pick</a></article>
+      <article><h2>Growth</h2><p data-mo="1850" data-yr="1480">$1,850/mo</p><p>Full site, chat bot, search and ads.</p><a href="contact.html?tier=growth">Pick</a></article>
+      <article><h2>Scale</h2><p data-mo="3400" data-yr="2720">$3,400/mo</p><p>Multi-bot flows, ads, clips, weekly review.</p><a href="contact.html?tier=scale">Pick</a></article>
     </section>
   </main>
-
-  <footer class="ps-footer">
-    <div class="footer-brand">sequenceSky<sup>®</sup></div>
-    <div class="footer-links">
-      <a href="index.html">Home</a>
-      <a href="about.html">About</a>
-      <a href="works.html">Works</a>
-      <a href="pricing.html">Pricing</a>
-      <a href="contact.html">Contact</a>
-      <a href="https://wa.me" target="_blank" rel="noopener">WhatsApp ↗</a>
-    </div>
-    <div class="footer-copy">© 2026 SequenceSky®. All rights reserved.</div>
-  </footer>
-
-  <script src="script.js?v=11"></script>
+  <script src="script.js?v=40" defer></script>
   <script>
-    document.querySelectorAll('.bill-opt').forEach(btn => {
+    document.querySelectorAll('[data-cycle]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        document.querySelectorAll('.bill-opt').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        const mode = btn.dataset.mode;
-        document.querySelectorAll('.price-figure').forEach(el => {
-          el.innerHTML = `${mode === 'a' ? el.dataset.a : el.dataset.m} <span>/ mo</span>`;
+        const mode = btn.dataset.cycle;
+        document.querySelectorAll('[data-cycle]').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        document.querySelectorAll('[data-mo]').forEach((el) => {
+          el.textContent = `$${Number(el.dataset[mode]).toLocaleString('en-US')}/mo`;
         });
       });
     });
