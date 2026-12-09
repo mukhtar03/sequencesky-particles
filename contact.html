@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Start Your Project — SequenceSky®</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link href="https://googleapis.com" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .contact-grid { display: grid; grid-template-columns: 1.3fr 0.9fr; gap: 22px; padding-bottom: 64px; }
+    .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+    .field label { font-size: 0.8rem; color: var(--muted); font-family: 'JetBrains Mono', monospace; }
+    .field input, .field select, .field textarea {
+      background: rgba(255,255,255,0.04); border: 1px solid var(--border); color: var(--fg);
+      padding: 13px 15px; border-radius: 14px; font-family: inherit; font-size: 0.94rem; outline: none;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--accent); }
+    @media (max-width: 860px) { .contact-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <canvas id="galaxy-canvas"></canvas>
+  <header class="nav-wrap">
+    <nav class="nav-glass">
+      <a href="index.html" class="brand">SequenceSky<sup>®</sup></a>
+      <div class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="works.html">Works</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="contact.html" class="active">Contact</a>
+      </div>
+      <div class="nav-actions">
+        <button id="themeToggle" class="icon-btn" aria-label="Toggle Theme">☀</button>
+        <a href="https://wa.me" target="_blank" rel="noopener" class="pill-btn sm"><span>WhatsApp ↗</span></a>
+        <button id="menuBtn" class="menu-btn" aria-label="Menu">☰</button>
+      </div>
+    </nav>
+  </header>
+  <main class="container">
+    <section class="hero" style="padding-bottom: 28px;">
+      <span class="mono-tag">BOOK FREE STRATEGY &amp; SYSTEM AUDIT</span>
+      <h1 class="display-title" style="max-width: 16ch;">Let’s build your growth engine.</h1>
+      <p class="hero-sub">Select your target service or retainer below and launch an instant strategy brief directly to our team on WhatsApp.</p>
+    </section>
+
+    <section class="contact-grid">
+      <form class="glass-card" id="projectForm">
+        <div class="field">
+          <label for="fullName">FULL NAME *</label>
+          <input type="text" id="fullName" required placeholder="Alex Rivera" />
+        </div>
+        <div class="field">
+          <label for="workEmail">WORK EMAIL *</label>
+          <input type="email" id="workEmail" required placeholder="alex@company.com" />
+        </div>
+        <div class="field">
+          <label for="serviceSelect">INTERESTED SERVICE OR PLAN</label>
+          <select id="serviceSelect">
+            <option value="AI Bots & WhatsApp Agents">01A • AI Bots &amp; WhatsApp Agents</option>
+            <option value="Autonomous AI Voice & Research Agents">01B • Autonomous AI Voice &amp; Research Agents</option>
+            <option value="End-to-End CRM & Workflow Automation">01C • End-to-End CRM &amp; Workflow Automation</option>
+            <option value="High-End 3D Website Design">02A • High-End 3D Website Design</option>
+            <option value="Technical SEO & AI Search (GEO)">02B • Technical SEO &amp; AI Search (GEO)</option>
+            <option value="Google Ads & Meta Ads Scaling">02C • Google Ads &amp; Meta Ads Scaling</option>
+            <option value="Direct-Response Brand Video Ads">03A • Direct-Response Brand Video Ads</option>
+            <option value="Creator-Led UGC Ad Packs">03B • Creator-Led UGC Ad Packs</option>
+            <option value="3D Motion Graphics & Reels">03C • 3D Motion Graphics &amp; Reels</option>
+            <option value="Starter System ($950/mo)">Plan • Starter System ($950/mo)</option>
+            <option value="Growth Engine ($1,850/mo)">Plan • Growth Engine ($1,850/mo)</option>
+            <option value="Scale Partner ($3,400/mo)">Plan • Scale Partner ($3,400/mo)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="projectGoal">PROJECT GOALS &amp; TIMELINE</label>
+          <textarea id="projectGoal" rows="4" placeholder="Tell us about your current funnel, ad spend, or automation goals..."></textarea>
+        </div>
+        <button type="submit" class="pill-btn primary" style="width:100%; cursor:pointer;"><span>Send via WhatsApp &amp; Book Audit ↗</span></button>
+      </form>
+
+      <aside class="glass-card">
+        <span class="mono-tag">DIRECT CHANNELS</span>
+        <h3>Fast-Track Response</h3>
+        <p>Prefer messaging directly without a form? Tap below to start an instant chat with our engineering and growth desk.</p>
+        <a href="https://wa.me." target="_blank" rel="noopener" class="pill-btn ghost"><span>Chat on WhatsApp (+91 8446666034) ↗</span></a>
+        <div style="margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border);">
+          <span class="mono-tag">SLA &amp; OWNERSHIP</span>
+          <p style="margin-top: 8px; font-size: 0.88rem;">100% of custom websites, AI workflows, and video assets become your intellectual property upon completion.</p>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <div class="footer-bottom">
+      <span>© 2026 SequenceSky®. All rights reserved.</span>
+      <a href="index.html">Back to Home ↑</a>
+    </div>
+  </footer>
+  <script src="https://cloudflare.com"></script>
+  <script src="script.js"></script>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const pick = params.get('service') || params.get('plan');
+    if (pick) {
+      const sel = document.getElementById('serviceSelect');
+      for (const opt of sel.options) {
+        if (opt.value.toLowerCase().includes(pick.replace('-', ' ').toLowerCase())) {
+          opt.selected = true; break;
+        }
+      }
+    }
+    document.getElementById('projectForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('fullName').value.trim();
+      const email = document.getElementById('workEmail').value.trim();
+      const svc = document.getElementById('serviceSelect').value;
+      const goal = document.getElementById('projectGoal').value.trim();
+      const msg = `Hi SequenceSky!%0A*Name:* ${encodeURIComponent(name)}%0A*Email:* ${encodeURIComponent(email)}%0A*Interest:* ${encodeURIComponent(svc)}%0A*Goal:* ${encodeURIComponent(goal || 'Free Growth Audit')}`;
+      const isMobile = /Android|iPhone|iPad/i.test(navigator.userAgent);
+      window.open(isMobile ? `whatsapp://send?phone=918446666034&text=${msg}` : `https://wa.me{msg}`, '_blank');
+    });
+  </script>
+</body>
+</html>
