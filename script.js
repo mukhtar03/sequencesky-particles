@@ -318,55 +318,28 @@
   });
 })();
 (() => {
-  // 1. Clean diagonal arrows (↗) into clean studio arrows (→) across menu & buttons
-  document.querySelectorAll('#mobileDrawer a, .mobile-drawer a, .cta-pill, .btn-3d').forEach((el) => {
-    if (el.textContent.includes('↗') || el.textContent.includes('▽')) {
-      el.textContent = el.textContent.replace(/[↗▽]/g, '→');
-    }
-  });
+  // 1. Clean 3D Menu Toggle (hides backside text over live WebGL)
+  const drawer = document.getElementById('mobileDrawer');
+  const toggle = document.getElementById('menuToggle');
+  function syncMenu(open) {
+    if (!drawer || !toggle) return;
+    drawer.hidden = !open;
+    document.body.classList.toggle('menu-open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.textContent = open ? '✕' : '☰';
+  }
+  syncMenu(false);
+  window.addEventListener('pageshow', () => syncMenu(false));
+  if (toggle && drawer) {
+    toggle.addEventListener('click', (e) => { e.stopImmediatePropagation(); syncMenu(drawer.hidden); }, true);
+    drawer.querySelectorAll('a').forEach((a) => {
+      a.textContent = a.textContent.replace(/[↗▽]/g, '→');
+      a.addEventListener('click', () => syncMenu(false));
+    });
+  }
 
-  // 2. 3D Layered Book-Stack Carousel (Horizontal User Swipe)
-  document.querySelectorAll('.v-carousel, .ring-wrap').forEach((deck) => {
-    const pages = Array.from(deck.querySelectorAll('.v-slide, .ring-card'));
-    if (!pages.length) return;
-    let active = 0;
-    let startX = 0;
-
-    function layoutBook() {
-      pages.forEach((page, i) => {
-        const diff = i - active;
-        if (diff < 0) {
-          // Turned past pages flip open to the left like a book
-          page.style.transform = `translateX(-115%) rotateY(-38deg) scale(0.9)`;
-          page.style.opacity = '0';
-          page.style.pointerEvents = 'none';
-          page.style.zIndex = String(i);
-        } else {
-          // Stacked upcoming pages sit layered behind the active page
-          const depth = Math.min(diff, 3);
-          page.style.transform = `translate3d(${depth * 10}px, ${depth * 10}px, ${-depth * 45}px) rotateY(${-depth * 3}deg) scale(${1 - depth * 0.04})`;
-          page.style.opacity = diff > 2 ? '0' : String(1 - depth * 0.22);
-          page.style.pointerEvents = diff === 0 ? 'auto' : 'none';
-          page.style.zIndex = String(pages.length - diff);
-        }
-      });
-    }
-
-    deck.addEventListener('pointerdown', (e) => { startX = e.clientX; }, { passive: true });
-    deck.addEventListener('pointerup', (e) => {
-      const dx = e.clientX - startX;
-      if (Math.abs(dx) < 35) return;
-      if (dx < 0) active = (active + 1) % pages.length;
-      else active = (active - 1 + pages.length) % pages.length;
-      layoutBook();
-    }, { passive: true });
-
-    layoutBook();
-  });
-})();
-
-(() => {
-  const techPhotos = [
+  // 2. Smooth 60fps User-Controlled 3D Cylindrical Ring Carousel (Zero Lag)
+    const techVisuals = [
     'https://unsplash.com',
     'https://unsplash.com',
     'https://unsplash.com',
@@ -374,96 +347,118 @@
     'https://unsplash.com',
     'https://unsplash.com'
   ];
+  
 
   document.querySelectorAll('.v-carousel, .ring-wrap').forEach((ring, rIdx) => {
     const orig = Array.from(ring.querySelectorAll('.v-slide, .ring-card'));
     if (!orig.length) return;
 
-    // Wrap ring in 3D orbit stage + live active caption below (like video reference)
+    // Extract clean data from each slide before building pure visual cylinder
+    const items = orig.map((el, idx) => ({
+      eye: (el.querySelector('.eyebrow, .mono-tag, .label')?.textContent || `0${idx + 1} • CAPABILITY`).trim(),
+      title: (el.querySelector('h3, h2')?.textContent || 'SequenceSky System').trim(),
+      desc: (el.querySelector('p')?.textContent || '').trim(),
+      href: el.querySelector('a')?.getAttribute('href') || 'contact.html',
+      cta: (el.querySelector('a')?.textContent || 'Explore →').replace(/[↗▽]/g, '→').trim(),
+      img: el.dataset.img || techVisuals[(idx + rIdx * 2) % techVisuals.length]
+    }));
+
     const stage = document.createElement('div');
     stage.className = 'orbit-stage';
+    const viewport = document.createElement('div');
+    viewport.className = 'orbit-viewport';
+    const info = document.createElement('div');
+    info.className = 'orbit-info';
+    info.innerHTML = `<span class="eyebrow"></span><h3 class="silver"></h3><p></p><a class="cta-pill" href="contact.html"></a>`;
+
     ring.parentNode.insertBefore(stage, ring);
-    stage.appendChild(ring);
+    viewport.appendChild(ring);
+    stage.appendChild(viewport);
+    stage.appendChild(info);
 
-    const caption = document.createElement('div');
-    caption.className = 'orbit-caption';
-    caption.innerHTML = `<span class="eyebrow">01 / SYSTEM</span><strong class="silver"></strong>`;
-    stage.appendChild(caption);
-
-    // Clone slides so ring always has 10 cards forming a full 360° 3D cylinder
-    while (ring.children.length < 10) {
-      orig.forEach((node) => {
-        if (ring.children.length < 10) ring.appendChild(node.cloneNode(true));
-      });
+    // Build 10-card 360° cylinder matching reference geometry
+    ring.innerHTML = '';
+    const total = 10;
+    for (let i = 0; i < total; i++) {
+      const data = items[i % items.length];
+      const card = document.createElement('div');
+      card.className = 'v-slide';
+      card.style.backgroundImage = `url("${data.img}")`;
+      card.dataset.idx = String(i % items.length);
+      ring.appendChild(card);
     }
 
     const cards = Array.from(ring.children);
-    const total = cards.length;
-    const radius = window.innerWidth < 520 ? 255 : 340;
-    let angle = 0;
+    const radius = window.innerWidth < 520 ? 195 : 290;
+    const stepDeg = 360 / total;
+    let currentDeg = 0;
+    let targetDeg = 0;
     let dragging = false;
-    let lastX = 0;
-    let velocity = 0.16;
+    let startX = 0;
+    let lastActive = -1;
 
-    cards.forEach((c, i) => {
-      const img = c.dataset.img || techPhotos[(i + rIdx * 2) % techPhotos.length];
-      c.style.setProperty('--bg-img', `url("${img}")`);
-    });
+    function updateInfo(itemIdx) {
+      if (itemIdx === lastActive) return;
+      lastActive = itemIdx;
+      const d = items[itemIdx];
+      info.querySelector('.eyebrow').textContent = d.eye;
+      info.querySelector('h3').textContent = d.title;
+      info.querySelector('p').textContent = d.desc;
+      const btn = info.querySelector('a');
+      btn.href = d.href;
+      btn.textContent = d.cta;
+    }
 
     stage.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('a')) return;
       dragging = true;
-      lastX = e.clientX;
-      velocity = 0;
+      startX = e.clientX;
     }, { passive: true });
 
     window.addEventListener('pointermove', (e) => {
       if (!dragging) return;
-      const dx = e.clientX - lastX;
-      lastX = e.clientX;
-      angle += dx * 0.42;
-      velocity = dx * 0.15;
+      const dx = e.clientX - startX;
+      startX = e.clientX;
+      targetDeg += dx * 0.55;
     }, { passive: true });
 
     window.addEventListener('pointerup', () => {
       if (!dragging) return;
       dragging = false;
-      if (Math.abs(velocity) < 0.08) velocity = 0.16;
+      // Snap cleanly to nearest 3D card face
+      targetDeg = Math.round(targetDeg / stepDeg) * stepDeg;
     }, { passive: true });
 
-    function spin() {
-      if (!dragging) {
-        angle -= velocity;
-        velocity *= 0.96;
-        if (Math.abs(velocity) < 0.14) velocity = velocity < 0 ? -0.14 : 0.14;
-      }
-
-      let frontCard = cards[0];
-      let maxZ = -9999;
+    function render() {
+      currentDeg += (targetDeg - currentDeg) * 0.14;
+      let frontIdx = 0;
+      let bestZ = -9999;
 
       cards.forEach((c, i) => {
-        const theta = ((360 / total) * i + angle) * (Math.PI / 180);
-        const x = Math.sin(theta) * radius;
-        const z = Math.cos(theta) * radius;
-        const norm = (z + radius) / (2 * radius); // 1 at front, 0 at back
-        const scale = 0.68 + norm * 0.34;
-        const bright = 0.32 + norm * 0.72;
+        const rad = ((stepDeg * i + currentDeg) * Math.PI) / 180;
+        const x = Math.sin(rad) * radius;
+        const z = Math.cos(rad) * radius;
+        const depth = (z + radius) / (2 * radius); // 1 front, 0 back
+        const scale = 0.66 + depth * 0.34;
+        const opacity = 0.25 + depth * 0.75;
 
         c.style.transform = `translate3d(${x.toFixed(1)}px, 0px, ${z.toFixed(1)}px) scale(${scale.toFixed(3)})`;
-        c.style.filter = `brightness(${bright.toFixed(2)})`;
-        c.style.zIndex = String(Math.round(norm * 100));
-        c.style.pointerEvents = norm > 0.85 ? 'auto' : 'none';
+        c.style.opacity = opacity.toFixed(2);
+        c.style.zIndex = String(Math.round(depth * 100));
 
-        if (z > maxZ) { maxZ = z; frontCard = c; }
+        if (z > bestZ) {
+          bestZ = z;
+          frontIdx = Number(c.dataset.idx);
+        }
       });
 
-      const titleEl = frontCard.querySelector('h3, h2');
-      const eyeEl = frontCard.querySelector('.eyebrow');
-      if (titleEl) caption.querySelector('strong').textContent = titleEl.textContent;
-      if (eyeEl) caption.querySelector('.eyebrow').textContent = eyeEl.textContent;
-
-      requestAnimationFrame(spin);
+      updateInfo(frontIdx);
+      requestAnimationFrame(render);
     }
-    requestAnimationFrame(spin);
+    updateInfo(0);
+    requestAnimationFrame(render);
   });
 })();
+
+
 
