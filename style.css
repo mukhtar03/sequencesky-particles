@@ -303,4 +303,64 @@ main {
   gap: 18px;
   justify-content: center;
 }
+/* v=42 Cinematic Typography, Transparent Menu, Section Gaps & Click Pulse */
+@import url('https://googleapis.com');
+
+body {
+  font-family: 'Inter', -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, .brand, .wordmark-hero {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  text-shadow: 0 4px 28px rgba(0, 0, 0, 0.65);
+}
+[data-theme="light"] h1, [data-theme="light"] h2, [data-theme="light"] h3 {
+  text-shadow: 0 2px 18px rgba(255, 255, 255, 0.85);
+}
+h1 { font-size: clamp(2.25rem, 8.2vw, 3.6rem); font-weight: 800; line-height: 1.08; }
+h2 { font-size: clamp(1.65rem, 6vw, 2.4rem); font-weight: 700; line-height: 1.15; }
+h3 { font-size: clamp(1.25rem, 4.6vw, 1.55rem); font-weight: 600; }
+
+/* Generous boxless separation so sections never blend together */
+main, main.shell { gap: 112px !important; padding-top: 118px !important; }
+section { padding: 12px 0; }
+p, .lead, .desc {
+  max-width: 36ch !important;
+  font-size: 1.05rem !important;
+  line-height: 1.72 !important;
+  color: rgba(244, 245, 248, 0.9) !important;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.85);
+}
+[data-theme="light"] p {
+  color: rgba(11, 12, 16, 0.88) !important;
+  text-shadow: 0 1px 12px rgba(255, 255, 255, 0.9);
+}
+
+/* Transparent glass menu so 3D particles stay visible behind links */
+#mobileDrawer, .mobile-drawer {
+  background: rgba(5, 5, 7, 0.52) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+[data-theme="light"] #mobileDrawer, [data-theme="light"] .mobile-drawer {
+  background: rgba(244, 245, 248, 0.56) !important;
+}
+
+/* Transparent click ripple animation anywhere on screen */
+.tap-pulse {
+  position: fixed;
+  width: 18px;
+  height: 18px;
+  margin: -9px 0 0 -9px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.65);
+  background: radial-gradient(circle, rgba(255, 106, 0, 0.25) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 9999;
+  animation: pulseOut 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+@keyframes pulseOut {
+  0% { transform: scale(0.4); opacity: 0.95; }
+  100% { transform: scale(4.8); opacity: 0; }
+}
 
