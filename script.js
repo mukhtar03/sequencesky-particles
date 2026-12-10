@@ -337,8 +337,8 @@
       a.addEventListener('click', () => syncMenu(false));
     });
   }
-    
-  // 2. Full-Width 3D Diagonal Stack Gallery (Zero-Lag GPU Transitions, 3 Active + 6 Reserved)
+
+  // 2. 60fps Mobile-First 3D Diagonal Stack Gallery (Background Locked on Swipe)
   document.querySelectorAll('.v-carousel, .ring-wrap').forEach((deck) => {
     const orig = Array.from(deck.querySelectorAll('.v-slide, .ring-card'));
     if (!orig.length) return;
@@ -375,8 +375,9 @@
     let startX = 0;
 
     function layoutStack() {
-      const stepX = window.innerWidth < 520 ? 54 : 115;
-      const stepY = window.innerWidth < 520 ? 18 : 24;
+      const isMob = window.innerWidth < 600;
+      const stepX = isMob ? 72 : 135;
+      const stepY = isMob ? -22 : -28;
 
       cards.forEach((c, i) => {
         let diff = i - active;
@@ -384,25 +385,30 @@
         if (diff < -total / 2) diff += total;
 
         const abs = Math.abs(diff);
-        if (abs > 3) {
+        if (abs > 2) {
           c.style.opacity = '0';
           c.style.pointerEvents = 'none';
-          c.style.transform = `translate3d(${diff * stepX}px, ${diff * stepY}px, -420px) scale(0.65)`;
+          c.style.transform = `translate3d(${diff * stepX}px, ${diff * stepY}px, -320px) scale(0.7)`;
           return;
         }
 
         const x = diff * stepX;
         const y = diff * stepY;
-        const z = -abs * 110;
-        const rotY = diff * -16;
-        const scale = 1 - abs * 0.11;
+        const z = -abs * 115;
+        const rotY = diff * -20;
+        const scale = 1 - abs * 0.13;
 
         c.style.transform = `translate3d(${x}px, ${y}px, ${z}px) rotateY(${rotY}deg) scale(${scale.toFixed(2)})`;
-        c.style.opacity = String(1 - abs * 0.24);
-        c.style.zIndex = String(20 - abs);
+        c.style.opacity = String(1 - abs * 0.28);
+        c.style.zIndex = String(10 - abs);
         c.style.pointerEvents = diff === 0 ? 'auto' : 'none';
       });
     }
+
+    // Stop pointer/touch events from bubbling so WebGL background stays rock-steady while swiping
+    ['pointerdown', 'pointermove', 'touchstart', 'touchmove'].forEach((evt) => {
+      stage.addEventListener(evt, (e) => e.stopPropagation(), { passive: true });
+    });
 
     stage.addEventListener('pointerdown', (e) => {
       if (e.target.closest('a')) return;
@@ -410,8 +416,9 @@
     }, { passive: true });
 
     stage.addEventListener('pointerup', (e) => {
+      e.stopPropagation();
       const dx = e.clientX - startX;
-      if (Math.abs(dx) < 28) return;
+      if (Math.abs(dx) < 26) return;
       active = dx < 0 ? (active + 1) % total : (active - 1 + total) % total;
       layoutStack();
     }, { passive: true });
