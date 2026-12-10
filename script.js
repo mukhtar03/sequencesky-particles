@@ -191,3 +191,53 @@
   };
   requestAnimationFrame(render);
 })();
+
+(() => {
+  const drawer = document.getElementById('mobileDrawer');
+  const toggle = document.getElementById('menuToggle');
+  const canvas = document.getElementById('webgl-stage');
+
+  function setMenu(open) {
+    if (!drawer || !toggle) return;
+    drawer.hidden = !open;
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.textContent = open ? '✕' : '☰';
+    document.body.style.overflow = open ? 'hidden' : '';
+  }
+
+  setMenu(false);
+  window.addEventListener('pageshow', () => setMenu(false));
+
+  if (toggle && drawer) {
+    toggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setMenu(drawer.hidden);
+    });
+    drawer.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => setMenu(false));
+    });
+  }
+
+  function onScrollZoom() {
+    const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    const pct = Math.min(1, Math.max(0, window.scrollY / max));
+    if (canvas) {
+      const zoom = 1 + pct * 0.45;
+      canvas.style.transform = `scale(${zoom.toFixed(3)})`;
+    }
+    const hud = document.getElementById('scrollHud');
+    if (hud) hud.textContent = `DEPTH ${String(Math.round(pct * 100)).padStart(3, '0')}%`;
+  }
+  window.addEventListener('scroll', onScrollZoom, { passive: true });
+  onScrollZoom();
+
+  document.querySelectorAll('.v-carousel').forEach((track) => {
+    const slides = track.querySelectorAll('.v-slide');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        entry.target.classList.toggle('is-flipped', entry.intersectionRatio < 0.6);
+      });
+    }, { root: track, threshold: [0.2, 0.6, 0.9] });
+    slides.forEach((s) => io.observe(s));
+  });
+})();
