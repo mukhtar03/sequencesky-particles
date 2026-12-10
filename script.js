@@ -337,128 +337,91 @@
       a.addEventListener('click', () => syncMenu(false));
     });
   }
-
-  // 2. Smooth 60fps User-Controlled 3D Cylindrical Ring Carousel (Zero Lag)
-    const techVisuals = [
-    'https://unsplash.com',
-    'https://unsplash.com',
-    'https://unsplash.com',
-    'https://unsplash.com',
-    'https://unsplash.com',
-    'https://unsplash.com'
-  ];
-  
-
-  document.querySelectorAll('.v-carousel, .ring-wrap').forEach((ring, rIdx) => {
-    const orig = Array.from(ring.querySelectorAll('.v-slide, .ring-card'));
+    
+  // 2. Full-Width 3D Diagonal Stack Gallery (Zero-Lag GPU Transitions, 3 Active + 6 Reserved)
+  document.querySelectorAll('.v-carousel, .ring-wrap').forEach((deck) => {
+    const orig = Array.from(deck.querySelectorAll('.v-slide, .ring-card'));
     if (!orig.length) return;
 
-    // Extract clean data from each slide before building pure visual cylinder
-    const items = orig.map((el, idx) => ({
-      eye: (el.querySelector('.eyebrow, .mono-tag, .label')?.textContent || `0${idx + 1} • CAPABILITY`).trim(),
-      title: (el.querySelector('h3, h2')?.textContent || 'SequenceSky System').trim(),
+    const items = orig.slice(0, 3).map((el, idx) => ({
+      eye: (el.querySelector('.eyebrow, .mono-tag, .label')?.textContent || `0${idx + 1} • SYSTEM`).trim(),
+      title: (el.querySelector('h3, h2')?.textContent || 'SequenceSky').trim(),
       desc: (el.querySelector('p')?.textContent || '').trim(),
       href: el.querySelector('a')?.getAttribute('href') || 'contact.html',
-      cta: (el.querySelector('a')?.textContent || 'Explore →').replace(/[↗▽]/g, '→').trim(),
-      img: el.dataset.img || techVisuals[(idx + rIdx * 2) % techVisuals.length]
+      cta: (el.querySelector('a')?.textContent || 'Explore →').replace(/[↗▽]/g, '→').trim()
     }));
 
     const stage = document.createElement('div');
-    stage.className = 'orbit-stage';
-    const viewport = document.createElement('div');
-    viewport.className = 'orbit-viewport';
-    const info = document.createElement('div');
-    info.className = 'orbit-info';
-    info.innerHTML = `<span class="eyebrow"></span><h3 class="silver"></h3><p></p><a class="cta-pill" href="contact.html"></a>`;
+    stage.className = 'stack-stage';
+    deck.parentNode.insertBefore(stage, deck);
+    stage.appendChild(deck);
 
-    ring.parentNode.insertBefore(stage, ring);
-    viewport.appendChild(ring);
-    stage.appendChild(viewport);
-    stage.appendChild(info);
-
-    // Build 10-card 360° cylinder matching reference geometry
-    ring.innerHTML = '';
-    const total = 10;
+    deck.innerHTML = '';
+    const total = 9;
     for (let i = 0; i < total; i++) {
-      const data = items[i % items.length];
       const card = document.createElement('div');
       card.className = 'v-slide';
-      card.style.backgroundImage = `url("${data.img}")`;
-      card.dataset.idx = String(i % items.length);
-      ring.appendChild(card);
+      if (i < items.length) {
+        const d = items[i];
+        card.innerHTML = `<span class="eyebrow">${d.eye}</span><h3>${d.title}</h3><p>${d.desc}</p><a class="cta-pill" href="${d.href}">${d.cta}</a>`;
+      } else {
+        card.classList.add('is-reserved');
+      }
+      deck.appendChild(card);
     }
 
-    const cards = Array.from(ring.children);
-    const radius = window.innerWidth < 520 ? 195 : 290;
-    const stepDeg = 360 / total;
-    let currentDeg = 0;
-    let targetDeg = 0;
-    let dragging = false;
+    const cards = Array.from(deck.children);
+    let active = 0;
     let startX = 0;
-    let lastActive = -1;
 
-    function updateInfo(itemIdx) {
-      if (itemIdx === lastActive) return;
-      lastActive = itemIdx;
-      const d = items[itemIdx];
-      info.querySelector('.eyebrow').textContent = d.eye;
-      info.querySelector('h3').textContent = d.title;
-      info.querySelector('p').textContent = d.desc;
-      const btn = info.querySelector('a');
-      btn.href = d.href;
-      btn.textContent = d.cta;
+    function layoutStack() {
+      const stepX = window.innerWidth < 520 ? 54 : 115;
+      const stepY = window.innerWidth < 520 ? 18 : 24;
+
+      cards.forEach((c, i) => {
+        let diff = i - active;
+        if (diff > total / 2) diff -= total;
+        if (diff < -total / 2) diff += total;
+
+        const abs = Math.abs(diff);
+        if (abs > 3) {
+          c.style.opacity = '0';
+          c.style.pointerEvents = 'none';
+          c.style.transform = `translate3d(${diff * stepX}px, ${diff * stepY}px, -420px) scale(0.65)`;
+          return;
+        }
+
+        const x = diff * stepX;
+        const y = diff * stepY;
+        const z = -abs * 110;
+        const rotY = diff * -16;
+        const scale = 1 - abs * 0.11;
+
+        c.style.transform = `translate3d(${x}px, ${y}px, ${z}px) rotateY(${rotY}deg) scale(${scale.toFixed(2)})`;
+        c.style.opacity = String(1 - abs * 0.24);
+        c.style.zIndex = String(20 - abs);
+        c.style.pointerEvents = diff === 0 ? 'auto' : 'none';
+      });
     }
 
     stage.addEventListener('pointerdown', (e) => {
       if (e.target.closest('a')) return;
-      dragging = true;
       startX = e.clientX;
     }, { passive: true });
 
-    window.addEventListener('pointermove', (e) => {
-      if (!dragging) return;
+    stage.addEventListener('pointerup', (e) => {
       const dx = e.clientX - startX;
-      startX = e.clientX;
-      targetDeg += dx * 0.55;
+      if (Math.abs(dx) < 28) return;
+      active = dx < 0 ? (active + 1) % total : (active - 1 + total) % total;
+      layoutStack();
     }, { passive: true });
 
-    window.addEventListener('pointerup', () => {
-      if (!dragging) return;
-      dragging = false;
-      // Snap cleanly to nearest 3D card face
-      targetDeg = Math.round(targetDeg / stepDeg) * stepDeg;
-    }, { passive: true });
-
-    function render() {
-      currentDeg += (targetDeg - currentDeg) * 0.14;
-      let frontIdx = 0;
-      let bestZ = -9999;
-
-      cards.forEach((c, i) => {
-        const rad = ((stepDeg * i + currentDeg) * Math.PI) / 180;
-        const x = Math.sin(rad) * radius;
-        const z = Math.cos(rad) * radius;
-        const depth = (z + radius) / (2 * radius); // 1 front, 0 back
-        const scale = 0.66 + depth * 0.34;
-        const opacity = 0.25 + depth * 0.75;
-
-        c.style.transform = `translate3d(${x.toFixed(1)}px, 0px, ${z.toFixed(1)}px) scale(${scale.toFixed(3)})`;
-        c.style.opacity = opacity.toFixed(2);
-        c.style.zIndex = String(Math.round(depth * 100));
-
-        if (z > bestZ) {
-          bestZ = z;
-          frontIdx = Number(c.dataset.idx);
-        }
-      });
-
-      updateInfo(frontIdx);
-      requestAnimationFrame(render);
-    }
-    updateInfo(0);
-    requestAnimationFrame(render);
+    layoutStack();
+    window.addEventListener('resize', layoutStack, { passive: true });
   });
 })();
+
+    
 
 
 
