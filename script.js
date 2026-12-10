@@ -317,4 +317,51 @@
     }, { passive: true });
   });
 })();
+(() => {
+  // 1. Clean diagonal arrows (↗) into clean studio arrows (→) across menu & buttons
+  document.querySelectorAll('#mobileDrawer a, .mobile-drawer a, .cta-pill, .btn-3d').forEach((el) => {
+    if (el.textContent.includes('↗') || el.textContent.includes('▽')) {
+      el.textContent = el.textContent.replace(/[↗▽]/g, '→');
+    }
+  });
+
+  // 2. 3D Layered Book-Stack Carousel (Horizontal User Swipe)
+  document.querySelectorAll('.v-carousel, .ring-wrap').forEach((deck) => {
+    const pages = Array.from(deck.querySelectorAll('.v-slide, .ring-card'));
+    if (!pages.length) return;
+    let active = 0;
+    let startX = 0;
+
+    function layoutBook() {
+      pages.forEach((page, i) => {
+        const diff = i - active;
+        if (diff < 0) {
+          // Turned past pages flip open to the left like a book
+          page.style.transform = `translateX(-115%) rotateY(-38deg) scale(0.9)`;
+          page.style.opacity = '0';
+          page.style.pointerEvents = 'none';
+          page.style.zIndex = String(i);
+        } else {
+          // Stacked upcoming pages sit layered behind the active page
+          const depth = Math.min(diff, 3);
+          page.style.transform = `translate3d(${depth * 10}px, ${depth * 10}px, ${-depth * 45}px) rotateY(${-depth * 3}deg) scale(${1 - depth * 0.04})`;
+          page.style.opacity = diff > 2 ? '0' : String(1 - depth * 0.22);
+          page.style.pointerEvents = diff === 0 ? 'auto' : 'none';
+          page.style.zIndex = String(pages.length - diff);
+        }
+      });
+    }
+
+    deck.addEventListener('pointerdown', (e) => { startX = e.clientX; }, { passive: true });
+    deck.addEventListener('pointerup', (e) => {
+      const dx = e.clientX - startX;
+      if (Math.abs(dx) < 35) return;
+      if (dx < 0) active = (active + 1) % pages.length;
+      else active = (active - 1 + pages.length) % pages.length;
+      layoutBook();
+    }, { passive: true });
+
+    layoutBook();
+  });
+})();
 
