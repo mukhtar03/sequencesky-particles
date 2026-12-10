@@ -365,3 +365,105 @@
   });
 })();
 
+(() => {
+  const techPhotos = [
+    'https://unsplash.com',
+    'https://unsplash.com',
+    'https://unsplash.com',
+    'https://unsplash.com',
+    'https://unsplash.com',
+    'https://unsplash.com'
+  ];
+
+  document.querySelectorAll('.v-carousel, .ring-wrap').forEach((ring, rIdx) => {
+    const orig = Array.from(ring.querySelectorAll('.v-slide, .ring-card'));
+    if (!orig.length) return;
+
+    // Wrap ring in 3D orbit stage + live active caption below (like video reference)
+    const stage = document.createElement('div');
+    stage.className = 'orbit-stage';
+    ring.parentNode.insertBefore(stage, ring);
+    stage.appendChild(ring);
+
+    const caption = document.createElement('div');
+    caption.className = 'orbit-caption';
+    caption.innerHTML = `<span class="eyebrow">01 / SYSTEM</span><strong class="silver"></strong>`;
+    stage.appendChild(caption);
+
+    // Clone slides so ring always has 10 cards forming a full 360° 3D cylinder
+    while (ring.children.length < 10) {
+      orig.forEach((node) => {
+        if (ring.children.length < 10) ring.appendChild(node.cloneNode(true));
+      });
+    }
+
+    const cards = Array.from(ring.children);
+    const total = cards.length;
+    const radius = window.innerWidth < 520 ? 255 : 340;
+    let angle = 0;
+    let dragging = false;
+    let lastX = 0;
+    let velocity = 0.16;
+
+    cards.forEach((c, i) => {
+      const img = c.dataset.img || techPhotos[(i + rIdx * 2) % techPhotos.length];
+      c.style.setProperty('--bg-img', `url("${img}")`);
+    });
+
+    stage.addEventListener('pointerdown', (e) => {
+      dragging = true;
+      lastX = e.clientX;
+      velocity = 0;
+    }, { passive: true });
+
+    window.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      const dx = e.clientX - lastX;
+      lastX = e.clientX;
+      angle += dx * 0.42;
+      velocity = dx * 0.15;
+    }, { passive: true });
+
+    window.addEventListener('pointerup', () => {
+      if (!dragging) return;
+      dragging = false;
+      if (Math.abs(velocity) < 0.08) velocity = 0.16;
+    }, { passive: true });
+
+    function spin() {
+      if (!dragging) {
+        angle -= velocity;
+        velocity *= 0.96;
+        if (Math.abs(velocity) < 0.14) velocity = velocity < 0 ? -0.14 : 0.14;
+      }
+
+      let frontCard = cards[0];
+      let maxZ = -9999;
+
+      cards.forEach((c, i) => {
+        const theta = ((360 / total) * i + angle) * (Math.PI / 180);
+        const x = Math.sin(theta) * radius;
+        const z = Math.cos(theta) * radius;
+        const norm = (z + radius) / (2 * radius); // 1 at front, 0 at back
+        const scale = 0.68 + norm * 0.34;
+        const bright = 0.32 + norm * 0.72;
+
+        c.style.transform = `translate3d(${x.toFixed(1)}px, 0px, ${z.toFixed(1)}px) scale(${scale.toFixed(3)})`;
+        c.style.filter = `brightness(${bright.toFixed(2)})`;
+        c.style.zIndex = String(Math.round(norm * 100));
+        c.style.pointerEvents = norm > 0.85 ? 'auto' : 'none';
+
+        if (z > maxZ) { maxZ = z; frontCard = c; }
+      });
+
+      const titleEl = frontCard.querySelector('h3, h2');
+      const eyeEl = frontCard.querySelector('.eyebrow');
+      if (titleEl) caption.querySelector('strong').textContent = titleEl.textContent;
+      if (eyeEl) caption.querySelector('.eyebrow').textContent = eyeEl.textContent;
+
+      requestAnimationFrame(spin);
+    }
+    requestAnimationFrame(spin);
+  });
+})();
+
