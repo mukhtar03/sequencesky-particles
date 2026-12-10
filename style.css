@@ -43,12 +43,14 @@ a { color: inherit; text-decoration: none; }
   position: fixed;
   top: 0; left: 0; right: 0;
   z-index: 100;
-  height: 72px;
+  height: 76px;
   padding: 0 20px;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  background: linear-gradient(180deg, var(--bg) 30%, transparent 100%);
 }
+
 .brand { font-weight: 800; font-size: 1.06rem; letter-spacing: -0.03em; white-space: nowrap; }
 .hud, .nav-actions {
   display: flex;
@@ -172,9 +174,12 @@ p { max-width: 34ch; margin: 14px auto 0; font-size: 0.94rem; line-height: 1.65;
   display: flex;
   flex-direction: column;
   align-items: center;
+  background: transparent !important;
+  box-shadow: none !important;
   touch-action: pan-y;
   user-select: none;
 }
+
 .orbit-viewport {
   position: relative;
   width: 100%;
