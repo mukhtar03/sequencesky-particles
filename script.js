@@ -241,3 +241,25 @@
     slides.forEach((s) => io.observe(s));
   });
 })();
+(() => {
+  // Transparent click/tap ripple animation across every page
+  document.addEventListener('pointerdown', (e) => {
+    const ring = document.createElement('span');
+    ring.className = 'tap-pulse';
+    ring.style.left = `${e.clientX}px`;
+    ring.style.top = `${e.clientY}px`;
+    document.body.appendChild(ring);
+    ring.addEventListener('animationend', () => ring.remove());
+  }, { passive: true });
+
+  // Live IST clock in topbar HUD
+  const clockEl = document.getElementById('studioClock');
+  if (clockEl) {
+    const tick = () => {
+      const t = new Date().toLocaleTimeString('en-GB', { timeZone: 'Asia/Kolkata', hour12: false });
+      clockEl.textContent = `IST ${t}`;
+    };
+    tick();
+    setInterval(tick, 1000);
+  }
+})();
