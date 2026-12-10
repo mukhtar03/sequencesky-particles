@@ -263,3 +263,29 @@
     setInterval(tick, 1000);
   }
 })();
+
+(() => {
+  const drawer = document.getElementById('mobileDrawer');
+  const toggle = document.getElementById('menuToggle');
+
+  function syncMenu(open) {
+    if (!drawer || !toggle) return;
+    drawer.hidden = !open;
+    document.body.classList.toggle('menu-open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.textContent = open ? '✕' : '☰';
+  }
+
+  syncMenu(false);
+  window.addEventListener('pageshow', () => syncMenu(false));
+
+  if (toggle && drawer) {
+    toggle.addEventListener('click', (e) => {
+      e.stopImmediatePropagation();
+      syncMenu(drawer.hidden);
+    }, true);
+    drawer.querySelectorAll('a').forEach((a) => {
+      a.addEventListener('click', () => syncMenu(false));
+    });
+  }
+})();
