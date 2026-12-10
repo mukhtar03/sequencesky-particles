@@ -289,3 +289,32 @@
     });
   }
 })();
+
+(() => {
+  // 1. Automatic 3D perspective scroll-reveal for every section & card
+  const targets = document.querySelectorAll('main section, .v-slide, .ring-card, .glass-card');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) entry.target.classList.add('in-view');
+    });
+  }, { threshold: 0.12 });
+
+  targets.forEach((el) => {
+    el.classList.add('reveal-3d');
+    io.observe(el);
+  });
+
+  // 2. Interactive 3D gyroscope/touch tilt on obsidian glass cards
+  document.querySelectorAll('.v-slide, .ring-card, .glass-card').forEach((card) => {
+    card.addEventListener('pointermove', (e) => {
+      const r = card.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5;
+      const y = (e.clientY - r.top) / r.height - 0.5;
+      card.style.transform = `perspective(800px) rotateY(${(x * 10).toFixed(2)}deg) rotateX(${(-y * 10).toFixed(2)}deg)`;
+    }, { passive: true });
+    card.addEventListener('pointerleave', () => {
+      card.style.transform = 'perspective(800px) rotateY(0deg) rotateX(0deg)';
+    }, { passive: true });
+  });
+})();
+
