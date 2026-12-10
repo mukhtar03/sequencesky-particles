@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Contact — SequenceSky</title>
-  <link rel="stylesheet" href="style.css?v=41">
+  <title>Contact — SequenceSky®</title>
+  <link rel="stylesheet" href="style.css?v=42">
 </head>
 <body data-scene="vortex">
   <canvas id="webgl-stage" aria-hidden="true"></canvas>
   <header class="topbar">
-    <a class="brand silver" href="index.html">SequenceSky</a>
+    <a class="brand silver" href="index.html">SequenceSky®</a>
     <nav class="hud" aria-label="Site status">
       <span id="studioClock"></span>
       <span id="scrollHud">DEPTH 000%</span>
@@ -18,35 +18,55 @@
     </nav>
   </header>
   <aside id="mobileDrawer" hidden>
-    <a href="index.html">Home</a>
-    <a href="about.html">About</a>
-    <a href="works.html">Works</a>
-    <a href="pricing.html">Pricing</a>
-    <a href="contact.html">Contact</a>
+    <a href="index.html">01 / HOME ↗</a>
+    <a href="about.html">02 / ABOUT STUDIO ↗</a>
+    <a href="works.html">03 / WORKS &amp; SERVICES ↗</a>
+    <a href="pricing.html">04 / PRICING ↗</a>
+    <a href="contact.html">05 / CONTACT ↗</a>
   </aside>
   <main class="shell">
     <section class="hero">
-      <span class="eyebrow">Strategy &amp; Audit</span>
+      <span class="eyebrow">05 • Strategy &amp; Architecture Audit</span>
       <h1 class="silver">Map Your Growth</h1>
-      <p>Share your current funnel and targets below. Your brief opens directly in WhatsApp so we can prepare a tailored roadmap before our call.</p>
+      <p>Share your current funnel, monthly lead volume, and revenue goals below. Your brief opens directly in WhatsApp so our engineering team can prepare a custom roadmap before your call.</p>
     </section>
+
     <section aria-label="Audit Request">
       <form id="auditForm">
         <label>Your Name<input name="name" placeholder="Alex Rivera" required></label>
         <label>Work Email<input name="email" type="email" placeholder="alex@company.com" required></label>
         <label>Selected Track
           <select name="track">
-            <option value="starter">Starter — $950/mo</option>
-            <option value="growth">Growth — $1,850/mo</option>
-            <option value="scale">Scale — $3,400/mo</option>
+            <option value="starter">Starter System — $950/mo</option>
+            <option value="growth">Growth Engine — $1,850/mo</option>
+            <option value="scale">Scale Partner — $3,400/mo</option>
           </select>
         </label>
-        <label>Primary Target<textarea name="target" rows="3" placeholder="Automate inbound leads and scale paid acquisition" required></textarea></label>
-        <button type="submit">Send via WhatsApp</button>
+        <label>Primary Goal<textarea name="target" rows="3" placeholder="Automate inbound WhatsApp leads and scale paid acquisition" required></textarea></label>
+        <button type="submit">Send via WhatsApp ↗</button>
       </form>
     </section>
+
+    <section aria-label="Direct Channels">
+      <span class="eyebrow">Direct Studio Desk</span>
+      <h2 class="silver">Instant Response</h2>
+      <p>Prefer to message directly without a form? Reach our strategy desk on WhatsApp for rapid onboarding and custom enterprise scopes.</p>
+      <a class="cta-link" href="https://wa.me" target="_blank" rel="noopener">Chat on WhatsApp (+91 8446666034) ↗</a>
+    </section>
   </main>
-  <script src="script.js?v=41" defer></script>
+  <footer>
+    <strong class="silver">SequenceSky®</strong>
+    <span>AI Automation • Digital Marketing • Media Studio</span>
+    <div class="socials">
+      <a href="https://wa.me" target="_blank" rel="noopener">WhatsApp</a>
+      <a href="https://instagram.com" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://youtube.com" target="_blank" rel="noopener">YouTube</a>
+      <a href="https://x.com" target="_blank" rel="noopener">X</a>
+      <a href="https://linkedin.com" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+    <span>© 2026 SequenceSky®. All rights reserved.</span>
+  </footer>
+  <script src="script.js?v=42" defer></script>
   <script>
     const tier = new URLSearchParams(location.search).get('tier');
     if (tier) document.querySelector('[name="track"]').value = tier;
@@ -55,8 +75,7 @@
       const d = new FormData(e.target);
       const txt = encodeURIComponent(`SequenceSky Audit\nName: ${d.get('name')}\nEmail: ${d.get('email')}\nTrack: ${d.get('track')}\nGoal: ${d.get('target')}`);
       const isMob = /Android|iPhone|iPad/i.test(navigator.userAgent);
-            location.href = isMob ? `whatsapp://send?phone=918446666034&text=${txt}` : `https://wa.me{txt}`;
-      
+      location.href = isMob ? `whatsapp://send?phone=918446666034&text=${txt}` : `https://wa.me{txt}`;
     });
   </script>
 </body>
