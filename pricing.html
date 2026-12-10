@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Pricing — SequenceSky</title>
-  <link rel="stylesheet" href="style.css?v=40">
+  <link rel="stylesheet" href="style.css?v=41">
 </head>
 <body data-scene="torus">
   <canvas id="webgl-stage" aria-hidden="true"></canvas>
@@ -12,9 +12,9 @@
     <a class="brand silver" href="index.html">SequenceSky</a>
     <nav class="hud" aria-label="Site status">
       <span id="studioClock"></span>
-      <span id="scrollHud">0%</span>
+      <span id="scrollHud">DEPTH 000%</span>
       <button id="themeToggle" type="button" aria-label="Switch theme">☀</button>
-      <button id="menuToggle" type="button" aria-expanded="false" aria-controls="mobileDrawer">Menu</button>
+      <button id="menuToggle" type="button" aria-expanded="false" aria-controls="mobileDrawer">☰</button>
     </nav>
   </header>
   <aside id="mobileDrawer" hidden>
@@ -25,25 +25,49 @@
     <a href="contact.html">Contact</a>
   </aside>
   <main class="shell">
-    <h1 class="silver">Monthly plans</h1>
-    <div role="group" aria-label="Billing cycle">
-      <button type="button" data-cycle="mo" aria-pressed="true">Monthly</button>
-      <button type="button" data-cycle="yr" aria-pressed="false">Yearly (-20%)</button>
-    </div>
-    <section class="plans">
-      <article><h2>Starter</h2><p data-mo="950" data-yr="760">$950/mo</p><p>Single page, lead alerts, site hygiene.</p><a href="contact.html?tier=starter">Pick</a></article>
-      <article><h2>Growth</h2><p data-mo="1850" data-yr="1480">$1,850/mo</p><p>Full site, chat bot, search and ads.</p><a href="contact.html?tier=growth">Pick</a></article>
-      <article><h2>Scale</h2><p data-mo="3400" data-yr="2720">$3,400/mo</p><p>Multi-bot flows, ads, clips, weekly review.</p><a href="contact.html?tier=scale">Pick</a></article>
+    <section class="hero">
+      <span class="eyebrow">Transparent Retainers • Zero Lock-In</span>
+      <h1 class="silver">Flexible Growth Systems</h1>
+      <p>Every tier includes full client ownership of custom code, AI workflows, and creative deliverables upon completion. Swipe vertically to compare plans.</p>
+      <div role="group" aria-label="Billing cycle" style="display:flex;gap:18px;margin-top:20px;">
+        <button type="button" class="cta-link" data-cycle="mo" aria-pressed="true">Monthly</button>
+        <button type="button" class="cta-link" data-cycle="yr" aria-pressed="false">Annual (-20%)</button>
+      </div>
+    </section>
+    <section aria-label="Plans">
+      <div class="v-carousel">
+        <article class="v-slide">
+          <span class="eyebrow">01 • Launch</span>
+          <h2 class="silver">Starter</h2>
+          <p data-mo="950" data-yr="760">$950/mo</p>
+          <p>Single-page web funnel, instant lead alerts, and foundational technical hygiene.</p>
+          <a class="cta-link" href="contact.html?tier=starter">Choose Starter</a>
+        </article>
+        <article class="v-slide">
+          <span class="eyebrow">02 • Most Popular</span>
+          <h2 class="silver">Growth</h2>
+          <p data-mo="1850" data-yr="1480">$1,850/mo</p>
+          <p>Multi-page site, CRM sync, custom chat responder, plus ongoing search and ad management.</p>
+          <a class="cta-link" href="contact.html?tier=growth">Choose Growth</a>
+        </article>
+        <article class="v-slide">
+          <span class="eyebrow">03 • Enterprise</span>
+          <h2 class="silver">Scale</h2>
+          <p data-mo="3400" data-yr="2720">$3,400/mo</p>
+          <p>Multi-agent flows, full-funnel ad scaling, monthly video clips, and weekly strategy.</p>
+          <a class="cta-link" href="contact.html?tier=scale">Choose Scale</a>
+        </article>
+      </div>
     </section>
   </main>
-  <script src="script.js?v=40" defer></script>
+  <script src="script.js?v=41" defer></script>
   <script>
-    document.querySelectorAll('[data-cycle]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const mode = btn.dataset.cycle;
-        document.querySelectorAll('[data-cycle]').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-        document.querySelectorAll('[data-mo]').forEach((el) => {
-          el.textContent = `$${Number(el.dataset[mode]).toLocaleString('en-US')}/mo`;
+    document.querySelectorAll('[data-cycle]').forEach((b) => {
+      b.addEventListener('click', () => {
+        const m = b.dataset.cycle;
+        document.querySelectorAll('[data-cycle]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+        document.querySelectorAll('[data-mo]').forEach((p) => {
+          p.textContent = `$${Number(p.dataset[m]).toLocaleString('en-US')}/mo`;
         });
       });
     });
