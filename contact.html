@@ -55,7 +55,8 @@
       const d = new FormData(e.target);
       const txt = encodeURIComponent(`SequenceSky Audit\nName: ${d.get('name')}\nEmail: ${d.get('email')}\nTrack: ${d.get('track')}\nGoal: ${d.get('target')}`);
       const isMob = /Android|iPhone|iPad/i.test(navigator.userAgent);
-      location.href = isMob ? `whatsapp://send?phone=918446666034&text=${txt}` : `https://wa.me{txt}`;
+            location.href = isMob ? `whatsapp://send?phone=918446666034&text=${txt}` : `https://wa.me{txt}`;
+      
     });
   </script>
 </body>
