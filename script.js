@@ -337,8 +337,17 @@
       a.addEventListener('click', () => syncMenu(false));
     });
   }
+ 
+  // 2. 60fps Multi-Layout 3D Gallery Engine (Page-Mapped + Interactive Pill Switcher)
+  const sceneModeMap = {
+    galaxy: 'curve',
+    sphere: 'orbit',
+    helix: 'helix',
+    torus: 'runway',
+    vortex: 'stack'
+  };
+  const defaultLayout = sceneModeMap[document.body.dataset.scene] || 'curve';
 
-  // 2. 60fps Mobile-First 3D Diagonal Stack Gallery (Background Locked on Swipe)
   document.querySelectorAll('.v-carousel, .ring-wrap').forEach((deck) => {
     const orig = Array.from(deck.querySelectorAll('.v-slide, .ring-card'));
     if (!orig.length) return;
@@ -370,65 +379,93 @@
       deck.appendChild(card);
     }
 
+    let mode = deck.dataset.layout || defaultLayout;
+    const pill = document.createElement('div');
+    pill.className = 'engine-pill';
+    ['curve', 'helix', 'tunnel', 'runway', 'orbit', 'stack'].forEach((m) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = m;
+      if (m === mode) b.classList.add('active');
+      b.addEventListener('click', (e) => {
+        e.stopPropagation();
+        mode = m;
+        pill.querySelectorAll('button').forEach((x) => x.classList.toggle('active', x === b));
+        layoutCards();
+      });
+      pill.appendChild(b);
+    });
+    stage.appendChild(pill);
+
     const cards = Array.from(deck.children);
     let active = 0;
     let startX = 0;
 
-    function layoutStack() {
-      const isMob = window.innerWidth < 600;
-      const stepX = isMob ? 72 : 135;
-      const stepY = isMob ? -22 : -28;
+    function layoutCards() {
+      const mob = window.innerWidth < 600;
+      const sx = mob ? 145 : 230;
 
       cards.forEach((c, i) => {
-        let diff = i - active;
-        if (diff > total / 2) diff -= total;
-        if (diff < -total / 2) diff += total;
+        let d = i - active;
+        if (d > total / 2) d -= total;
+        if (d < -total / 2) d += total;
+        const abs = Math.abs(d);
 
-        const abs = Math.abs(diff);
-        if (abs > 2) {
+        if (abs > 3) {
           c.style.opacity = '0';
           c.style.pointerEvents = 'none';
-          c.style.transform = `translate3d(${diff * stepX}px, ${diff * stepY}px, -320px) scale(0.7)`;
+          c.style.transform = 'translate3d(0, 0, -500px) scale(0.6)';
           return;
         }
 
-        const x = diff * stepX;
-        const y = diff * stepY;
-        const z = -abs * 115;
-        const rotY = diff * -20;
-        const scale = 1 - abs * 0.13;
+        let tf = '';
+        let op = 1 - abs * 0.24;
 
-        c.style.transform = `translate3d(${x}px, ${y}px, ${z}px) rotateY(${rotY}deg) scale(${scale.toFixed(2)})`;
-        c.style.opacity = String(1 - abs * 0.28);
-        c.style.zIndex = String(10 - abs);
-        c.style.pointerEvents = diff === 0 ? 'auto' : 'none';
+        if (mode === 'curve') {
+          tf = `translate3d(${d * sx}px, 0px, ${-abs * abs * 75}px) rotateY(${d * -24}deg) scale(${1 - abs * 0.08})`;
+        } else if (mode === 'helix') {
+          tf = `translate3d(${d * (sx * 0.85)}px, ${d * -34}px, ${-abs * 95}px) rotateY(${d * -26}deg) scale(${1 - abs * 0.09})`;
+        } else if (mode === 'tunnel') {
+          const step = (i - active + total) % total;
+          op = step > 3 ? 0 : 1 - step * 0.24;
+          tf = `translate3d(${(step % 2 === 0 ? 1 : -1) * step * 18}px, ${-step * 12}px, ${-step * 150}px) scale(${1 - step * 0.1})`;
+        } else if (mode === 'runway') {
+          tf = `translate3d(${d * (mob ? 48 : 85)}px, ${abs * 14}px, ${-abs * 140}px) rotateY(${d * -14}deg) scale(${1 - abs * 0.11})`;
+        } else if (mode === 'orbit') {
+          const a = d * 0.55;
+          const r = mob ? 195 : 290;
+          tf = `translate3d(${Math.sin(a) * r}px, ${Math.abs(Math.sin(a)) * -18}px, ${(Math.cos(a) - 1) * r}px) rotateY(${-d * 28}deg) scale(${1 - abs * 0.1})`;
+        } else {
+          tf = `translate3d(${d * (mob ? 28 : 46)}px, ${abs * 10}px, ${-abs * 75}px) rotateZ(${d * 6}deg) scale(${1 - abs * 0.08})`;
+        }
+
+        c.style.transform = tf;
+        c.style.opacity = String(Math.max(0, op));
+        c.style.zIndex = String(20 - abs);
+        c.style.pointerEvents = d === 0 ? 'auto' : 'none';
       });
     }
 
-    // Stop pointer/touch events from bubbling so WebGL background stays rock-steady while swiping
-    ['pointerdown', 'pointermove', 'touchstart', 'touchmove'].forEach((evt) => {
-      stage.addEventListener(evt, (e) => e.stopPropagation(), { passive: true });
+    ['pointerdown', 'pointermove', 'touchstart', 'touchmove'].forEach((ev) => {
+      stage.addEventListener(ev, (e) => e.stopPropagation(), { passive: true });
     });
 
     stage.addEventListener('pointerdown', (e) => {
-      if (e.target.closest('a')) return;
+      if (e.target.closest('a, button')) return;
       startX = e.clientX;
     }, { passive: true });
 
     stage.addEventListener('pointerup', (e) => {
       e.stopPropagation();
       const dx = e.clientX - startX;
-      if (Math.abs(dx) < 26) return;
+      if (Math.abs(dx) < 24) return;
       active = dx < 0 ? (active + 1) % total : (active - 1 + total) % total;
-      layoutStack();
+      layoutCards();
     }, { passive: true });
 
-    layoutStack();
-    window.addEventListener('resize', layoutStack, { passive: true });
+    layoutCards();
+    window.addEventListener('resize', layoutCards, { passive: true });
   });
 })();
-
-    
-
 
 
