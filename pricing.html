@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Pricing — SequenceSky</title>
-  <link rel="stylesheet" href="style.css?v=41">
+  <title>Pricing — SequenceSky®</title>
+  <link rel="stylesheet" href="style.css?v=42">
 </head>
 <body data-scene="torus">
   <canvas id="webgl-stage" aria-hidden="true"></canvas>
   <header class="topbar">
-    <a class="brand silver" href="index.html">SequenceSky</a>
+    <a class="brand silver" href="index.html">SequenceSky®</a>
     <nav class="hud" aria-label="Site status">
       <span id="studioClock"></span>
       <span id="scrollHud">DEPTH 000%</span>
@@ -18,56 +18,66 @@
     </nav>
   </header>
   <aside id="mobileDrawer" hidden>
-    <a href="index.html">Home</a>
-    <a href="about.html">About</a>
-    <a href="works.html">Works</a>
-    <a href="pricing.html">Pricing</a>
-    <a href="contact.html">Contact</a>
+    <a href="index.html">01 / HOME ↗</a>
+    <a href="about.html">02 / ABOUT STUDIO ↗</a>
+    <a href="works.html">03 / WORKS &amp; SERVICES ↗</a>
+    <a href="pricing.html">04 / PRICING ↗</a>
+    <a href="contact.html">05 / CONTACT ↗</a>
   </aside>
   <main class="shell">
     <section class="hero">
-      <span class="eyebrow">Transparent Retainers • Zero Lock-In</span>
+      <span class="eyebrow">04 • Transparent Retainers</span>
       <h1 class="silver">Flexible Growth Systems</h1>
-      <p>Every tier includes full client ownership of custom code, AI workflows, and creative deliverables upon completion. Swipe vertically to compare plans.</p>
-      <div role="group" aria-label="Billing cycle" style="display:flex;gap:18px;margin-top:20px;">
+      <p>Every partnership runs month-to-month with zero lock-in contracts. Upon completion, 100% of custom websites, AI workflows, and creative deliverables belong exclusively to you.</p>
+      <div role="group" aria-label="Billing cycle" style="display:flex;gap:22px;margin-top:24px;">
         <button type="button" class="cta-link" data-cycle="mo" aria-pressed="true">Monthly</button>
         <button type="button" class="cta-link" data-cycle="yr" aria-pressed="false">Annual (-20%)</button>
       </div>
     </section>
-    <section aria-label="Plans">
-      <div class="v-carousel">
-        <article class="v-slide">
-          <span class="eyebrow">01 • Launch</span>
-          <h2 class="silver">Starter</h2>
-          <p data-mo="950" data-yr="760">$950/mo</p>
-          <p>Single-page web funnel, instant lead alerts, and foundational technical hygiene.</p>
-          <a class="cta-link" href="contact.html?tier=starter">Choose Starter</a>
-        </article>
-        <article class="v-slide">
-          <span class="eyebrow">02 • Most Popular</span>
-          <h2 class="silver">Growth</h2>
-          <p data-mo="1850" data-yr="1480">$1,850/mo</p>
-          <p>Multi-page site, CRM sync, custom chat responder, plus ongoing search and ad management.</p>
-          <a class="cta-link" href="contact.html?tier=growth">Choose Growth</a>
-        </article>
-        <article class="v-slide">
-          <span class="eyebrow">03 • Enterprise</span>
-          <h2 class="silver">Scale</h2>
-          <p data-mo="3400" data-yr="2720">$3,400/mo</p>
-          <p>Multi-agent flows, full-funnel ad scaling, monthly video clips, and weekly strategy.</p>
-          <a class="cta-link" href="contact.html?tier=scale">Choose Scale</a>
-        </article>
-      </div>
+
+    <section aria-label="Tier 01 Starter">
+      <span class="eyebrow">Tier 01 • Foundation</span>
+      <h2 class="silver">Starter System</h2>
+      <p data-mo="950" data-yr="760"><strong>$950/mo</strong></p>
+      <p>Built for brands launching a high-velocity digital flagship. Includes a sub-second landing page, instant WhatsApp and email lead routing, and foundational technical SEO.</p>
+      <a class="cta-link" href="contact.html?tier=starter">Select Starter ↗</a>
+    </section>
+    <section aria-label="Tier 02 Growth">
+      <span class="eyebrow">Tier 02 • Most Popular</span>
+      <h2 class="silver">Growth Engine</h2>
+      <p data-mo="1850" data-yr="1480"><strong>$1,850/mo</strong></p>
+      <p>Our core acquisition engine. Includes a full multi-page web build, custom 24/7 AI sales responder, full CRM pipeline sync, plus ongoing Google SEO and paid ad management.</p>
+      <a class="cta-link" href="contact.html?tier=growth">Select Growth ↗</a>
+    </section>
+
+    <section aria-label="Tier 03 Scale">
+      <span class="eyebrow">Tier 03 • Full Infrastructure</span>
+      <h2 class="silver">Scale Partner</h2>
+      <p data-mo="3400" data-yr="2720"><strong>$3,400/mo</strong></p>
+      <p>Complete autonomous scale. Combines multi-agent AI voice and chat workflows, full-funnel Google and Meta ad scaling, monthly creator UGC packs, and weekly strategy calls.</p>
+      <a class="cta-link" href="contact.html?tier=scale">Select Scale ↗</a>
     </section>
   </main>
-  <script src="script.js?v=41" defer></script>
+  <footer>
+    <strong class="silver">SequenceSky®</strong>
+    <span>AI Automation • Digital Marketing • Media Studio</span>
+    <div class="socials">
+      <a href="https://wa.me" target="_blank" rel="noopener">WhatsApp</a>
+      <a href="https://instagram.com" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://youtube.com" target="_blank" rel="noopener">YouTube</a>
+      <a href="https://x.com" target="_blank" rel="noopener">X</a>
+      <a href="https://linkedin.com" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+    <span>© 2026 SequenceSky®. All rights reserved.</span>
+  </footer>
+  <script src="script.js?v=42" defer></script>
   <script>
     document.querySelectorAll('[data-cycle]').forEach((b) => {
       b.addEventListener('click', () => {
         const m = b.dataset.cycle;
         document.querySelectorAll('[data-cycle]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
         document.querySelectorAll('[data-mo]').forEach((p) => {
-          p.textContent = `$${Number(p.dataset[m]).toLocaleString('en-US')}/mo`;
+          p.innerHTML = `<strong>$${Number(p.dataset[m]).toLocaleString('en-US')}/mo</strong>`;
         });
       });
     });
