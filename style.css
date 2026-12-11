@@ -532,4 +532,107 @@ main, .stack-stage, .v-slide {
   -webkit-backface-visibility: hidden;
 }
 
+/* v=58 3D Animated Automation Trigger Pipeline & Interactive Service Deep-Dives */
+.pipeline-3d {
+  width: min(92vw, 440px);
+  margin: 28px auto 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  perspective: 900px;
+}
+.pipe-node {
+  width: 100%;
+  padding: 16px 20px;
+  border-radius: 18px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45), inset 0 1px 0 var(--glow);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-align: left;
+  transform: rotateX(6deg);
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+.pipe-node:hover {
+  transform: rotateX(0deg) scale(1.02);
+  border-color: rgba(255, 255, 255, 0.42);
+}
+.pipe-node strong {
+  font-size: 0.9rem;
+  font-weight: 700;
+  display: block;
+}
+.pipe-node span {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+}
+.pipe-beam {
+  width: 2px;
+  height: 28px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.15), #ffffff, rgba(255,255,255,0.15));
+  position: relative;
+  overflow: hidden;
+}
+@keyframes beamPulse {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100%); }
+}
+.pipe-beam::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #ffffff;
+  box-shadow: 0 0 10px #ffffff;
+  animation: beamPulse 1.6s linear infinite;
+}
+
+/* Interactive Expandable Deep-Dive Spec Buttons */
+.spec-list {
+  width: min(92vw, 460px);
+  margin: 24px auto 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+details.spec-item {
+  width: 100%;
+  border-radius: 20px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  padding: 16px 20px;
+  text-align: left;
+  transition: border-color 0.3s ease;
+}
+details.spec-item[open] {
+  border-color: rgba(255, 255, 255, 0.38);
+}
+details.spec-item summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-weight: 700;
+  font-size: 0.96rem;
+}
+details.spec-item summary::-webkit-details-marker { display: none; }
+details.spec-item summary::after {
+  content: "+";
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1.1rem;
+  color: var(--muted);
+}
+details.spec-item[open] summary::after { content: "−"; }
+details.spec-item p {
+  margin: 12px 0 0 !important;
+  font-size: 0.86rem !important;
+  line-height: 1.6 !important;
+  text-align: left;
+}
+
 
