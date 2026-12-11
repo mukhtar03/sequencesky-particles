@@ -442,3 +442,75 @@ main section > p strong {
   color: #08090c;
   border-bottom-color: rgba(8, 9, 12, 0.35);
 }
+
+/* v=56 Mobile Carousel Spacing, Centered Pillars, Topbar Shield & Arrow Sync */
+
+/* 1. Solid-to-transparent topbar shield so scrolling text never bleeds under logo */
+.topbar {
+  background: linear-gradient(180deg, var(--bg) 65%, rgba(5, 6, 8, 0) 100%) !important;
+}
+[data-theme="light"] .topbar {
+  background: linear-gradient(180deg, var(--bg) 65%, rgba(242, 244, 248, 0) 100%) !important;
+}
+
+/* 2. Force all inner grids, pillars, and cards on About & Home to center cleanly */
+main section div,
+main section article,
+.pillar-grid,
+.pillar-item,
+.standards-grid {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.pillar-item, .standards-grid > div {
+  margin-top: 32px;
+  padding: 0 20px;
+}
+
+/* 3. Clean mobile breathing room on long hero headlines */
+@media (max-width: 600px) {
+  h1 {
+    font-size: clamp(1.92rem, 7.6vw, 2.5rem) !important;
+    padding: 0 18px;
+    max-width: 19ch;
+  }
+  .stack-stage {
+    height: 410px !important;
+  }
+  .v-carousel, .ring-wrap {
+    width: min(76vw, 268px) !important;
+    height: 315px !important;
+  }
+  .v-slide {
+    padding: 20px 16px !important;
+  }
+  .v-slide h3 {
+    font-size: 1.12rem !important;
+  }
+  .v-slide p {
+    font-size: 0.78rem !important;
+    line-height: 1.48 !important;
+  }
+}
+
+/* 4. Dim text on inactive side carousel cards so center card never overlaps */
+.v-slide > * {
+  transition: opacity 0.3s ease;
+}
+.v-slide.is-side > * {
+  opacity: 0.12 !important;
+}
+
+/* 5. Keep Desktop Pill Switcher & Carousels wide and crisp */
+@media (min-width: 768px) {
+  .v-carousel, .ring-wrap {
+    width: 310px !important;
+    height: 350px !important;
+  }
+  .stack-stage {
+    height: 460px !important;
+  }
+}
