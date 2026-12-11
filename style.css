@@ -514,3 +514,22 @@ main section article,
     height: 460px !important;
   }
 }
+/* v=57 Remove Switcher Buttons & Lock 60fps Mobile Scroll Smoothness */
+.engine-pill {
+  display: none !important;
+}
+
+/* Stop continuous text gradient repaints that cause mobile scroll lag */
+.wordmark-hero, h1, h2 {
+  animation: none !important;
+  background-size: 100% 100% !important;
+  filter: none !important;
+}
+
+/* Force GPU layer promotion on main scroll container */
+main, .stack-stage, .v-slide {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+
