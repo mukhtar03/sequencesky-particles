@@ -338,21 +338,16 @@
     });
   }
  
-  // 2. 60fps Multi-Layout 3D Gallery Engine (Page-Mapped + Interactive Pill Switcher)
-  const sceneModeMap = {
-    galaxy: 'curve',
-    sphere: 'orbit',
-    helix: 'helix',
-    torus: 'runway',
-    vortex: 'stack'
-  };
+
+      // 2. Zero-Lag 3D Gallery Engine (Active Cards Only + Instant Working CTA Buttons)
+  const sceneModeMap = { galaxy: 'curve', sphere: 'orbit', helix: 'helix', torus: 'runway', vortex: 'stack' };
   const defaultLayout = sceneModeMap[document.body.dataset.scene] || 'curve';
 
   document.querySelectorAll('.v-carousel, .ring-wrap').forEach((deck) => {
     const orig = Array.from(deck.querySelectorAll('.v-slide, .ring-card'));
     if (!orig.length) return;
 
-    const items = orig.slice(0, 3).map((el, idx) => ({
+    const items = orig.map((el, idx) => ({
       eye: (el.querySelector('.eyebrow, .mono-tag, .label')?.textContent || `0${idx + 1} • SYSTEM`).trim(),
       title: (el.querySelector('h3, h2')?.textContent || 'SequenceSky').trim(),
       desc: (el.querySelector('p')?.textContent || '').trim(),
@@ -366,65 +361,40 @@
     stage.appendChild(deck);
 
     deck.innerHTML = '';
-    const total = 9;
-    for (let i = 0; i < total; i++) {
+    const total = items.length;
+    items.forEach((d) => {
       const card = document.createElement('div');
       card.className = 'v-slide';
-      if (i < items.length) {
-        const d = items[i];
-        card.innerHTML = `<span class="eyebrow">${d.eye}</span><h3>${d.title}</h3><p>${d.desc}</p><a class="cta-pill" href="${d.href}">${d.cta}</a>`;
-      } else {
-        card.classList.add('is-reserved');
-      }
+      card.innerHTML = `<span class="eyebrow">${d.eye}</span><h3>${d.title}</h3><p>${d.desc}</p><a class="cta-pill" href="${d.href}">${d.cta}</a>`;
       deck.appendChild(card);
-    }
-
-    let mode = deck.dataset.layout || defaultLayout;
-    
+    });
 
     const cards = Array.from(deck.children);
-    let active = 0;
-    let startX = 0;
+    const mode = deck.dataset.layout || defaultLayout;
+    let active = 0, startX = 0, moved = false;
 
-        function layoutCards() {
+    function layoutCards() {
       const mob = window.innerWidth < 640;
       const sx = mob ? 225 : 275;
 
       cards.forEach((c, i) => {
         let d = i - active;
-        if (d > total / 2) d -= total;
-        if (d < -total / 2) d += total;
+        if (total > 2) {
+          if (d > total / 2) d -= total;
+          if (d < -total / 2) d += total;
+        }
         const abs = Math.abs(d);
-
         c.classList.toggle('is-side', d !== 0);
 
-        if (abs > 3) {
-          c.style.opacity = '0';
-          c.style.pointerEvents = 'none';
-          c.style.transform = 'translate3d(0, 0, -520px) scale(0.6)';
-          return;
-        }
-
         let tf = '';
-        let op = d === 0 ? 1 : Math.max(0.22, 0.75 - abs * 0.22);
-
-        if (mode === 'curve') {
-          tf = `translate3d(${d * sx}px, 0px, ${-abs * abs * 85}px) rotateY(${d * -24}deg) scale(${1 - abs * 0.1})`;
-        } else if (mode === 'helix') {
-          tf = `translate3d(${d * (sx * 0.92)}px, ${d * -36}px, ${-abs * 105}px) rotateY(${d * -26}deg) scale(${1 - abs * 0.1})`;
-        } else if (mode === 'tunnel') {
-          const step = (i - active + total) % total;
-          op = step > 3 ? 0 : (step === 0 ? 1 : 0.65 - step * 0.18);
-          tf = `translate3d(${(step % 2 === 0 ? 1 : -1) * step * 24}px, ${-step * 14}px, ${-step * 160}px) scale(${1 - step * 0.11})`;
-        } else if (mode === 'runway') {
-          tf = `translate3d(${d * (mob ? 68 : 110)}px, ${abs * 16}px, ${-abs * 150}px) rotateY(${d * -14}deg) scale(${1 - abs * 0.12})`;
-        } else if (mode === 'orbit') {
-          const a = d * 0.62;
-          const r = mob ? 235 : 320;
+        let op = d === 0 ? 1 : Math.max(0.28, 0.78 - abs * 0.24);
+        if (mode === 'curve') tf = `translate3d(${d * sx}px, 0px, ${-abs * abs * 85}px) rotateY(${d * -24}deg) scale(${1 - abs * 0.1})`;
+        else if (mode === 'helix') tf = `translate3d(${d * (sx * 0.92)}px, ${d * -36}px, ${-abs * 105}px) rotateY(${d * -26}deg) scale(${1 - abs * 0.1})`;
+        else if (mode === 'runway') tf = `translate3d(${d * (mob ? 68 : 110)}px, ${abs * 16}px, ${-abs * 150}px) rotateY(${d * -14}deg) scale(${1 - abs * 0.12})`;
+        else if (mode === 'orbit') {
+          const a = d * 0.65, r = mob ? 235 : 320;
           tf = `translate3d(${Math.sin(a) * r}px, ${Math.abs(Math.sin(a)) * -18}px, ${(Math.cos(a) - 1) * r}px) rotateY(${-d * 28}deg) scale(${1 - abs * 0.11})`;
-        } else {
-          tf = `translate3d(${d * (mob ? 38 : 56)}px, ${abs * 12}px, ${-abs * 85}px) rotateZ(${d * 7}deg) scale(${1 - abs * 0.09})`;
-        }
+        } else tf = `translate3d(${d * (mob ? 38 : 56)}px, ${abs * 12}px, ${-abs * 85}px) rotateZ(${d * 7}deg) scale(${1 - abs * 0.09})`;
 
         c.style.transform = tf;
         c.style.opacity = String(Math.max(0, op));
@@ -432,21 +402,22 @@
         c.style.pointerEvents = d === 0 ? 'auto' : 'none';
       });
     }
-
-
-    ['pointerdown', 'pointermove', 'touchstart', 'touchmove'].forEach((ev) => {
-      stage.addEventListener(ev, (e) => e.stopPropagation(), { passive: true });
-    });
-
     stage.addEventListener('pointerdown', (e) => {
-      if (e.target.closest('a, button')) return;
+      e.stopPropagation();
       startX = e.clientX;
+      moved = false;
+    }, { passive: true });
+
+    stage.addEventListener('pointermove', (e) => {
+      e.stopPropagation();
+      if (Math.abs(e.clientX - startX) > 10) moved = true;
     }, { passive: true });
 
     stage.addEventListener('pointerup', (e) => {
       e.stopPropagation();
+      if (e.target.closest('a, button') && !moved) return;
       const dx = e.clientX - startX;
-      if (Math.abs(dx) < 24) return;
+      if (Math.abs(dx) < 26) return;
       active = dx < 0 ? (active + 1) % total : (active - 1 + total) % total;
       layoutCards();
     }, { passive: true });
@@ -454,89 +425,41 @@
     layoutCards();
     window.addEventListener('resize', layoutCards, { passive: true });
   });
-})();
 
+  // 3. 3D Magnetic Cursor Reticle & Interactive Telemetry Messages
+  const orb = document.createElement('div');
+  orb.className = 'cursor-orb';
+  const tag = document.createElement('div');
+  tag.className = 'cursor-tag';
+  document.body.append(orb, tag);
 
-(() => {
-  const logoSVG = `
-    <span class="seq-logo-3d" aria-hidden="true">
-      <svg viewBox="0 0 64 64">
-        <defs>
-          <linearGradient id="seqMetal" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#ffffff"/>
-            <stop offset="50%" stop-color="#9aa3b2"/>
-            <stop offset="100%" stop-color="#ffffff"/>
-          </linearGradient>
-        </defs>
-        <ellipse class="seq-ring-1" cx="32" cy="32" rx="27" ry="11" fill="none" stroke="url(#seqMetal)" stroke-width="2.2"/>
-        <ellipse class="seq-ring-2" cx="32" cy="32" rx="11" ry="27" fill="none" stroke="url(#seqMetal)" stroke-width="2.2"/>
-        <circle class="seq-core" cx="32" cy="32" r="5.5" fill="url(#seqMetal)"/>
-      </svg>
-    </span>`;
-
-  // 1. Inject 3D Orbital Logo into Topbar Brand & Hero Opening Stage
-  document.querySelectorAll('.brand').forEach((b) => {
-    if (!b.querySelector('.seq-logo-3d')) {
-      b.insertAdjacentHTML('afterbegin', logoSVG);
-    }
-  });
-  document.querySelectorAll('.opening-stage').forEach((stage) => {
-    if (!stage.querySelector('.hero-emblem')) {
-      const heroLogo = document.createElement('div');
-      heroLogo.className = 'hero-emblem';
-      heroLogo.innerHTML = logoSVG;
-      heroLogo.querySelector('.seq-logo-3d').style.cssText = 'width:68px;height:68px;margin-bottom:6px;';
-      stage.insertBefore(heroLogo, stage.firstChild);
-    }
-  });
-
-  // 2. Upgrade Footer Social Links into 3D Glass Medallion Icons
-  const icons = {
-    whatsapp: '<svg viewBox="0 0 24 24"><path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21"/><path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"/></svg>',
-    instagram: '<svg viewBox="0 0 24 24"><rect width="20" height="20" x="2" y="2" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>',
-    youtube: '<svg viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="5" rx="4"/><polygon points="10 9 15 12 10 15 10 9"/></svg>',
-    x: '<svg viewBox="0 0 24 24"><path d="M4 4l11.7 16h4.3L8.3 4H4z"/><path d="M4 20l6.8-6.8M20 4l-6.8 6.8"/></svg>',
-    linkedin: '<svg viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="3"/><path d="M8 11v5M8 8v.01M12 16v-5c0-1.5 4-1.5 4 0v5"/></svg>'
-  };
-
-  document.querySelectorAll('.socials a').forEach((link) => {
-    const label = link.textContent.trim().toLowerCase();
-    const key = Object.keys(icons).find((k) => label.includes(k));
-    if (key) {
-      link.setAttribute('aria-label', link.textContent.trim());
-      link.innerHTML = icons[key];
-    }
-  });
-})();
-
-(() => {
-  // v=54 Spatial Scroll-Focus Animation for Headings & Paragraphs
-  const textBlocks = document.querySelectorAll('main section > h1, main section > h2, main section > p, main section > .eyebrow');
-  textBlocks.forEach((el) => {
-    el.style.opacity = '0';
-    el.style.transform = 'translate3d(0, 22px, 0) scale(0.97)';
-    el.style.transition = 'opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1)';
-  });
-
-  const textIO = new IntersectionObserver((entries) => {
-    entries.forEach((entry, idx) => {
-      if (entry.isIntersecting) {
-        setTimeout(() => {
-          entry.target.style.opacity = '1';
-          entry.target.style.transform = 'translate3d(0, 0, 0) scale(1)';
-        }, idx * 70);
-        textIO.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.15 });
-
-  textBlocks.forEach((el) => textIO.observe(el));
-})();
-
-document.querySelectorAll('a, button').forEach((el) => {
-  if (el.childNodes.length === 1 && el.textContent.includes('↗')) {
-    el.textContent = el.textContent.replace(/↗/g, '→');
+  let tagTimer;
+  function showTelemetry(x, y, label) {
+    tag.textContent = label;
+    tag.style.transform = `translate3d(${Math.min(window.innerWidth - 150, x + 16)}px, ${Math.max(12, y - 34)}px, 0)`;
+    tag.classList.add('show');
+    clearTimeout(tagTimer);
+    tagTimer = setTimeout(() => tag.classList.remove('show'), 1100);
   }
-});
 
+  window.addEventListener('pointermove', (e) => {
+    orb.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0)`;
+    const hit = e.target.closest('a, button, summary, .pipe-node');
+    orb.classList.toggle('is-hover', Boolean(hit));
+    if (hit) {
+      const msg = hit.matches('summary') ? 'EXPAND SPEC +' : (hit.matches('.pipe-node') ? 'LIVE NODE' : 'LAUNCH →');
+      showTelemetry(e.clientX, e.clientY, msg);
+    } else {
+      tag.classList.remove('show');
+    }
+  }, { passive: true });
+
+  document.addEventListener('pointerdown', (e) => {
+    const hit = e.target.closest('a, button, summary, .pipe-node');
+    if (hit) showTelemetry(e.clientX, e.clientY, 'ENGAGED ✓');
+  }, { passive: true });
+})();
+
+    
+    
 
