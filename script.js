@@ -425,39 +425,68 @@
     layoutCards();
     window.addEventListener('resize', layoutCards, { passive: true });
   });
-
-  // 3. 3D Magnetic Cursor Reticle & Interactive Telemetry Messages
-  const orb = document.createElement('div');
-  orb.className = 'cursor-orb';
-  const tag = document.createElement('div');
-  tag.className = 'cursor-tag';
-  document.body.append(orb, tag);
-
-  let tagTimer;
-  function showTelemetry(x, y, label) {
-    tag.textContent = label;
-    tag.style.transform = `translate3d(${Math.min(window.innerWidth - 150, x + 16)}px, ${Math.max(12, y - 34)}px, 0)`;
-    tag.classList.add('show');
-    clearTimeout(tagTimer);
-    tagTimer = setTimeout(() => tag.classList.remove('show'), 1100);
-  }
-
-  window.addEventListener('pointermove', (e) => {
-    orb.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0)`;
-    const hit = e.target.closest('a, button, summary, .pipe-node');
-    orb.classList.toggle('is-hover', Boolean(hit));
-    if (hit) {
-      const msg = hit.matches('summary') ? 'EXPAND SPEC +' : (hit.matches('.pipe-node') ? 'LIVE NODE' : 'LAUNCH →');
-      showTelemetry(e.clientX, e.clientY, msg);
-    } else {
-      tag.classList.remove('show');
-    }
-  }, { passive: true });
-
+  
+  // 3. 3D Holographic Tap Halo + Glass Folder Spring Physics + Orbital Trigger Core
   document.addEventListener('pointerdown', (e) => {
-    const hit = e.target.closest('a, button, summary, .pipe-node');
-    if (hit) showTelemetry(e.clientX, e.clientY, 'ENGAGED ✓');
+    const hit = e.target.closest('a, button, summary, .g-folder, .pipe-node');
+    if (!hit) return;
+    const halo = document.createElement('span');
+    halo.className = 'holo-halo';
+    halo.style.left = `${e.clientX}px`;
+    halo.style.top = `${e.clientY}px`;
+    document.body.appendChild(halo);
+    halo.addEventListener('animationend', () => halo.remove());
   }, { passive: true });
+
+  // Interactive 3D Glass Folder Fan/Pop Controller
+  document.querySelectorAll('.g-folder').forEach((folder) => {
+    const cards = Array.from(folder.querySelectorAll('.g-card'));
+    function setFolder(open) {
+      folder.classList.toggle('is-open', open);
+      cards.forEach((c, idx) => {
+        if (!open) {
+          c.style.transform = `translate3d(0, ${idx * -4}px, ${-idx * 12}px) rotateZ(${(idx - 1) * 2}deg)`;
+          c.style.opacity = '0.85';
+        } else {
+          const spread = (idx - (cards.length - 1) / 2);
+          c.style.transform = `translate3d(${spread * 86}px, ${-118 - Math.abs(spread) * 10}px, 40px) rotateZ(${spread * 14}deg) scale(1.04)`;
+          c.style.opacity = '1';
+        }
+      });
+    }
+    setFolder(false);
+    folder.addEventListener('click', (e) => {
+      if (e.target.closest('a.g-card') && folder.classList.contains('is-open')) return;
+      e.preventDefault();
+      const willOpen = !folder.classList.contains('is-open');
+      document.querySelectorAll('.g-folder.is-open').forEach((f) => { if (f !== folder) f.classList.remove('is-open'); });
+      setFolder(willOpen);
+    });
+  });
+
+  // Inject glowing 3D Core into Orbital Trigger Pipelines
+  document.querySelectorAll('.pipeline-3d').forEach((pipe) => {
+    if (!pipe.querySelector('.pipe-reactor-core')) {
+      pipe.insertAdjacentHTML('afterbegin', '<div class="pipe-reactor-core">SEQ•CORE</div>');
+    }
+  });
+
+  // Guarantee Social Medallion SVGs render on every single page
+  const socIcons = {
+    whatsapp: '<svg viewBox="0 0 24 24"><path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21"/><path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"/></svg>',
+    instagram: '<svg viewBox="0 0 24 24"><rect width="20" height="20" x="2" y="2" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>',
+    youtube: '<svg viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="5" rx="4"/><polygon points="10 9 15 12 10 15 10 9"/></svg>',
+    x: '<svg viewBox="0 0 24 24"><path d="M4 4l11.7 16h4.3L8.3 4H4z"/><path d="M4 20l6.8-6.8M20 4l-6.8 6.8"/></svg>',
+    linkedin: '<svg viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="3"/><path d="M8 11v5M8 8v.01M12 16v-5c0-1.5 4-1.5 4 0v5"/></svg>'
+  };
+  document.querySelectorAll('.socials a').forEach((a) => {
+    const key = Object.keys(socIcons).find((k) => (a.getAttribute('aria-label') || a.textContent || a.href).toLowerCase().includes(k));
+    if (key) {
+      a.setAttribute('aria-label', key.toUpperCase());
+      a.innerHTML = socIcons[key];
+      if (key === 'whatsapp') a.href = 'https://wa.me';
+    }
+  });
 })();
 
     
