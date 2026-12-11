@@ -635,4 +635,100 @@ details.spec-item p {
   text-align: left;
 }
 
+/* v=59 3D Volumetric Trigger Reactor, Magnetic Cursor HUD & 60fps Lock */
+.pipeline-3d {
+  width: min(92vw, 450px);
+  margin: 32px auto 12px;
+  perspective: 1100px;
+}
+.pipe-node {
+  position: relative;
+  padding: 20px 22px;
+  border-radius: 22px;
+  background: linear-gradient(145deg, rgba(20, 24, 36, 0.85), rgba(8, 10, 15, 0.92));
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  transform: rotateX(10deg) translateZ(10px);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease;
+}
+.pipe-node:hover, .pipe-node:active {
+  transform: rotateX(0deg) translateZ(24px) scale(1.03);
+  border-color: rgba(255, 255, 255, 0.6);
+}
+.pipe-node strong {
+  font-size: 1rem;
+  background: var(--silver);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.pipe-node > span:last-child {
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+  font-weight: 600;
+  box-shadow: 0 0 14px rgba(255, 255, 255, 0.2);
+}
+[data-theme="light"] .pipe-node {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.92), rgba(238, 241, 247, 0.95));
+  border-color: rgba(8, 9, 12, 0.18);
+}
+[data-theme="light"] .pipe-node > span:last-child {
+  color: #08090c;
+  background: rgba(8, 9, 12, 0.08);
+}
+.pipe-beam {
+  width: 3px;
+  height: 34px;
+  background: rgba(255, 255, 255, 0.14);
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.25);
+}
+
+/* 3D Magnetic Cursor & Interactive Telemetry Label */
+.cursor-orb {
+  position: fixed;
+  top: 0; left: 0;
+  width: 38px; height: 38px;
+  margin: -19px 0 0 -19px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.14) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 9998;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: width 0.22s ease, height 0.22s ease, margin 0.22s ease, background 0.22s ease;
+  will-change: transform;
+}
+.cursor-orb.is-hover {
+  width: 64px; height: 64px;
+  margin: -32px 0 0 -32px;
+  background: rgba(255, 255, 255, 0.12);
+  border-color: #ffffff;
+}
+.cursor-tag {
+  position: fixed;
+  top: 0; left: 0;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(10, 12, 18, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  color: #ffffff;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.56rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0;
+  transition: opacity 0.18s ease;
+  white-space: nowrap;
+}
+.cursor-tag.show { opacity: 1; }
+@media (hover: none) {
+  .cursor-orb { display: none !important; }
+}
+
 
