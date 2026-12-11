@@ -401,9 +401,9 @@
     let active = 0;
     let startX = 0;
 
-    function layoutCards() {
-      const mob = window.innerWidth < 600;
-      const sx = mob ? 145 : 230;
+        function layoutCards() {
+      const mob = window.innerWidth < 640;
+      const sx = mob ? 225 : 275;
 
       cards.forEach((c, i) => {
         let d = i - active;
@@ -411,32 +411,34 @@
         if (d < -total / 2) d += total;
         const abs = Math.abs(d);
 
+        c.classList.toggle('is-side', d !== 0);
+
         if (abs > 3) {
           c.style.opacity = '0';
           c.style.pointerEvents = 'none';
-          c.style.transform = 'translate3d(0, 0, -500px) scale(0.6)';
+          c.style.transform = 'translate3d(0, 0, -520px) scale(0.6)';
           return;
         }
 
         let tf = '';
-        let op = 1 - abs * 0.24;
+        let op = d === 0 ? 1 : Math.max(0.22, 0.75 - abs * 0.22);
 
         if (mode === 'curve') {
-          tf = `translate3d(${d * sx}px, 0px, ${-abs * abs * 75}px) rotateY(${d * -24}deg) scale(${1 - abs * 0.08})`;
+          tf = `translate3d(${d * sx}px, 0px, ${-abs * abs * 85}px) rotateY(${d * -24}deg) scale(${1 - abs * 0.1})`;
         } else if (mode === 'helix') {
-          tf = `translate3d(${d * (sx * 0.85)}px, ${d * -34}px, ${-abs * 95}px) rotateY(${d * -26}deg) scale(${1 - abs * 0.09})`;
+          tf = `translate3d(${d * (sx * 0.92)}px, ${d * -36}px, ${-abs * 105}px) rotateY(${d * -26}deg) scale(${1 - abs * 0.1})`;
         } else if (mode === 'tunnel') {
           const step = (i - active + total) % total;
-          op = step > 3 ? 0 : 1 - step * 0.24;
-          tf = `translate3d(${(step % 2 === 0 ? 1 : -1) * step * 18}px, ${-step * 12}px, ${-step * 150}px) scale(${1 - step * 0.1})`;
+          op = step > 3 ? 0 : (step === 0 ? 1 : 0.65 - step * 0.18);
+          tf = `translate3d(${(step % 2 === 0 ? 1 : -1) * step * 24}px, ${-step * 14}px, ${-step * 160}px) scale(${1 - step * 0.11})`;
         } else if (mode === 'runway') {
-          tf = `translate3d(${d * (mob ? 48 : 85)}px, ${abs * 14}px, ${-abs * 140}px) rotateY(${d * -14}deg) scale(${1 - abs * 0.11})`;
+          tf = `translate3d(${d * (mob ? 68 : 110)}px, ${abs * 16}px, ${-abs * 150}px) rotateY(${d * -14}deg) scale(${1 - abs * 0.12})`;
         } else if (mode === 'orbit') {
-          const a = d * 0.55;
-          const r = mob ? 195 : 290;
-          tf = `translate3d(${Math.sin(a) * r}px, ${Math.abs(Math.sin(a)) * -18}px, ${(Math.cos(a) - 1) * r}px) rotateY(${-d * 28}deg) scale(${1 - abs * 0.1})`;
+          const a = d * 0.62;
+          const r = mob ? 235 : 320;
+          tf = `translate3d(${Math.sin(a) * r}px, ${Math.abs(Math.sin(a)) * -18}px, ${(Math.cos(a) - 1) * r}px) rotateY(${-d * 28}deg) scale(${1 - abs * 0.11})`;
         } else {
-          tf = `translate3d(${d * (mob ? 28 : 46)}px, ${abs * 10}px, ${-abs * 75}px) rotateZ(${d * 6}deg) scale(${1 - abs * 0.08})`;
+          tf = `translate3d(${d * (mob ? 38 : 56)}px, ${abs * 12}px, ${-abs * 85}px) rotateZ(${d * 7}deg) scale(${1 - abs * 0.09})`;
         }
 
         c.style.transform = tf;
@@ -445,6 +447,7 @@
         c.style.pointerEvents = d === 0 ? 'auto' : 'none';
       });
     }
+
 
     ['pointerdown', 'pointermove', 'touchstart', 'touchmove'].forEach((ev) => {
       stage.addEventListener(ev, (e) => e.stopPropagation(), { passive: true });
@@ -545,5 +548,10 @@
   textBlocks.forEach((el) => textIO.observe(el));
 })();
 
+document.querySelectorAll('a, button').forEach((el) => {
+  if (el.childNodes.length === 1 && el.textContent.includes('↗')) {
+    el.textContent = el.textContent.replace(/↗/g, '→');
+  }
+});
 
 
