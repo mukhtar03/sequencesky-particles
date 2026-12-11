@@ -521,3 +521,28 @@
   });
 })();
 
+(() => {
+  // v=54 Spatial Scroll-Focus Animation for Headings & Paragraphs
+  const textBlocks = document.querySelectorAll('main section > h1, main section > h2, main section > p, main section > .eyebrow');
+  textBlocks.forEach((el) => {
+    el.style.opacity = '0';
+    el.style.transform = 'translate3d(0, 22px, 0) scale(0.97)';
+    el.style.transition = 'opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1)';
+  });
+
+  const textIO = new IntersectionObserver((entries) => {
+    entries.forEach((entry, idx) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.style.opacity = '1';
+          entry.target.style.transform = 'translate3d(0, 0, 0) scale(1)';
+        }, idx * 70);
+        textIO.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+
+  textBlocks.forEach((el) => textIO.observe(el));
+})();
+
+
