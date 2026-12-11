@@ -469,3 +469,55 @@
 })();
 
 
+(() => {
+  const logoSVG = `
+    <span class="seq-logo-3d" aria-hidden="true">
+      <svg viewBox="0 0 64 64">
+        <defs>
+          <linearGradient id="seqMetal" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#ffffff"/>
+            <stop offset="50%" stop-color="#9aa3b2"/>
+            <stop offset="100%" stop-color="#ffffff"/>
+          </linearGradient>
+        </defs>
+        <ellipse class="seq-ring-1" cx="32" cy="32" rx="27" ry="11" fill="none" stroke="url(#seqMetal)" stroke-width="2.2"/>
+        <ellipse class="seq-ring-2" cx="32" cy="32" rx="11" ry="27" fill="none" stroke="url(#seqMetal)" stroke-width="2.2"/>
+        <circle class="seq-core" cx="32" cy="32" r="5.5" fill="url(#seqMetal)"/>
+      </svg>
+    </span>`;
+
+  // 1. Inject 3D Orbital Logo into Topbar Brand & Hero Opening Stage
+  document.querySelectorAll('.brand').forEach((b) => {
+    if (!b.querySelector('.seq-logo-3d')) {
+      b.insertAdjacentHTML('afterbegin', logoSVG);
+    }
+  });
+  document.querySelectorAll('.opening-stage').forEach((stage) => {
+    if (!stage.querySelector('.hero-emblem')) {
+      const heroLogo = document.createElement('div');
+      heroLogo.className = 'hero-emblem';
+      heroLogo.innerHTML = logoSVG;
+      heroLogo.querySelector('.seq-logo-3d').style.cssText = 'width:68px;height:68px;margin-bottom:6px;';
+      stage.insertBefore(heroLogo, stage.firstChild);
+    }
+  });
+
+  // 2. Upgrade Footer Social Links into 3D Glass Medallion Icons
+  const icons = {
+    whatsapp: '<svg viewBox="0 0 24 24"><path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21"/><path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1"/></svg>',
+    instagram: '<svg viewBox="0 0 24 24"><rect width="20" height="20" x="2" y="2" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>',
+    youtube: '<svg viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="5" rx="4"/><polygon points="10 9 15 12 10 15 10 9"/></svg>',
+    x: '<svg viewBox="0 0 24 24"><path d="M4 4l11.7 16h4.3L8.3 4H4z"/><path d="M4 20l6.8-6.8M20 4l-6.8 6.8"/></svg>',
+    linkedin: '<svg viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="3"/><path d="M8 11v5M8 8v.01M12 16v-5c0-1.5 4-1.5 4 0v5"/></svg>'
+  };
+
+  document.querySelectorAll('.socials a').forEach((link) => {
+    const label = link.textContent.trim().toLowerCase();
+    const key = Object.keys(icons).find((k) => label.includes(k));
+    if (key) {
+      link.setAttribute('aria-label', link.textContent.trim());
+      link.innerHTML = icons[key];
+    }
+  });
+})();
+
