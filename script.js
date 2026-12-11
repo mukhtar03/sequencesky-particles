@@ -380,22 +380,7 @@
     }
 
     let mode = deck.dataset.layout || defaultLayout;
-    const pill = document.createElement('div');
-    pill.className = 'engine-pill';
-    ['curve', 'helix', 'tunnel', 'runway', 'orbit', 'stack'].forEach((m) => {
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.textContent = m;
-      if (m === mode) b.classList.add('active');
-      b.addEventListener('click', (e) => {
-        e.stopPropagation();
-        mode = m;
-        pill.querySelectorAll('button').forEach((x) => x.classList.toggle('active', x === b));
-        layoutCards();
-      });
-      pill.appendChild(b);
-    });
-    stage.appendChild(pill);
+    
 
     const cards = Array.from(deck.children);
     let active = 0;
