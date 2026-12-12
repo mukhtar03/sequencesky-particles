@@ -489,6 +489,38 @@
   });
 })();
 
+/* ===== 3D CS + SKYWARD AI NODE LOGO & FAVICON INJECTOR ===== */
+(function initSequenceSkyLogo() {
+  const csLogoSVG = `
+    <svg class="seq-cs-svg" viewBox="0 0 120 100" fill="none" xmlns="http://w3.org" aria-label="SequenceSky Logo">
+      <path d="M54 22 C33 17, 16 31, 16 50 C16 69, 33 83, 54 78 L60 70 L49 70 C36 72, 26 62, 26 50 C26 38, 36 28, 49 30 L54 22 Z" fill="currentColor"/>
+      <path d="M84 23 L66 23 C54 23, 47 30, 47 39 C47 47, 53 52, 65 53 L74 54 C81 55, 84 58, 84 63 C84 68, 79 71, 71 71 L56 71 L50 79 L72 79 C86 79, 95 72, 95 62 C95 52, 88 46, 75 45 L66 44 C60 43, 58 40, 58 37 C58 33, 62 31, 69 31 L78 31 L84 23 Z" fill="currentColor"/>
+      <path d="M82 15 L100 15 L100 33 L93 26 L84 35 L79 30 L88 21 L82 15 Z" fill="currentColor"/>
+      <rect x="46" y="38" width="24" height="3.2" rx="1.6" fill="currentColor"/>
+      <circle class="seq-ai-node" cx="72" cy="39.6" r="4.2" fill="currentColor"/>
+      <path d="M36 69 L44 59 L70 59" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle class="seq-ai-node" cx="72" cy="59" r="4.2" fill="currentColor"/>
+    </svg>`;
+
+  document.querySelectorAll('.seq-logo-3d').forEach((el) => {
+    el.innerHTML = csLogoSVG;
+  });
+
+  const favSvg = encodeURIComponent(
+    `<svg xmlns="http://w3.org" viewBox="0 0 120 100">` +
+    `<rect width="120" height="100" rx="22" fill="#050608"/>` +
+    `<g fill="#ffffff">${csLogoSVG.replace(/<svg[^>]*>|<\/svg>/g, '')}</g></svg>`
+  );
+  let link = document.querySelector("link[rel~='icon']");
+  if (!link) {
+    link = document.createElement('link');
+    link.rel = 'icon';
+    document.head.appendChild(link);
+  }
+  link.type = 'image/svg+xml';
+  link.href = `data:image/svg+xml,${favSvg}`;
+})();
+
     
     
 
