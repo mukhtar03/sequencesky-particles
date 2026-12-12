@@ -956,5 +956,18 @@ footer .seq-logo-3d {
   0%, 100% { opacity: 1; transform: scale(1); }
   50% { opacity: 0.45; transform: scale(1.22); }
 }
+/* ===== AUTO-MOUNT LOGO ALIGNMENT ===== */
+.hero-logo-badge {
+  display: flex !important;
+  width: 76px !important;
+  height: 76px !important;
+  margin: 0 auto 1rem !important;
+}
+.footer-logo-badge {
+  display: flex !important;
+  width: 44px !important;
+  height: 44px !important;
+  margin-bottom: 0.65rem !important;
+}
 
 
