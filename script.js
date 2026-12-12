@@ -489,7 +489,8 @@
   });
 })();
 
-/* ===== 3D CS + SKYWARD AI NODE LOGO & FAVICON INJECTOR ===== */
+
+    /* ===== 3D CS + SKYWARD AI NODE LOGO & FAVICON INJECTOR (AUTO-MOUNT) ===== */
 (function initSequenceSkyLogo() {
   const csLogoSVG = `
     <svg class="seq-cs-svg" viewBox="0 0 120 100" fill="none" xmlns="http://w3.org" aria-label="SequenceSky Logo">
@@ -502,10 +503,35 @@
       <circle class="seq-ai-node" cx="72" cy="59" r="4.2" fill="currentColor"/>
     </svg>`;
 
-  document.querySelectorAll('.seq-logo-3d').forEach((el) => {
-    el.innerHTML = csLogoSVG;
-  });
+  function makeBadge(extraClass) {
+    const span = document.createElement('span');
+    span.className = `seq-logo-3d ${extraClass || ''}`.trim();
+    span.innerHTML = csLogoSVG;
+    return span;
+  }
 
+  // 1. Mount in Top Navbar brand link
+  const navBrand = document.querySelector('header a, nav a, .brand, .logo');
+  if (navBrand && !navBrand.querySelector('.seq-logo-3d')) {
+    navBrand.style.display = 'inline-flex';
+    navBrand.style.alignItems = 'center';
+    navBrand.style.gap = '10px';
+    navBrand.prepend(makeBadge('nav-logo-badge'));
+  }
+
+  // 2. Mount above Homepage Hero title
+  const heroTitle = document.querySelector('main h1, .hero h1');
+  if (heroTitle && !heroTitle.parentElement.querySelector('.hero-logo-badge')) {
+    heroTitle.parentElement.insertBefore(makeBadge('hero-logo-badge'), heroTitle);
+  }
+
+  // 3. Mount above Footer brand title
+  const footerBrand = document.querySelector('footer h2, footer h3, footer .footer-brand, footer strong');
+  if (footerBrand && !footerBrand.parentElement.querySelector('.footer-logo-badge')) {
+    footerBrand.parentElement.insertBefore(makeBadge('footer-logo-badge'), footerBrand);
+  }
+
+  // 4. Inject dynamic SVG Browser Favicon
   const favSvg = encodeURIComponent(
     `<svg xmlns="http://w3.org" viewBox="0 0 120 100">` +
     `<rect width="120" height="100" rx="22" fill="#050608"/>` +
@@ -521,6 +547,5 @@
   link.href = `data:image/svg+xml,${favSvg}`;
 })();
 
-    
     
 
